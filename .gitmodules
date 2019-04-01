@@ -1,0 +1,3 @@
+[submodule "VR Model/Assets/Utility/KARUtility"]
+	path = VR Model/Assets/Utility/KARUtility
+	url = https://github.com/Karmoq/KARUtility.git
