@@ -9,11 +9,13 @@ namespace KAR.VRModel.Core
 {
 	public class CacheHandler : ScriptableObject
 	{
+		#region Singleton
+		private static CacheHandler _singleton;
 		public static CacheHandler singleton
 		{
 			get
 			{
-				if (VRMController.singleton.cacheHandler == null)
+				if (_singleton == null)
 				{
 					CacheHandler cacheHandler = CreateInstance<CacheHandler>();
 #if UNITY_EDITOR
@@ -21,16 +23,17 @@ namespace KAR.VRModel.Core
 					AssetDatabase.SaveAssets();
 #endif
 					cacheHandler.name = "CacheHandler";
-					VRMController.singleton.cacheHandler = cacheHandler;
+					_singleton = cacheHandler;
 				}
-				return VRMController.singleton.cacheHandler;
+				return _singleton;
 			}
 		}
+		#endregion
 
 		public List<CachedObject> _cachedObjects = new List<CachedObject>();
 		public static List<CachedObject> cachedObjects { get { return singleton._cachedObjects; } }
 
-
+		/// <summary> Cache the objects of the instances </summary>
 		public static void CacheObjects(params int[] instanceIDs)
 		{
 			foreach (int instanceID in instanceIDs)
@@ -55,12 +58,6 @@ namespace KAR.VRModel.Core
 
 		public static void Clear()
 		{
-			cachedObjects.Clear();
-		}
-
-		public static void SaveObjects()
-		{
-			SaveHandler.SaveCachedObjects(cachedObjects);
 			cachedObjects.Clear();
 		}
 	}

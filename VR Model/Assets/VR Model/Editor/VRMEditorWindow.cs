@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEditor;
 using KAR.VRModel.Core;
 
@@ -11,26 +9,25 @@ namespace KAR.VRModel.Editor
 
 		public static VRMEditorWindow window;
 
-		[MenuItem("VR Model/Editor...")]
+		[MenuItem("VR Model/Controller")]
 		public static void Open()
 		{
 			window = GetWindow<VRMEditorWindow>("VR Model");
 		}
 
+		public GameObject[] selection => Selection.gameObjects;
 
 		public bool edit = false;
 		public void OnGUI()
 		{
 			GUILayout.Label("VR Model");
 
-
 			edit = EditorGUILayout.Toggle("Edit", edit);
-			VRMController.debug = EditorGUILayout.Toggle("Debug", VRMController.debug);
 			if (Selection.gameObjects.Length > 0)
 			{
-				if (GUILayout.Button("Edit in VR..."))
+				if (GUILayout.Button("Edit in PlayMode"))
 				{
-					VRMController.Launch(Selection.gameObjects);
+					VRMController.Launch(selection);
 				}
 			}
 

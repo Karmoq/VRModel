@@ -1,7 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEditor.Formats.Fbx.Exporter;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -33,61 +31,47 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 
-		public CacheHandler cacheHandler;
-
-		#region Debug
-		[SerializeField] private bool _debug = false;
-		public static bool debug
-		{
-			get { return singleton._debug; }
-			set { singleton._debug = value; }
-		}
-		#endregion
-
-
-		/// <summary> For when the play mode changes </summary>
+		/// <summary> Checks Play mode changes and triggers accordingly </summary>
 		public static void OnPlayModeStateChange(PlayModeStateChange state)
 		{
 			if (state == PlayModeStateChange.ExitingPlayMode)
 			{
-				CacheHandler.CacheObjects(singleton.objectToEditIDs.ToArray());
+				CacheHandler.CacheObjects(singleton.selectionIDs.ToArray());
 			}
 			else if (state == PlayModeStateChange.EnteredEditMode)
 			{
 				if (CacheHandler.cachedObjects.Count > 0)
 				{
-					CacheHandler.SaveObjects(); // Sends the objects from the CacheHandler to the SaveHandler
+					SaveHandler.SaveCachedObjects(CacheHandler.cachedObjects);
+					CacheHandler.Clear();
 				}
 			}
 		}
 
 		/// <summary> The ID of the currently selected object </summary>
-		public List<int> objectToEditIDs = new List<int>();
+		public List<int> selectionIDs = new List<int>();
 
-		#region In edit mode
+
+
 		/// <summary> Launch VR Model in play mode </summary>
 		public static void Launch(params GameObject[] gameObjects)
 		{
 #if UNITY_EDITOR
-			_singleton.objectToEditIDs.Clear();
+			_singleton.selectionIDs.Clear();
 			foreach (GameObject gameObject in gameObjects)
 			{
-				_singleton.objectToEditIDs.Add(gameObject.GetInstanceID());
+				_singleton.selectionIDs.Add(gameObject.GetInstanceID());
 			}
 			EditorApplication.isPlaying = true;
 #endif
 		}
 
-		#endregion
-
-
-		#region In play mode
-		/// <summary> Start after Launching </summary>
+		/// <summary> Go into playmode and load the selected objects </summary>
 		private void LaunchPlayMode()
 		{
-			foreach (int objectToEditID in objectToEditIDs)
+			foreach (int gameObjectID in selectionIDs)
 			{
-				singleton.LoadObject(objectToEditID);
+				singleton.LoadObject(gameObjectID);
 			}
 		}
 
@@ -103,23 +87,20 @@ namespace KAR.VRModel.Core
 				models.Add(model);
 			}
 
-			if (debug) Debug.Log("Loaded " + objectToLoad, objectToLoad);
+			Debug.Log("VRMController: Loaded " + objectToLoad, objectToLoad);
 		}
 
-		#endregion
 
 
-		#region Models
 		/// <summary> The currently loaded Models </summary>
 		public List<Model> models = new List<Model>();
-		#endregion
 	}
 
 
 
 	/// <summary> A Model represents a collection of a MeshRenderer, MeshFilter, the original mesh and a working copy mesh </summary>
 	[System.Serializable]
-	public struct Model
+	public class Model
 	{
 		public Model(MeshRenderer meshRenderer, MeshFilter meshFilter)
 		{

@@ -1,7 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.Formats.Fbx.Exporter;
 using UnityEngine;
 
 
@@ -36,17 +34,18 @@ namespace KAR.VRModel.Core
 			foreach (CachedObject newAsset in newAssets)
 			{
 				EditorGUILayout.LabelField(newAsset.prefab.name);
-				GUI.color = System.IO.File.Exists(newAsset.assetPath) ? Color.red : Color.white;
-				EditorGUILayout.BeginHorizontal();
-				newAsset.assetPath = EditorGUILayout.TextField("Asset Path", newAsset.assetPath);
-				if (GUILayout.Button("...", GUILayout.MaxWidth(30)))
+				GUI.color = System.IO.File.Exists(newAsset.assetPath) ? new Color(255, 255, 0) : Color.white;
+				using (new EditorGUILayout.HorizontalScope())
 				{
-					string path = EditorUtility.SaveFilePanel("Save " + newAsset.prefab.name, newAsset.assetPath, newAsset.prefab.name, "fbx");
-					path = path.Substring(path.LastIndexOf("Asset"));
-					newAsset.assetPath = path;
+					newAsset.assetPath = EditorGUILayout.TextField("Asset Path", newAsset.assetPath);
+					if (GUILayout.Button("...", GUILayout.MaxWidth(30)))
+					{
+						string path = EditorUtility.SaveFilePanel("Save " + newAsset.prefab.name, newAsset.assetPath, newAsset.prefab.name, "fbx");
+						path = path.Substring(path.LastIndexOf("Asset"));
+						newAsset.assetPath = path;
+					}
+					GUI.color = Color.white;
 				}
-				GUI.color = Color.white;
-				EditorGUILayout.EndHorizontal();
 			}
 
 			EditorGUILayout.Space();
@@ -116,9 +115,9 @@ namespace KAR.VRModel.Core
 
 		public static void SaveObject(CachedObject cachedObject, string assetPath)
 		{
-			string result = ModelExporter.ExportObject(assetPath, cachedObject.prefab);
-			AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(cachedObject.prefab));
-			AssetDatabase.SaveAssets();
+			// string result = ModelExporter.ExportObject(assetPath, cachedObject.prefab);
+			// AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(cachedObject.prefab));
+			// AssetDatabase.SaveAssets();
 		}
 	}
 }
