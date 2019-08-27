@@ -31,9 +31,8 @@ namespace KAR.VRModel.Core
 
 			EditorApplication.isPlaying = true;
 
-			GameObject gameObject = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
 			model = new Model();
-			model.Load(gameObject);
+			model.LoadFromPrefab(prefab);
 		}
 
 		/// <summary> Call this to manually quit the editing mode </summary>
@@ -46,7 +45,6 @@ namespace KAR.VRModel.Core
 		public void OnExitPlayMode()
 		{
 			Debug.Log("VRModel/Prefab Controller: Quitting prefabMode");
-			SaveToCache();
 		}
 
 		public void OnEnterEditMode()
@@ -65,12 +63,6 @@ namespace KAR.VRModel.Core
 		#endregion
 
 
-		#region Cache
-		public void SaveToCache()
-		{
-
-		}
-		#endregion
 
 		#region Scene
 		private List<string> previousScenePaths = new List<string>();

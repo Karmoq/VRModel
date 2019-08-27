@@ -44,6 +44,7 @@ namespace KAR.VRModel.Core
 			}
 		}
 
+		#region PrefabMode
 		public VRMPrefabModeController prefabModeController;
 		public void LaunchPrefabMode(GameObject prefab)
 		{
@@ -53,6 +54,8 @@ namespace KAR.VRModel.Core
 
 			mode = Mode.PrefabMode;
 		}
+
+		#endregion
 
 		public void LaunchSceneMode()
 		{
