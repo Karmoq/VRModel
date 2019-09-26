@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace KAR.VRModel.Core
 {
@@ -25,14 +24,13 @@ namespace KAR.VRModel.Core
 
 		#region Flow
 		/// <summary> Launches the prefab mode </summary>
-		public void Launch(GameObject prefab)
+		public void Launch(Model model)
 		{
 			OpenPrefabScene();
 
 			EditorApplication.isPlaying = true;
 
-			model = new Model();
-			model.LoadFromPrefab(prefab);
+			model.LoadFromPrefab(model);
 		}
 
 		/// <summary> Call this to manually quit the editing mode </summary>
@@ -57,12 +55,7 @@ namespace KAR.VRModel.Core
 		public Dictionary<Component, bool> enableStates = new Dictionary<Component, bool>();
 		public List<MeshRenderer> renderers = new List<MeshRenderer>();
 
-
-
-
 		#endregion
-
-
 
 		#region Scene
 		private List<string> previousScenePaths = new List<string>();

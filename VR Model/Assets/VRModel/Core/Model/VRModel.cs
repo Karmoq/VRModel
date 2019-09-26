@@ -5,19 +5,40 @@ using UnityEditor;
 using UnityEngine;
 #endif
 
-namespace KAR.VRModel
+namespace KAR.VRModel.Core
 {
-	[System.Serializable]
-	public class Model
+	public class Model : ScriptableObject
 	{
-		public GameObject prefab;
-		public GameObject gameObject;
-		[SerializeField] private List<SubModel> subModels = new List<SubModel>();
-		public string name => gameObject.name;
-		public void LoadFromPrefab(GameObject _prefab, bool disableBehaviours = true)
-		{
-			prefab = _prefab;
+		public GameObject prefab; // Prefab that can be used in scene
 
+
+		public History history;
+
+		#region Editing
+		private GameObject gameObject; // GameObject Instance is used during modelling
+		[SerializeField] private List<SubModel> subModels = new List<SubModel>();
+		#endregion
+
+
+		public static Model CreateModel(GameObject prefab)
+		{
+			Model result = Model.CreateInstance<Model>();
+
+			result.prefab = prefab;
+
+
+
+			string path = AssetDatabase.GetAssetPath(prefab);
+
+			AssetDatabase.CreateAsset(result, path);
+			AssetDatabase.SaveAssets();
+			return result;
+		}
+
+
+
+		public void LoadFromPrefab(bool disableBehaviours = true)
+		{
 			gameObject = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
 
 			foreach (var transform in gameObject.GetComponentsInChildren<Transform>())
@@ -41,6 +62,7 @@ namespace KAR.VRModel
 		}
 	}
 
+	[System.Serializable]
 	public class SubModel
 	{
 		public GameObject gameObject;

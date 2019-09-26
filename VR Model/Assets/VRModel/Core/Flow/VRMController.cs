@@ -5,7 +5,6 @@ using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 
-
 namespace KAR.VRModel.Core
 {
 	[System.Serializable]
@@ -29,6 +28,8 @@ namespace KAR.VRModel.Core
 
 		public Mode mode;
 
+		public List<Model> allModels = new List<Model>();
+
 		public enum Mode
 		{
 			SceneMode, // For editing whole scenes
@@ -41,27 +42,32 @@ namespace KAR.VRModel.Core
 			if (!EditorApplication.isPlaying)
 			{
 				mode = Mode.EditMode;
+				RefreshModels();
 			}
 		}
 
-		#region PrefabMode
+		#region Modes
+		#region Prefab Mode
 		public VRMPrefabModeController prefabModeController;
-		public void LaunchPrefabMode(GameObject prefab)
+		public void LaunchPrefabMode(Model model)
 		{
 			prefabModeController = new VRMPrefabModeController();
 
-			prefabModeController.Launch(prefab);
+			prefabModeController.Launch(model);
 
 			mode = Mode.PrefabMode;
 		}
-
 		#endregion
 
+		#region Scene Mode
 		public void LaunchSceneMode()
 		{
 			Debug.LogWarning("Sorry, this feature is not implemented yet");
 		}
+		#endregion
 
+
+		#region Play Mode
 		private static void OnPlayModeStateChange(PlayModeStateChange state)
 		{
 			if (state == PlayModeStateChange.ExitingPlayMode)
@@ -80,6 +86,15 @@ namespace KAR.VRModel.Core
 				singleton.mode = Mode.EditMode;
 			}
 		}
+		#endregion
+		#endregion
+
+
+		private void RefreshModels()
+		{
+			allModels = KAR.Utility.ScriptableObjectUtility.FindAll<Model>();
+		}
+
 	}
 }
 #endif

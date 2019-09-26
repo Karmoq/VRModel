@@ -22,7 +22,7 @@ namespace KAR.VRModel
 
 		public void OnGUI()
 		{
-
+			EditorGUILayout.LabelField("VR Model Config");
 			DrawPrefabScene();
 		}
 
