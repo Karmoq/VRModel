@@ -26,10 +26,10 @@ namespace KAR.VRModel.Core
 			EditorApplication.playModeStateChanged += OnPlayModeStateChange;
 		}
 
-		public Mode mode;
 
 		public List<Model> allModels = new List<Model>();
 
+		public Mode mode;
 		public enum Mode
 		{
 			SceneMode, // For editing whole scenes
@@ -44,6 +44,8 @@ namespace KAR.VRModel.Core
 				mode = Mode.EditMode;
 				RefreshModels();
 			}
+			EditorApplication.playModeStateChanged -= OnPlayModeStateChange;
+			EditorApplication.playModeStateChanged += OnPlayModeStateChange;
 		}
 
 		#region Modes
@@ -94,7 +96,6 @@ namespace KAR.VRModel.Core
 		{
 			allModels = KAR.Utility.ScriptableObjectUtility.FindAll<Model>();
 		}
-
 	}
 }
 #endif

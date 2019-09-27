@@ -44,6 +44,7 @@ namespace KAR.VRModel.Core
 			Repaint();
 		}
 
+		#region GUI
 		public void OnGUI()
 		{
 			using (new EditorGUILayout.HorizontalScope())
@@ -85,65 +86,46 @@ namespace KAR.VRModel.Core
 		#region EditMode
 		private void ShowEditMode()
 		{
-			if (Selection.activeGameObject != null)
-			{
-				CheckSelection(Selection.activeObject);
-			}
-
+			CheckSelection(Selection.activeObject);
 		}
 
+
+		#region Selection
+		private bool createNewPrefab = true;
 		public void CheckSelection(UnityEngine.Object selection)
 		{
-			if (selection is GameObject)
+			if (!EditorApplication.isPlaying)
 			{
-				PrefabAssetType prefabType = PrefabUtility.GetPrefabAssetType(selection);
-				if (prefabType == PrefabAssetType.Regular)
+				if (selection is GameObject)
 				{
-					if (GUILayout.Button("Create VR Model"))
+					PrefabAssetType prefabType = PrefabUtility.GetPrefabAssetType(selection);
+
+					if (prefabType == PrefabAssetType.Model || prefabType == PrefabAssetType.Regular || prefabType == PrefabAssetType.Variant)
 					{
-						Model.CreateModel(selection as GameObject);
+						using (new EditorGUILayout.HorizontalScope())
+						{
+							if (GUILayout.Button("Create VR Model"))
+							{
+								Model.CreateModel(selection as GameObject);
+							}
+							createNewPrefab = GUILayout.Toggle(createNewPrefab, "Create new Prefab");
+						}
 					}
 				}
-				else if (prefabType == PrefabAssetType.Model)
+				else if (selection is Model)
 				{
-					if (GUILayout.Button("Create VR Model"))
+					if (GUILayout.Button("Launch VR Model in Prefab Mode"))
 					{
-						string modelPath = AssetDatabase.GetAssetPath(selection);
-						string path = EditorUtility.SaveFilePanelInProject("Create Prefab from Model", selection.name + " - Prefab", "prefab", "What");
-						GameObject prefab = Instantiate(selection);
-						PrefabUtility.SaveAsPrefabAsset(prefab, path);
+						VRMController.singleton.LaunchPrefabMode(selection as Model);
 					}
 				}
+				else
+				{
+					GUILayout.Label("Select a prefab or a VRModel for more options");
+				}
 			}
-			else if (selection is Model)
-			{
-
-			}
 		}
-
-		// #region PrefabMode ContextMenu
-		// [MenuItem("Assets/Edit in VR Prefab Mode", false, 0)]
-		// private static void PrefabModeContextMenu()
-		// {
-		// 	window.controller.LaunchPrefabMode(Selection.activeObject);
-		// }
-
-		// [MenuItem("Assets/Edit in VR Prefab Mode", true, 0)]
-		// private static bool PrefabModeContextMenuValidate()
-		// {
-		// 	return Selection.activeGameObject != null && ValidatePrefabAsset(Selection.activeGameObject);
-		// }
-		// #endregion
-		private static bool ValidatePrefabAsset(GameObject gameObject)
-		{
-			PrefabAssetType prefabType = PrefabUtility.GetPrefabAssetType(gameObject);
-			return prefabType == PrefabAssetType.Regular || prefabType == PrefabAssetType.Variant;
-		}
-
-		private static bool ValidateModelAsset(GameObject gameObject)
-		{
-			return PrefabUtility.GetPrefabAssetType(gameObject) == PrefabAssetType.Model;
-		}
+		#endregion
 		#endregion
 
 		#region PrefabMode
@@ -156,13 +138,13 @@ namespace KAR.VRModel.Core
 
 			if (GUILayout.Button(VRMPrefabModeController.singleton.model.name))
 			{
-				Selection.activeGameObject = VRMPrefabModeController.singleton.model.gameObject;
+				Selection.activeObject = VRMPrefabModeController.singleton.model;
 			}
 		}
 		#endregion
 
 		private void ShowSceneMode() { }
-
+		#endregion
 	}
 }
 #endif

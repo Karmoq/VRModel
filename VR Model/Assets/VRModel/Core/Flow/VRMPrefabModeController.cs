@@ -24,8 +24,10 @@ namespace KAR.VRModel.Core
 
 		#region Flow
 		/// <summary> Launches the prefab mode </summary>
-		public void Launch(Model model)
+		public void Launch(Model _model)
 		{
+			model = _model;
+
 			OpenPrefabScene();
 
 			EditorApplication.isPlaying = true;
@@ -39,10 +41,13 @@ namespace KAR.VRModel.Core
 			EditorApplication.isPlaying = false;
 		}
 
+		#region PlayMode Change
 		/// <summary> Gets called when the playmode is exited </summary>
 		public void OnExitPlayMode()
 		{
 			Debug.Log("VRModel/Prefab Controller: Quitting prefabMode");
+
+			model?.Save();
 		}
 
 		public void OnEnterEditMode()
@@ -50,11 +55,6 @@ namespace KAR.VRModel.Core
 			ResetToPreviousScenes();
 		}
 		#endregion
-
-		#region Model
-		public Dictionary<Component, bool> enableStates = new Dictionary<Component, bool>();
-		public List<MeshRenderer> renderers = new List<MeshRenderer>();
-
 		#endregion
 
 		#region Scene
