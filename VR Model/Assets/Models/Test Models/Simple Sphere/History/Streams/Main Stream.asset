@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
-  m_Name: Human Pet Sculpt
+  m_Script: {fileID: 11500000, guid: 317adc8a5bfa9ca4cb3eb17f7bafd39f, type: 3}
+  m_Name: Main Stream
   m_EditorClassIdentifier: 
-  prefab: {fileID: 2821023145023158514, guid: 2597ee5b54c2be94493ecaa5b2705115, type: 3}
   history: {fileID: 0}
-  subModels: []
+  parent: {fileID: 0}
+  actions: []

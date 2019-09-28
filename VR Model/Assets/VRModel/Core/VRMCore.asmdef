@@ -2,7 +2,8 @@
     "name": "VRMControl",
     "references": [
         "ModelHistory",
-        "KARUtility"
+        "KARUtility",
+        "VRMMesh"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

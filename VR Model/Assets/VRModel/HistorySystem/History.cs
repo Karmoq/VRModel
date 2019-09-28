@@ -1,33 +1,54 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using KAR.Utility;
+using UnityEditor;
 using UnityEngine;
 
 
 
 
-public class History : ScriptableObject
+namespace KAR.VRModel.HistorySystem
 {
-	public Stream mainStream;
-	public List<Stream> streams = new List<Stream>();
-
-	public static void Create()
+	public class History : ScriptableObject
 	{
-
-	}
-
-
-	[System.Serializable]
-	public class Stream
-	{
-		public History history;
-		public Action parent;
+		public Stream mainStream;
+		public List<Stream> streams = new List<Stream>();
 
 
-		[SerializeField] private List<Action> actions = new List<Action>();
 
-		public void AddAction(Action action)
+
+		public void Load()
 		{
-			actions.Add(action);
+			LoadMainStream();
 		}
+
+
+
+
+
+		private void LoadMainStream()
+		{
+			if (mainStream == null)
+			{
+				mainStream = Stream.CreateStream(ScriptableObjectUtility.GetAssetFolder(this) + "/Streams", "Main Stream", true);
+				mainStream.history = this;
+			}
+		}
+
+		public static History Create(string path)
+		{
+			History history = CreateInstance<History>();
+
+			if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+
+			AssetDatabase.CreateAsset(history, path + "History.asset");
+
+			history.mainStream = Stream.CreateStream(path + "Streams/", "Main Stream", false);
+
+			AssetDatabase.SaveAssets();
+			return history;
+		}
+
 	}
 }

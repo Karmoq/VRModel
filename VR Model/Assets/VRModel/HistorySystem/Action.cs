@@ -2,10 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class Action
-{
-	public Action previousAction;
 
-	public Action nextAction;
+namespace KAR.VRModel.HistorySystem
+{
+	[System.Serializable]
+	public abstract class Action : ScriptableObject
+	{
+		public Stream stream;
+		public Action previousAction;
+		public Action nextAction;
+
+
+		public abstract void Do();
+
+		public abstract void Undo();
+	}
 }

@@ -28,13 +28,13 @@ namespace KAR.VRModel.Core
 		/// <summary> Launches the prefab mode from outside playmode </summary>
 		public static void Launch(Model _model)
 		{
-			OpenPrefabScene();
+			OpenPrefabScene(); // Open the prefab scene set in the config file
 
-			if (VRMPrefabModeController.singleton == null)
+			if (VRMPrefabModeController.singleton == null) // Guarantee the prefab mode controller
 			{
 				new GameObject().AddComponent<VRMPrefabModeController>().name = "VR Model Prefab Controller";
 			}
-			VRMPrefabModeController.singleton.model = _model;
+			VRMPrefabModeController.singleton.model = _model; // Set the model to be edited
 
 			EditorApplication.isPlaying = true;
 		}

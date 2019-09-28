@@ -1,7 +1,6 @@
 ﻿using KAR.Utility;
 using UnityEngine;
 
-
 #if UNITY_EDITOR
 namespace KAR.VRModel
 {
@@ -22,6 +21,13 @@ namespace KAR.VRModel
 
 		public bool keepOriginalPrefab = true;
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
+
+		#region Controllers
+		#region VertexController
+		public GameObject vertexControllerPrefab;
+		public float vertexControllerSize = 0.05f;
+		#endregion
+		#endregion
 	}
 }
 #endif

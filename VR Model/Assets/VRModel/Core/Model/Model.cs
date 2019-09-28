@@ -1,7 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.SceneManagement;
+using KAR.VRModel.HistorySystem;
 #if UNITY_EDITOR
 using UnityEngine;
 #endif
@@ -10,108 +9,127 @@ namespace KAR.VRModel.Core
 {
 	public class Model : ScriptableObject
 	{
+		#region Files
 		public GameObject prefab; // Prefab that can be used in scene
+		public History history; // The current history of this file
+		public List<Mesh> meshes = new List<Mesh>(); // The edited meshes for the models
 
-		public History history;
-
-
-
-		#region Runtime only
-		public GameObject gameObject; // GameObject Instance is used during modelling
-		[SerializeField] private List<SubModel> subModels = new List<SubModel>();
-		private List<BehaviourState> behaviourStates = new List<BehaviourState>();
-		#endregion
-
+		/// <summary> Returns the save folder of the Model with the trailing '/' </summary>
+		public string saveFolder
+		{
+			get
+			{
+				string path = AssetDatabase.GetAssetPath(this);
+				int index = path.LastIndexOf('/');
+				if (index == 0) throw new System.Exception("Path is not a valid folder path (no '/' found)");
+				return path.Substring(0, index + 1);
+			}
+		}
 
 		public static Model CreateModel(GameObject originalPrefab, bool createNewPrefab = true)
 		{
-			string savePath = EditorUtility.SaveFilePanelInProject("Create new VR Model", originalPrefab.name, "asset", "Create a new VR Model file");
-			if (savePath.Length == 0) return null;
+			string savePath = EditorUtility.SaveFilePanelInProject("Create new VR Model", originalPrefab.name, "asset", "Create a new VR Model file"); // Get the save location for the new VR Model file
+			if (savePath.Length == 0) return null; // Cancel if the path is invalid
 
-			Model model = CreateInstance<Model>();
-			AssetDatabase.CreateAsset(model, savePath);
+			Model model = CreateInstance<Model>(); // Create a new Scriptable Object instance
+			AssetDatabase.CreateAsset(model, savePath); // Create a new Asset out of it
 
-			int index = savePath.LastIndexOf('/');
-			string saveFolder = savePath.Substring(0, index);
-
-			if (createNewPrefab || PrefabUtility.GetPrefabAssetType(originalPrefab) == PrefabAssetType.Model)
+			if (createNewPrefab || PrefabUtility.GetPrefabAssetType(originalPrefab) == PrefabAssetType.Model) // If the prefab is an imported "Model", we have to create a new prefab variant to be able to save the edits
 			{
-				if (!AssetDatabase.IsValidFolder(saveFolder + "/Prefab/"))
+				// Validate the folder for the prefab
+				if (!AssetDatabase.IsValidFolder(model.saveFolder + "Prefab/"))
 				{
-					AssetDatabase.CreateFolder(saveFolder, "Prefab");
+					AssetDatabase.CreateFolder(model.saveFolder.TrimEnd('/'), "Prefab");
 				}
-				saveFolder = saveFolder + "/Prefab/";
 
-				Object prefabInstance = PrefabUtility.InstantiatePrefab(originalPrefab);
-				GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(prefabInstance as GameObject, saveFolder + model.name + ".prefab");
-				DestroyImmediate(prefabInstance);
-				model.prefab = newPrefab;
+				Object prefabInstance = PrefabUtility.InstantiatePrefab(originalPrefab); // Create a temporary instance
+				GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(prefabInstance as GameObject, model.saveFolder + "Prefab/" + model.name + ".prefab"); // Create the new prefab variant
+				DestroyImmediate(prefabInstance); // Cleanup the temporary instance
+				model.prefab = newPrefab; // Save the reference to the prefab variant
 			}
 
 			AssetDatabase.SaveAssets();
 			return model;
 		}
+		#endregion
 
+		#region Runtime only
+		public ModelController modelController; // ModelController that holds all the controllers
+		public GameObject instance;
+		#endregion
+
+		#region Load/Save
 		public void Load()
 		{
-			gameObject = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+			instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab); // Create an instance of the model prefab
+			DisableBehaviourStates(); // Disable all behaviours that we do not want to run while editing
 
-			foreach (var transform in gameObject.GetComponentsInChildren<Transform>())
+			modelController = ModelController.Create(this); // Create a modelController for editing
+
+			// Create a new History if none is available
+			if (history == null)
 			{
-				GameObject subObject = transform.gameObject;
-				SubModel subModel = new SubModel();
-				subModel.Load(subObject);
-				subModels.Add(subModel);
+				history = History.Create(saveFolder + "History/");
 			}
+			history.Load(); // Load the history
 
-			DisableBehaviourStates();
+			modelController.Load(); // Load the controllers
 		}
 
 		public void Save()
 		{
-			foreach (var subModel in subModels)
-			{
-				subModel.Save();
-			}
+			modelController.Save(); // Save the submodels
 
-			subModels.Clear();
+			// Cleanup the controller
+			DestroyImmediate(modelController.gameObject);
+			modelController = null;
 
-			ResetBehaviourStates();
+			ResetBehaviourStates(); // Reset the states of all behaviours that were disabled at load
 
-			int overrideCount = PrefabUtility.GetObjectOverrides(gameObject).Count;
-			Debug.Log("Applied " + overrideCount + " Overrides");
+			PrefabUtility.ApplyPrefabInstance(instance, InteractionMode.AutomatedAction); // Apply all changes to the prefab of the model
+			EditorUtility.SetDirty(prefab); // Not sure if this is necessary or if "ApplyPrefabInstance()" does this for us, so im just making it sure
 
-			PrefabUtility.ApplyPrefabInstance(gameObject, InteractionMode.AutomatedAction);
+			DestroyImmediate(instance); // Destroy the prefab instance for cleanup
+			instance = null; // Reset the gameobject for cleanup
 
-			DestroyImmediate(gameObject);
-			gameObject = null;
-
-			AssetDatabase.SaveAssets();
+			AssetDatabase.SaveAssets(); // Save all Assets
 		}
 
+		public void ApplyToPrefab()
+		{
+			PrefabUtility.ApplyPrefabInstance(instance, InteractionMode.AutomatedAction); // Apply all changes to the prefab of the model
+			EditorUtility.SetDirty(prefab); // Not sure if this is necessary or if "ApplyPrefabInstance()" does this for us, so im just making it sure
+		}
+		#endregion
 
 		#region Behaviour States
+		private List<BehaviourState> behaviourStates = new List<BehaviourState>();
 		private void DisableBehaviourStates()
 		{
-			Debug.Log("Disabled all Behaviours", gameObject);
+			// Debug.Log("Disabled all Behaviours", gameObject);
 			// Save all the behaviour states and then set them to false
-			foreach (var behaviour in gameObject.GetComponentsInChildren<Behaviour>())
+			foreach (var behaviour in instance.GetComponentsInChildren<Behaviour>())
 			{
-				BehaviourState state = new BehaviourState();
+				BehaviourState state = new BehaviourState(); // Create a new behaviourstate
+
+				// Save the state
 				state.behaviour = behaviour;
 				state.enabled = behaviour.enabled;
-				behaviour.enabled = false;
+
+				behaviour.enabled = false; // Disable the behaviour
+
+				behaviourStates.Add(state); // Add it to the list
 			}
 		}
 
 		private void ResetBehaviourStates()
 		{
-			Debug.Log("Reset Behaviour States", gameObject);
+			// reset the states to the before-editing-state
 			foreach (var state in behaviourStates)
 			{
 				state.behaviour.enabled = state.enabled;
 			}
-			behaviourStates.Clear();
+			behaviourStates.Clear(); // reset the list
 		}
 		#endregion
 	}
@@ -119,31 +137,7 @@ namespace KAR.VRModel.Core
 	[System.Serializable]
 	public struct BehaviourState
 	{
-		public bool enabled;
-		public Behaviour behaviour;
-	}
-
-	[System.Serializable]
-	public class SubModel
-	{
-		public GameObject gameObject;
-		public MeshRenderer meshRenderer;
-		public MeshFilter meshFilter;
-		public Mesh originalMesh;
-		public Mesh workingCopy;
-
-		public void Load(GameObject _gameObject)
-		{
-			gameObject = _gameObject;
-			meshRenderer = gameObject.GetComponent<MeshRenderer>();
-			meshFilter = gameObject.GetComponent<MeshFilter>();
-		}
-
-		public void Save()
-		{
-
-
-		}
-
+		public Behaviour behaviour; // the behaviour (duh!)
+		public bool enabled; // the state the behaviour had before editing
 	}
 }

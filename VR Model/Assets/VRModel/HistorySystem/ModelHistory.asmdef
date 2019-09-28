@@ -1,6 +1,8 @@
 {
     "name": "ModelHistory",
-    "references": [],
+    "references": [
+        "KARUtility"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

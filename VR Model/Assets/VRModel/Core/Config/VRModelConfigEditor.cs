@@ -10,7 +10,7 @@ namespace KAR.VRModel
 	public class VRModelConfigEditor : EditorWindow
 	{
 		public static VRModelConfigEditor window;
-
+		public static VRModelConfig config => VRModelConfig.singleton;
 
 		[MenuItem("VRModel/Config")]
 		public static void Open()
@@ -24,8 +24,33 @@ namespace KAR.VRModel
 		{
 			EditorGUILayout.LabelField("VR Model Config");
 			DrawPrefabScene();
+
+			DrawControllerSettings();
 		}
 
+		#region Controllers
+		private void DrawControllerSettings()
+		{
+			DrawVertexControllerSettings();
+		}
+		#region VertexControllers
+		public void DrawVertexControllerSettings()
+		{
+			EditorGUILayout.LabelField("Vertex Controller Settings");
+			using (new EditorGUI.IndentLevelScope())
+			{
+				config.vertexControllerSize = EditorGUILayout.Slider("Vertex Controller Size", config.vertexControllerSize, 0.01f, 1);
+			}
+		}
+
+		#endregion
+		#endregion
+
+
+
+
+
+		#region Prefab Scene
 		private SceneAsset prefabScene;
 		private void DrawPrefabScene()
 		{
@@ -42,6 +67,7 @@ namespace KAR.VRModel
 				AssetDatabase.SaveAssets();
 			}
 		}
+		#endregion
 	}
 }
 #endif
