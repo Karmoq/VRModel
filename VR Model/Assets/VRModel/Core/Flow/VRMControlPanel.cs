@@ -67,7 +67,13 @@ namespace KAR.VRModel.Core
 			}
 
 			if (showFullInfo) EditorGUILayout.LabelField("Controller: " + VRMController.singleton);
-			if (showFullInfo) EditorGUILayout.LabelField("PrefabController: " + VRMController.singleton.prefabModeController);
+			if (showFullInfo)
+			{
+				if (VRMPrefabModeController.singleton != null && GUILayout.Button("PrefabController: " + VRMPrefabModeController.singleton))
+				{
+					Selection.activeGameObject = VRMPrefabModeController.singleton.gameObject;
+				}
+			}
 
 			switch (controller.mode)
 			{

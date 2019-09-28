@@ -7,7 +7,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2821023145023158514}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 1.0375555
   m_Speed: 3.5
@@ -37,22 +37,22 @@ PrefabInstance:
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 196.1026
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 181.98544
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 36.028904
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
@@ -62,12 +62,12 @@ PrefabInstance:
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
         type: 3}
@@ -89,6 +89,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4216859302048453862, guid: 1ce7717f42d9cd64fbaabacc7604202c,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1504981713932161579, guid: 1ce7717f42d9cd64fbaabacc7604202c,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 84d6cbf183ddcdd4da8400e277b059b7, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ce7717f42d9cd64fbaabacc7604202c, type: 3}
 --- !u!1 &2821023145023158514 stripped

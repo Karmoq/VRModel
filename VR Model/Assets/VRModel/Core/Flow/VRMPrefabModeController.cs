@@ -8,14 +8,16 @@ using UnityEngine;
 namespace KAR.VRModel.Core
 {
 	[System.Serializable]
-	public class VRMPrefabModeController
+	public class VRMPrefabModeController : MonoBehaviour
 	{
 		#region Singleton
+		private static VRMPrefabModeController _singleton;
 		public static VRMPrefabModeController singleton
 		{
 			get
 			{
-				return VRMControlPanel.window?.controller?.prefabModeController;
+				if (_singleton == null) _singleton = FindObjectOfType<VRMPrefabModeController>();
+				return _singleton;
 			}
 		}
 		#endregion
@@ -23,16 +25,27 @@ namespace KAR.VRModel.Core
 		public Model model;
 
 		#region Flow
-		/// <summary> Launches the prefab mode </summary>
-		public void Launch(Model _model)
+		/// <summary> Launches the prefab mode from outside playmode </summary>
+		public static void Launch(Model _model)
 		{
-			model = _model;
-
 			OpenPrefabScene();
 
-			EditorApplication.isPlaying = true;
+			if (VRMPrefabModeController.singleton == null)
+			{
+				new GameObject().AddComponent<VRMPrefabModeController>().name = "VR Model Prefab Controller";
+			}
+			VRMPrefabModeController.singleton.model = _model;
 
-			model.LoadFromPrefab(model);
+			EditorApplication.isPlaying = true;
+		}
+
+		/// <summary> Loads the model from the modelfield </summary>
+		private void Start()
+		{
+			if (model != null)
+			{
+				model.Load();
+			}
 		}
 
 		/// <summary> Call this to manually quit the editing mode </summary>
@@ -43,14 +56,14 @@ namespace KAR.VRModel.Core
 
 		#region PlayMode Change
 		/// <summary> Gets called when the playmode is exited </summary>
-		public void OnExitPlayMode()
+		public void OnApplicationQuit()
 		{
 			Debug.Log("VRModel/Prefab Controller: Quitting prefabMode");
 
 			model?.Save();
 		}
 
-		public void OnEnterEditMode()
+		public static void OnEnterEditMode()
 		{
 			ResetToPreviousScenes();
 		}
@@ -58,27 +71,25 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		#region Scene
-		private List<string> previousScenePaths = new List<string>();
-		private string prefabScenePath;
-		private void OpenPrefabScene()
+		private static List<string> previousScenePaths => VRModelCache.singleton.previousScenePaths;
+		private static void OpenPrefabScene()
 		{
 			previousScenePaths.Clear();
 			for (int i = 0; i < EditorSceneManager.loadedSceneCount; i++)
 			{
 				previousScenePaths.Add(EditorSceneManager.GetSceneAt(i).path);
 			}
-
 			try
 			{
-				prefabScenePath = EditorSceneManager.OpenScene(VRModelConfig.singleton.prefabScenePath, OpenSceneMode.Single).path;
+				VRModelCache.singleton.prefabScenePath = EditorSceneManager.OpenScene(VRModelConfig.singleton.prefabScenePath, OpenSceneMode.Single).path;
 			}
 			catch (Exception e)
 			{
-				throw new PrefabModeException("VRModel: Could not find prefab scene at path " + prefabScenePath + " \n " + e.ToString());
+				throw new PrefabModeException("VRModel: Could not find prefab scene at path " + VRModelCache.singleton.prefabScenePath + " \n " + e.ToString());
 			}
 		}
 
-		private void ResetToPreviousScenes()
+		private static void ResetToPreviousScenes()
 		{
 			foreach (var scenePath in previousScenePaths)
 			{
@@ -86,12 +97,11 @@ namespace KAR.VRModel.Core
 			}
 			if (EditorSceneManager.loadedSceneCount > 1)
 			{
-				EditorSceneManager.CloseScene(EditorSceneManager.GetSceneByPath(prefabScenePath), true);
+				EditorSceneManager.CloseScene(EditorSceneManager.GetSceneByPath(VRModelCache.singleton.prefabScenePath), true);
 			}
 			previousScenePaths.Clear();
 		}
 		#endregion
-
 	}
 
 	public class PrefabModeException : System.Exception

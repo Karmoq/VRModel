@@ -52,9 +52,7 @@ namespace KAR.VRModel.Core
 			return model;
 		}
 
-
-
-		public void LoadFromPrefab(bool disableBehaviours = true)
+		public void Load()
 		{
 			gameObject = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
 
@@ -62,7 +60,7 @@ namespace KAR.VRModel.Core
 			{
 				GameObject subObject = transform.gameObject;
 				SubModel subModel = new SubModel();
-				subModel.Load(subObject, disableBehaviours);
+				subModel.Load(subObject);
 				subModels.Add(subModel);
 			}
 
@@ -80,7 +78,10 @@ namespace KAR.VRModel.Core
 
 			ResetBehaviourStates();
 
-			PrefabUtility.ApplyObjectOverride(gameObject, AssetDatabase.GetAssetPath(prefab), InteractionMode.AutomatedAction);
+			int overrideCount = PrefabUtility.GetObjectOverrides(gameObject).Count;
+			Debug.Log("Applied " + overrideCount + " Overrides");
+
+			PrefabUtility.ApplyPrefabInstance(gameObject, InteractionMode.AutomatedAction);
 
 			DestroyImmediate(gameObject);
 			gameObject = null;
@@ -131,42 +132,18 @@ namespace KAR.VRModel.Core
 		public Mesh originalMesh;
 		public Mesh workingCopy;
 
-		private Dictionary<Behaviour, bool> defaultBehaviourStates = new Dictionary<Behaviour, bool>();
-
-		public void Load(GameObject _gameObject, bool disableBehaviours = true)
+		public void Load(GameObject _gameObject)
 		{
 			gameObject = _gameObject;
 			meshRenderer = gameObject.GetComponent<MeshRenderer>();
 			meshFilter = gameObject.GetComponent<MeshFilter>();
-
-			if (disableBehaviours)
-			{
-				DisableBehaviours();
-			}
 		}
 
 		public void Save()
 		{
-			ResetBehaviourStates();
+
+
 		}
 
-		#region Behaviour State
-		private void DisableBehaviours()
-		{
-			foreach (var behaviour in gameObject.GetComponents<Behaviour>())
-			{
-				defaultBehaviourStates.Add(behaviour, behaviour.enabled);
-				behaviour.enabled = false;
-			}
-		}
-		private void ResetBehaviourStates()
-		{
-			foreach (var entry in defaultBehaviourStates)
-			{
-				entry.Key.enabled = entry.Value;
-			}
-			defaultBehaviourStates.Clear();
-		}
-		#endregion
 	}
 }

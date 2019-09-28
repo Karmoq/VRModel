@@ -50,12 +50,9 @@ namespace KAR.VRModel.Core
 
 		#region Modes
 		#region Prefab Mode
-		public VRMPrefabModeController prefabModeController;
 		public void LaunchPrefabMode(Model model)
 		{
-			prefabModeController = new VRMPrefabModeController();
-
-			prefabModeController.Launch(model);
+			VRMPrefabModeController.Launch(model);
 
 			mode = Mode.PrefabMode;
 		}
@@ -74,16 +71,12 @@ namespace KAR.VRModel.Core
 		{
 			if (state == PlayModeStateChange.ExitingPlayMode)
 			{
-				if (singleton.mode == Mode.PrefabMode)
-				{
-					singleton.prefabModeController.OnExitPlayMode();
-				}
 			}
 			else if (state == PlayModeStateChange.EnteredEditMode)
 			{
 				if (singleton.mode == Mode.PrefabMode)
 				{
-					singleton.prefabModeController.OnEnterEditMode();
+					VRMPrefabModeController.OnEnterEditMode();
 				}
 				singleton.mode = Mode.EditMode;
 			}
