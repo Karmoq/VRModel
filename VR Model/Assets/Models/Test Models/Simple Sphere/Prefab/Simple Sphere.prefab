@@ -12,6 +12,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Simple Sphere
       objectReference: {fileID: 0}
+    - target: {fileID: 9139984148119263113, guid: 2da02368a6f21844184746aabf920c02,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 05ba440fe217d5146a49a2b9a6b7dcb3, type: 2}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -67,10 +72,5 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9139984148119263113, guid: 2da02368a6f21844184746aabf920c02,
-        type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 4300000, guid: 22bbdda3d88073646b5c36eea208ee0c, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2da02368a6f21844184746aabf920c02, type: 3}

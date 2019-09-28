@@ -7,7 +7,6 @@ namespace KAR.VRModel.Tools
 {
 	public abstract class Tool : MonoBehaviour
 	{
-
 		public abstract void OnBeginAction();
 		public abstract void OnUpdateAction();
 		public abstract void OnCompleteAction();

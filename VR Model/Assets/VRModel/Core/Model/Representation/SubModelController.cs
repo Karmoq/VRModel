@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using KAR.VRModel.Meshes.Vertices;
+using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 
@@ -97,6 +98,15 @@ namespace KAR.VRModel.Core
 			}
 			mesh.SetVertices(vertices);
 			editedMesh = true;
+		}
+		#endregion
+
+
+		#region Other
+		[Button]
+		public void RecalculateNormals()
+		{
+			mesh.RecalculateNormals();
 		}
 		#endregion
 		#endregion

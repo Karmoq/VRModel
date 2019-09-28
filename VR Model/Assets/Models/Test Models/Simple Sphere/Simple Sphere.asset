@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   m_Name: Simple Sphere
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
-  history: {fileID: 0}
+  prefab: {fileID: 1731637110213349227, guid: 0d8f19bb5668d92409c5e95d734cb9ec, type: 3}
+  history: {fileID: 11400000, guid: 51efad6d5b4bb824996704f8d367de75, type: 2}
   meshes: []
   modelController: {fileID: 0}
   instance: {fileID: 0}
