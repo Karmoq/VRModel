@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -16,10 +15,18 @@ namespace KAR.VRModel.HistorySystem
 
 
 		[SerializeField] private List<Action> actions = new List<Action>();
+		public Action currentAction;
 
 		public void AddAction(Action action)
 		{
 			actions.Add(action);
+			action.previousAction = currentAction;
+			if (currentAction != null) currentAction.nextAction = action;
+			currentAction = action;
+
+			action.stream = this;
+
+			AssetDatabase.AddObjectToAsset(action, this);
 		}
 
 		public static Stream CreateStream(string path, string name, bool save = true)

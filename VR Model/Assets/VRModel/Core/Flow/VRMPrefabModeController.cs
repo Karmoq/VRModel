@@ -61,11 +61,16 @@ namespace KAR.VRModel.Core
 			Debug.Log("VRModel/Prefab Controller: Quitting prefabMode");
 
 			model?.Save();
+			model = null;
 		}
 
 		public static void OnEnterEditMode()
 		{
 			ResetToPreviousScenes();
+			if (singleton != null)
+			{
+				singleton.model = null;
+			}
 		}
 		#endregion
 		#endregion

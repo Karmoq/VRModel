@@ -1,0 +1,3150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8462521146836684658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 20 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 7828281448640477545}
+  nextAction: {fileID: -6477574201709889847}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 218
+    position: {x: 0.56525433, y: 0.61303294, z: 0.12364675}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 54
+    position: {x: 0.63308394, y: 0.55896556, z: 0.1189031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 417
+    position: {x: 0.63308394, y: 0.55896556, z: 0.1189031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 55
+    position: {x: 0.6487382, y: 0.57462233, z: 0.036544703}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 418
+    position: {x: 0.6487382, y: 0.57462233, z: 0.036544703}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 215
+    position: {x: 0.54984665, y: 0.5812556, z: 0.19742605}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 53
+    position: {x: 0.61056197, y: 0.53648514, z: 0.18909597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 416
+    position: {x: 0.61056197, y: 0.53648514, z: 0.18909597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 56
+    position: {x: 0.54151654, y: 0.53648514, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 442
+    position: {x: 0.54151654, y: 0.53648514, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 5
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 415
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 444
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 261
+    position: {x: 0.6871196, y: 0.49114335, z: 0.12364675}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 260
+    position: {x: 0.6553618, y: 0.47589922, z: 0.19742605}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 262
+    position: {x: 0.70757854, y: 0.50294757, z: 0.03870962}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 305
+    position: {x: 0.54984665, y: 0.47589922, z: 0.30294117}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 77
+    position: {x: 0.61056197, y: 0.4675691, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 443
+    position: {x: 0.61056197, y: 0.4675691, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 263
+    position: {x: 0.6871196, y: 0.40204787, z: 0.21283376}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 264
+    position: {x: 0.7271147, y: 0.41113845, z: 0.13275686}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 78
+    position: {x: 0.63308394, y: 0.39728835, z: 0.28066334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 445
+    position: {x: 0.63308394, y: 0.39728835, z: 0.28066334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 306
+    position: {x: 0.56525433, y: 0.4020491, z: 0.334699}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 265
+    position: {x: 0.7521635, y: 0.4192378, z: 0.043011375}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 267
+    position: {x: 0.7521635, y: 0.32137832, z: 0.1408257}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 266
+    position: {x: 0.70757854, y: 0.3170729, z: 0.2246648}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 79
+    position: {x: 0.6487382, y: 0.31490248, z: 0.29631764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 446
+    position: {x: 0.6487382, y: 0.31490248, z: 0.29631764}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 218
+    position: {x: 0.69399726, y: 0.2865218, z: 0.19331838}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 54
+    position: {x: 0.7618269, y: 0.23245442, z: 0.18857473}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 417
+    position: {x: 0.7618269, y: 0.23245442, z: 0.18857473}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 55
+    position: {x: 0.77748114, y: 0.24811119, z: 0.106216334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 418
+    position: {x: 0.77748114, y: 0.24811119, z: 0.106216334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 215
+    position: {x: 0.6785896, y: 0.25474447, z: 0.26709768}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 53
+    position: {x: 0.7393049, y: 0.20997399, z: 0.2587676}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 416
+    position: {x: 0.7393049, y: 0.20997399, z: 0.2587676}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 56
+    position: {x: 0.6702595, y: 0.20997399, z: 0.327813}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 442
+    position: {x: 0.6702595, y: 0.20997399, z: 0.327813}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 5
+    position: {x: 0.7181891, y: 0.18878502, z: 0.30669728}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 415
+    position: {x: 0.7181891, y: 0.18878502, z: 0.30669728}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 444
+    position: {x: 0.7181891, y: 0.18878502, z: 0.30669728}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 261
+    position: {x: 0.81586254, y: 0.1646322, z: 0.19331838}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 260
+    position: {x: 0.7841047, y: 0.14938807, z: 0.26709768}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 262
+    position: {x: 0.8363215, y: 0.17643642, z: 0.10838125}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 305
+    position: {x: 0.6785896, y: 0.14938807, z: 0.3726128}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 77
+    position: {x: 0.7393049, y: 0.14105797, z: 0.327813}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 443
+    position: {x: 0.7393049, y: 0.14105797, z: 0.327813}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 263
+    position: {x: 0.81586254, y: 0.07553673, z: 0.2825054}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 264
+    position: {x: 0.8558576, y: 0.0846273, z: 0.20242849}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 78
+    position: {x: 0.7618269, y: 0.07077721, z: 0.35033497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 445
+    position: {x: 0.7618269, y: 0.07077721, z: 0.35033497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 306
+    position: {x: 0.69399726, y: 0.07553795, z: 0.40437064}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 265
+    position: {x: 0.88090646, y: 0.09272665, z: 0.112683006}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 267
+    position: {x: 0.88090646, y: -0.005132824, z: 0.21049733}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 266
+    position: {x: 0.8363215, y: -0.0094382465, z: 0.29433644}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 79
+    position: {x: 0.77748114, y: -0.01160866, z: 0.36598927}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 446
+    position: {x: 0.77748114, y: -0.01160866, z: 0.36598927}
+--- !u!114 &-8415130406230231434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 1 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -2831246665989430995}
+  nextAction: {fileID: 3065115408961580397}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 217
+    position: {x: 0.119710654, y: 0.45142964, z: 0.4903177}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 217
+    position: {x: 0.2082865, y: 0.28502586, z: 0.37983763}
+--- !u!114 &-6477574201709889847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 20 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -8462521146836684658}
+  nextAction: {fileID: 3387560876402200665}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 144
+    position: {x: 0.19134155, y: 8.076313e-12, z: 0.46193847}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 310
+    position: {x: 0.19263549, y: 0.09398254, z: 0.45155272}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 143
+    position: {x: 0.27778563, y: -3.1432135e-11, z: 0.41573486}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 285
+    position: {x: 0.19199951, y: -0.09450744, z: 0.45026365}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 145
+    position: {x: 0.09754516, y: -3.605237e-11, z: 0.49039063}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 307
+    position: {x: 0.2764746, y: 0.089677125, z: 0.40696776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 284
+    position: {x: 0.2754956, y: -0.0902124, z: 0.40558106}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 286
+    position: {x: 0.09875244, y: -0.09875244, z: 0.47856933}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 76
+    position: {x: 0.3469702, y: -0.0880603, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 431
+    position: {x: 0.3469702, y: -0.0880603, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 282
+    position: {x: 0.18394287, y: -0.18394287, z: 0.4252783}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 22
+    position: {x: 0.35355225, y: -3.1286616e-11, z: 0.35355225}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 432
+    position: {x: 0.35355225, y: -3.1286616e-11, z: 0.35355225}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 281
+    position: {x: 0.2637085, y: -0.17487915, z: 0.3852368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 75
+    position: {x: 0.33134764, y: -0.1701416, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 430
+    position: {x: 0.33134764, y: -0.1701416, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 278
+    position: {x: 0.24850342, y: -0.24850342, z: 0.3535864}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 253
+    position: {x: 0.40558106, y: -0.0902124, z: 0.2754956}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 283
+    position: {x: 0.09450744, y: -0.19199951, z: 0.45026365}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 279
+    position: {x: 0.17487915, y: -0.2637085, z: 0.3852368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 74
+    position: {x: 0.30890137, y: -0.24019286, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 425
+    position: {x: 0.30890137, y: -0.24019286, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 125
+    position: {x: 0.41573486, y: 2.2700987e-11, z: 0.27778563}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 252
+    position: {x: 0.3852368, y: -0.17487915, z: 0.2637085}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 144
+    position: {x: 0.23979822, y: -0.15155315, z: 0.6142124}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 310
+    position: {x: 0.24109216, y: -0.057570614, z: 0.60382664}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 143
+    position: {x: 0.3262423, y: -0.15155315, z: 0.5680088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 285
+    position: {x: 0.24045618, y: -0.2460606, z: 0.6025375}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 145
+    position: {x: 0.14600183, y: -0.15155315, z: 0.64266455}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 307
+    position: {x: 0.32493126, y: -0.06187603, z: 0.55924165}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 284
+    position: {x: 0.32395226, y: -0.24176556, z: 0.55785495}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 286
+    position: {x: 0.14720911, y: -0.2503056, z: 0.6308432}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 76
+    position: {x: 0.39542687, y: -0.23961344, z: 0.4992441}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 431
+    position: {x: 0.39542687, y: -0.23961344, z: 0.4992441}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 282
+    position: {x: 0.23239954, y: -0.335496, z: 0.5775522}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 22
+    position: {x: 0.40200892, y: -0.15155315, z: 0.5058261}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 432
+    position: {x: 0.40200892, y: -0.15155315, z: 0.5058261}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 281
+    position: {x: 0.31216517, y: -0.3264323, z: 0.5375107}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 75
+    position: {x: 0.3798043, y: -0.32169473, z: 0.48362154}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 430
+    position: {x: 0.3798043, y: -0.32169473, z: 0.48362154}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 278
+    position: {x: 0.2969601, y: -0.40005657, z: 0.5058603}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 253
+    position: {x: 0.45403773, y: -0.24176556, z: 0.42776948}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 283
+    position: {x: 0.14296411, y: -0.34355265, z: 0.6025375}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 279
+    position: {x: 0.22333582, y: -0.41526166, z: 0.5375107}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 74
+    position: {x: 0.35735804, y: -0.391746, z: 0.46117526}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 425
+    position: {x: 0.35735804, y: -0.391746, z: 0.46117526}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 125
+    position: {x: 0.46419153, y: -0.15155315, z: 0.43005952}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 252
+    position: {x: 0.43369347, y: -0.3264323, z: 0.4159824}
+--- !u!114 &-6437598121299390144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 22 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 6056053591924063226}
+  nextAction: {fileID: 3467818081566986623}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 347
+    position: {x: -0.40696776, y: 0.27555177, z: 0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 152
+    position: {x: -0.41374755, y: 0.28022215, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 480
+    position: {x: -0.41374755, y: 0.28022215, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.3865088, y: 0.26374754, z: 0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 348
+    position: {x: -0.45155272, y: 0.19184203, z: 0.09482116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 64
+    position: {x: -0.34812742, y: 0.34722656, z: 0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 478
+    position: {x: -0.34812742, y: 0.34722656, z: 0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 153
+    position: {x: -0.45984372, y: 0.19545898, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 481
+    position: {x: -0.45984372, y: 0.19545898, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.4265039, y: 0.18374267, z: 0.18456665}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 20
+    position: {x: -0.3536914, y: 0.3527881, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 401
+    position: {x: -0.3536914, y: 0.3527881, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 471
+    position: {x: -0.3536914, y: 0.3527881, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 479
+    position: {x: -0.3536914, y: 0.3527881, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.33247313, y: 0.33156982, z: 0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.33247313, y: 0.33156982, z: 0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.35475096, y: 0.24850342, z: 0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 334
+    position: {x: -0.40696776, y: 0.27555177, z: -0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.30995116, y: 0.30908936, z: 0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.30995116, y: 0.30908936, z: 0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.3865088, y: 0.17465332, z: 0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 226
+    position: {x: -0.2764746, y: 0.40607908, z: 0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 67
+    position: {x: -0.34812742, y: 0.34722656, z: -0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 470
+    position: {x: -0.34812742, y: 0.34722656, z: -0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 116
+    position: {x: -0.2811499, y: 0.41286132, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 402
+    position: {x: -0.2811499, y: 0.41286132, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 225
+    position: {x: -0.26464355, y: 0.3856372, z: 0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 349
+    position: {x: -0.47995603, y: 0.09823791, z: 0.09908752}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 337
+    position: {x: -0.45155272, y: 0.19184203, z: -0.09482116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 239
+    position: {x: -0.2764746, y: 0.40607908, z: -0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 154
+    position: {x: -0.4896582, y: 0.10029724, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 482
+    position: {x: -0.4896582, y: 0.10029724, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 346
+    position: {x: -0.45155272, y: 0.09398254, z: 0.19263549}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 347
+    position: {x: -0.4459442, y: 0.26925108, z: 0.098036975}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 152
+    position: {x: -0.45272398, y: 0.27392146, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 480
+    position: {x: -0.45272398, y: 0.27392146, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.42548525, y: 0.25744686, z: 0.18297412}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 348
+    position: {x: -0.49052918, y: 0.18554133, z: 0.10233873}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 64
+    position: {x: -0.38710386, y: 0.34092587, z: 0.09587207}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 478
+    position: {x: -0.38710386, y: 0.34092587, z: 0.09587207}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 153
+    position: {x: -0.4988202, y: 0.18915829, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 481
+    position: {x: -0.4988202, y: 0.18915829, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.46548033, y: 0.17744198, z: 0.19208422}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 20
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 401
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 471
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 479
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.3714496, y: 0.32526913, z: 0.17823046}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.3714496, y: 0.32526913, z: 0.17823046}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.39372742, y: 0.24220273, z: 0.2567534}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 334
+    position: {x: -0.4459442, y: 0.26925108, z: -0.08300183}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.34892762, y: 0.30278867, z: 0.24842334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.34892762, y: 0.30278867, z: 0.24842334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.42548525, y: 0.16835263, z: 0.27216113}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 226
+    position: {x: -0.31545103, y: 0.3997784, z: 0.098036975}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 67
+    position: {x: -0.38710386, y: 0.34092587, z: -0.080836914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 470
+    position: {x: -0.38710386, y: 0.34092587, z: -0.080836914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 116
+    position: {x: -0.3201263, y: 0.40656066, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 402
+    position: {x: -0.3201263, y: 0.40656066, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 225
+    position: {x: -0.30361998, y: 0.3793365, z: 0.18297412}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 349
+    position: {x: -0.51893246, y: 0.091937214, z: 0.1066051}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 337
+    position: {x: -0.49052918, y: 0.18554133, z: -0.08730359}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 239
+    position: {x: -0.31545103, y: 0.3997784, z: -0.08300183}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 154
+    position: {x: -0.52863467, y: 0.093996555, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 482
+    position: {x: -0.52863467, y: 0.093996555, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 346
+    position: {x: -0.49052918, y: 0.08768186, z: 0.20015307}
+--- !u!114 &-4624223615426383513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 16 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 6667845381986139221}
+  nextAction: {fileID: 6056053591924063226}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 21
+    position: {x: -0.00000015735625, y: 0.3527881, z: -0.3536914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 505
+    position: {x: -0.00000015735625, y: 0.3527881, z: -0.3536914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 70
+    position: {x: -0.08835449, y: 0.34722656, z: -0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 514
+    position: {x: -0.08835449, y: 0.34722656, z: -0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 383
+    position: {x: -0.090518795, y: 0.27555177, z: -0.40696776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 69
+    position: {x: -0.17071289, y: 0.33156982, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 513
+    position: {x: -0.17071289, y: 0.33156982, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 164
+    position: {x: -0.00000018119812, y: 0.28022215, z: -0.41374755}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 380
+    position: {x: -0.17545654, y: 0.26374754, z: -0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 235
+    position: {x: -0.090518795, y: 0.40607908, z: -0.2764746}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 68
+    position: {x: -0.24090576, y: 0.30908936, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 508
+    position: {x: -0.24090576, y: 0.30908936, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 377
+    position: {x: -0.24923584, y: 0.24850342, z: -0.35475096}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 234
+    position: {x: -0.17545654, y: 0.3856372, z: -0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 384
+    position: {x: -0.09482116, y: 0.19184203, z: -0.45155272}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 381
+    position: {x: -0.18456665, y: 0.18374267, z: -0.4265039}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 6
+    position: {x: -0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 467
+    position: {x: -0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 510
+    position: {x: -0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 233
+    position: {x: -0.24923584, y: 0.35385984, z: -0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 378
+    position: {x: -0.26464355, y: 0.17465332, z: -0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 95
+    position: {x: -0.30995116, y: 0.24017334, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 509
+    position: {x: -0.30995116, y: 0.24017334, z: -0.30995116}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 21
+    position: {x: -0.16755047, y: 0.6264225, z: -0.5298428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 505
+    position: {x: -0.16755047, y: 0.6264225, z: -0.5298428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 70
+    position: {x: -0.25590482, y: 0.620861, z: -0.5242788}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 514
+    position: {x: -0.25590482, y: 0.620861, z: -0.5242788}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 383
+    position: {x: -0.25806913, y: 0.5491862, z: -0.58311915}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 69
+    position: {x: -0.3382632, y: 0.6052042, z: -0.50862455}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 513
+    position: {x: -0.3382632, y: 0.6052042, z: -0.50862455}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 164
+    position: {x: -0.1675505, y: 0.5538566, z: -0.58989894}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 380
+    position: {x: -0.34300685, y: 0.537382, z: -0.5626602}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 235
+    position: {x: -0.25806913, y: 0.6797135, z: -0.452626}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 68
+    position: {x: -0.4084561, y: 0.5827238, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 508
+    position: {x: -0.4084561, y: 0.5827238, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 377
+    position: {x: -0.41678616, y: 0.5221379, z: -0.5309024}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 234
+    position: {x: -0.34300685, y: 0.6592716, z: -0.44079494}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 384
+    position: {x: -0.26237148, y: 0.46547645, z: -0.62770414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 381
+    position: {x: -0.35211697, y: 0.4573771, z: -0.6026553}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 6
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 467
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 510
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 233
+    position: {x: -0.41678616, y: 0.6274943, z: -0.42538723}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 378
+    position: {x: -0.43219388, y: 0.44828776, z: -0.5626602}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 95
+    position: {x: -0.47750148, y: 0.5138078, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 509
+    position: {x: -0.47750148, y: 0.5138078, z: -0.48610255}
+--- !u!114 &-3390158669515056585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 18 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 4933104498083178591}
+  nextAction: {fileID: -1185899567726896419}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.46548033, y: 0.17744198, z: 0.19208422}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 348
+    position: {x: -0.49052918, y: 0.18554133, z: 0.10233873}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.42548525, y: 0.16835263, z: 0.27216113}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.42548525, y: 0.25744686, z: 0.18297412}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 343
+    position: {x: -0.40696776, y: 0.089677125, z: 0.2764746}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.39372742, y: 0.24220273, z: 0.2567534}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.34892762, y: 0.30278867, z: 0.24842334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.34892762, y: 0.30278867, z: 0.24842334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 91
+    position: {x: -0.34812742, y: 0.08750671, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 476
+    position: {x: -0.34812742, y: 0.08750671, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.33247313, y: 0.16989258, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.33247313, y: 0.16989258, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 24
+    position: {x: -0.35355225, y: 3.1286616e-11, z: 0.35355225}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 457
+    position: {x: -0.35355225, y: 3.1286616e-11, z: 0.35355225}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.30995116, y: 0.24017334, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.30995116, y: 0.24017334, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 302
+    position: {x: -0.2764746, y: 0.089677125, z: 0.40696776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.26464355, y: 0.17465332, z: 0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 88
+    position: {x: -0.3469702, y: -0.0880603, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 456
+    position: {x: -0.3469702, y: -0.0880603, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 137
+    position: {x: -0.27778563, y: 3.1432135e-11, z: 0.41573486}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 347
+    position: {x: -0.4459442, y: 0.26925108, z: 0.098036975}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.3714496, y: 0.32526913, z: 0.17823046}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.3714496, y: 0.32526913, z: 0.17823046}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.6531631, y: 0.39376846, z: 0.371833}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 348
+    position: {x: -0.6782119, y: 0.4018678, z: 0.2820875}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.613168, y: 0.3846791, z: 0.4519099}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.613168, y: 0.47377333, z: 0.36272287}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 343
+    position: {x: -0.5946505, y: 0.3060036, z: 0.45622337}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.58141017, y: 0.4585292, z: 0.4365022}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.53661036, y: 0.51911515, z: 0.4281721}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.53661036, y: 0.51911515, z: 0.4281721}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 91
+    position: {x: -0.5358102, y: 0.3038332, z: 0.5278762}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 476
+    position: {x: -0.5358102, y: 0.3038332, z: 0.5278762}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.5201559, y: 0.38621905, z: 0.51222193}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.5201559, y: 0.38621905, z: 0.51222193}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 24
+    position: {x: -0.54123497, y: 0.21632648, z: 0.533301}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 457
+    position: {x: -0.54123497, y: 0.21632648, z: 0.533301}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.4976339, y: 0.45649981, z: 0.48969993}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.4976339, y: 0.45649981, z: 0.48969993}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 302
+    position: {x: -0.46415734, y: 0.3060036, z: 0.58671653}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.4523263, y: 0.3909798, z: 0.5662576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 88
+    position: {x: -0.53465295, y: 0.12826619, z: 0.526719}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 456
+    position: {x: -0.53465295, y: 0.12826619, z: 0.526719}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 137
+    position: {x: -0.46546838, y: 0.21632648, z: 0.59548366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 347
+    position: {x: -0.63362694, y: 0.48557755, z: 0.27778575}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.55913234, y: 0.5415956, z: 0.35797924}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.55913234, y: 0.5415956, z: 0.35797924}
+--- !u!114 &-3052890941560280892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 8 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -21570274476002510}
+  nextAction: {fileID: 0}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: 0.12114623, y: 0.71424735, z: 0.09010717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.08112611, y: 0.71424735, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.08112611, y: 0.71424735, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: 0.020009711, y: 0.71424735, z: -0.011028662}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.079077765, y: 0.7045891, z: -0.008980319}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.17262574, y: 0.6762005, z: 0.18492836}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.17626588, y: 0.6844915, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.17626588, y: 0.6844915, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 214
+    position: {x: 0.09908752, y: 0.4791992, z: -0.09908752}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: -0.26500344, y: 1.132626, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: -0.16386697, y: 1.1214834, z: -0.19752768}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.3661393, y: 1.1214834, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.3661393, y: 1.1214834, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: -0.2650035, y: 1.1214834, z: -0.2986635}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.36409098, y: 1.1118252, z: -0.29661518}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.45763892, y: 1.0834366, z: -0.10270649}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.4612791, y: 1.0917276, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.4612791, y: 1.0917276, z: -0.19752765}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 214
+    position: {x: -0.18592568, y: 0.8864353, z: -0.3867224}
+--- !u!114 &-2831246665989430995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 14 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -1185899567726896419}
+  nextAction: {fileID: -8415130406230231434}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 298
+    position: {x: -0.06132815, y: 0.32090232, z: 0.62081087}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 297
+    position: {x: -0.14626528, y: 0.3090981, z: 0.6003519}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 61
+    position: {x: -0.059163235, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 440
+    position: {x: -0.059163235, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 301
+    position: {x: -0.06562991, y: 0.23719259, z: 0.66539586}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 60
+    position: {x: -0.14152163, y: 0.37692037, z: 0.54631627}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 439
+    position: {x: -0.14152163, y: 0.37692037, z: 0.54631627}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 140
+    position: {x: 0.029191323, y: 0.3255727, z: 0.62759066}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 19
+    position: {x: 0.029191315, y: 0.39813864, z: 0.5675345}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 441
+    position: {x: 0.029191315, y: 0.39813864, z: 0.5675345}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 141
+    position: {x: 0.02919133, y: 0.24080953, z: 0.67368686}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 300
+    position: {x: -0.15537539, y: 0.22909322, z: 0.640347}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 59
+    position: {x: -0.2117145, y: 0.3544399, z: 0.5237943}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 438
+    position: {x: -0.2117145, y: 0.3544399, z: 0.5237943}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 296
+    position: {x: -0.22004458, y: 0.29385397, z: 0.5685941}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 58
+    position: {x: 0.11754575, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 448
+    position: {x: 0.11754575, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 311
+    position: {x: 0.119710654, y: 0.32090232, z: 0.62081087}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 227
+    position: {x: -0.14626528, y: 0.43098775, z: 0.47848666}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 298
+    position: {x: 0.019234203, y: 0.04111311, z: 0.3572446}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 297
+    position: {x: -0.06570293, y: 0.029308885, z: 0.33678567}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 61
+    position: {x: 0.021399118, y: 0.1127879, z: 0.29840428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 440
+    position: {x: 0.021399118, y: 0.1127879, z: 0.29840428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 301
+    position: {x: 0.014932446, y: -0.042596623, z: 0.4018296}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 60
+    position: {x: -0.06095928, y: 0.09713116, z: 0.28275}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 439
+    position: {x: -0.06095928, y: 0.09713116, z: 0.28275}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 140
+    position: {x: 0.109753676, y: 0.04578349, z: 0.3640244}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 19
+    position: {x: 0.10975367, y: 0.11834943, z: 0.30396825}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 441
+    position: {x: 0.10975367, y: 0.11834943, z: 0.30396825}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 141
+    position: {x: 0.10975368, y: -0.03897968, z: 0.4101206}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 300
+    position: {x: -0.07481304, y: -0.050695986, z: 0.37678075}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 59
+    position: {x: -0.13115215, y: 0.074650705, z: 0.26022804}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 438
+    position: {x: -0.13115215, y: 0.074650705, z: 0.26022804}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 296
+    position: {x: -0.13948223, y: 0.014064759, z: 0.30502784}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 58
+    position: {x: 0.1981081, y: 0.1127879, z: 0.29840428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 448
+    position: {x: 0.1981081, y: 0.1127879, z: 0.29840428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 311
+    position: {x: 0.200273, y: 0.04111311, z: 0.3572446}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 227
+    position: {x: -0.06570293, y: 0.15119854, z: 0.2149204}
+--- !u!114 &-1185899567726896419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 15 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -3390158669515056585}
+  nextAction: {fileID: -2831246665989430995}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 152
+    position: {x: -0.45272398, y: 0.27392146, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 480
+    position: {x: -0.45272398, y: 0.27392146, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 153
+    position: {x: -0.4988202, y: 0.18915829, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 481
+    position: {x: -0.4988202, y: 0.18915829, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 334
+    position: {x: -0.4459442, y: 0.26925108, z: -0.08300183}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 337
+    position: {x: -0.49052918, y: 0.18554133, z: -0.08730359}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 20
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 401
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 471
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 479
+    position: {x: -0.39266783, y: 0.3464874, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 67
+    position: {x: -0.38710386, y: 0.34092587, z: -0.080836914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 470
+    position: {x: -0.38710386, y: 0.34092587, z: -0.080836914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 336
+    position: {x: -0.4265039, y: 0.18374267, z: -0.18456665}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 340
+    position: {x: -0.47995603, y: 0.09823791, z: -0.09908752}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 64
+    position: {x: -0.38710386, y: 0.34092587, z: 0.09587207}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 478
+    position: {x: -0.38710386, y: 0.34092587, z: 0.09587207}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 333
+    position: {x: -0.3865088, y: 0.26374754, z: -0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 66
+    position: {x: -0.33247313, y: 0.33156982, z: -0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 469
+    position: {x: -0.33247313, y: 0.33156982, z: -0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 339
+    position: {x: -0.45155272, y: 0.09398254, z: -0.19263549}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 239
+    position: {x: -0.31545103, y: 0.3997784, z: -0.08300183}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 332
+    position: {x: -0.35475096, y: 0.24850342, z: -0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 335
+    position: {x: -0.3865088, y: 0.17465332, z: -0.26464355}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 152
+    position: {x: -0.69752645, y: 0.51050735, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 480
+    position: {x: -0.69752645, y: 0.51050735, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 153
+    position: {x: -0.74362266, y: 0.42574415, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 481
+    position: {x: -0.74362266, y: 0.42574415, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 334
+    position: {x: -0.69074667, y: 0.50583696, z: -0.20224306}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 337
+    position: {x: -0.73533165, y: 0.4221272, z: -0.20654482}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 20
+    position: {x: -0.6374703, y: 0.58307326, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 401
+    position: {x: -0.6374703, y: 0.58307326, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 471
+    position: {x: -0.6374703, y: 0.58307326, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 479
+    position: {x: -0.6374703, y: 0.58307326, z: -0.11172366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 67
+    position: {x: -0.63190633, y: 0.5775117, z: -0.20007816}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 470
+    position: {x: -0.63190633, y: 0.5775117, z: -0.20007816}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 336
+    position: {x: -0.6713064, y: 0.42032853, z: -0.30380788}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 340
+    position: {x: -0.7247585, y: 0.33482376, z: -0.21832876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 64
+    position: {x: -0.63190633, y: 0.5775117, z: -0.02336917}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 478
+    position: {x: -0.63190633, y: 0.5775117, z: -0.02336917}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 333
+    position: {x: -0.6313113, y: 0.5003334, z: -0.29469776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 66
+    position: {x: -0.57727563, y: 0.56815565, z: -0.28995413}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 469
+    position: {x: -0.57727563, y: 0.56815565, z: -0.28995413}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 339
+    position: {x: -0.6963552, y: 0.3305684, z: -0.3118767}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 239
+    position: {x: -0.5602535, y: 0.6363642, z: -0.20224306}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 332
+    position: {x: -0.59955347, y: 0.48508927, z: -0.36847708}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 335
+    position: {x: -0.6313113, y: 0.41123918, z: -0.3838848}
+--- !u!114 &-21570274476002510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 9 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 5594148934129443453}
+  nextAction: {fileID: -3052890941560280892}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: -0.07050964, y: 0.631469, z: 0.3665818}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: -0.0748114, y: 0.6762005, z: 0.28274268}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: 0.020009805, y: 0.6382513, z: 0.3712571}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: 0.020009786, y: 0.6844915, z: 0.28638285}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: -0.16455689, y: 0.6511712, z: 0.27467385}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.11483092, y: 0.6762005, z: 0.28274268}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: 0.020009771, y: 0.71424735, z: 0.19124307}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: -0.079077765, y: 0.7045891, z: 0.18919472}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.11909728, y: 0.7045891, z: 0.18919472}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: 0.28981927, y: 1.0135496, z: 0.35496366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: 0.2855175, y: 1.0582811, z: 0.27112454}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: 0.38033873, y: 1.0203319, z: 0.35963896}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: 0.3803387, y: 1.0665721, z: 0.27476472}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: 0.19577202, y: 1.0332518, z: 0.2630557}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.47515982, y: 1.0582811, z: 0.27112454}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: 0.38033867, y: 1.0963279, z: 0.17962493}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: 0.28125113, y: 1.0866697, z: 0.17757659}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.4794262, y: 1.0866697, z: 0.17757659}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 317adc8a5bfa9ca4cb3eb17f7bafd39f, type: 3}
+  m_Name: Main Stream
+  m_EditorClassIdentifier: 
+  history: {fileID: 0}
+  parent: {fileID: 0}
+  actions:
+  - {fileID: 3361173562777817864}
+  - {fileID: 5674668381910278036}
+  - {fileID: 5924033316408866522}
+  - {fileID: 6667845381986139221}
+  - {fileID: -4624223615426383513}
+  - {fileID: 6056053591924063226}
+  - {fileID: -6437598121299390144}
+  - {fileID: 3467818081566986623}
+  - {fileID: 4228859403259349485}
+  - {fileID: 7828281448640477545}
+  - {fileID: -8462521146836684658}
+  - {fileID: -6477574201709889847}
+  - {fileID: 3387560876402200665}
+  - {fileID: 4933104498083178591}
+  - {fileID: -3390158669515056585}
+  - {fileID: -1185899567726896419}
+  - {fileID: -2831246665989430995}
+  - {fileID: -8415130406230231434}
+  - {fileID: 3065115408961580397}
+  - {fileID: 1497015171167984471}
+  - {fileID: 5594148934129443453}
+  - {fileID: -21570274476002510}
+  - {fileID: -3052890941560280892}
+  currentAction: {fileID: -3052890941560280892}
+--- !u!114 &1497015171167984471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 5 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 3065115408961580397}
+  nextAction: {fileID: 5594148934129443453}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 91
+    position: {x: -0.5358102, y: 0.3038332, z: 0.5278762}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 476
+    position: {x: -0.5358102, y: 0.3038332, z: 0.5278762}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 343
+    position: {x: -0.5946505, y: 0.3060036, z: 0.45622337}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 302
+    position: {x: -0.46415734, y: 0.3060036, z: 0.58671653}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 24
+    position: {x: -0.54123497, y: 0.21632648, z: 0.533301}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 457
+    position: {x: -0.54123497, y: 0.21632648, z: 0.533301}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 137
+    position: {x: -0.46546838, y: 0.21632648, z: 0.59548366}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 91
+    position: {x: -0.58174855, y: 0.14434665, z: 0.73732}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 476
+    position: {x: -0.58174855, y: 0.14434665, z: 0.73732}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 343
+    position: {x: -0.6405889, y: 0.14651707, z: 0.6656672}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 302
+    position: {x: -0.5100957, y: 0.14651707, z: 0.79616034}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 24
+    position: {x: -0.58717334, y: 0.056839943, z: 0.7427448}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 457
+    position: {x: -0.58717334, y: 0.056839943, z: 0.7427448}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 137
+    position: {x: -0.5114068, y: 0.056839943, z: 0.80492747}
+--- !u!114 &3065115408961580397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 10 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -8415130406230231434}
+  nextAction: {fileID: 1497015171167984471}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.5201559, y: 0.38621905, z: 0.51222193}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.5201559, y: 0.38621905, z: 0.51222193}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.4976339, y: 0.45649981, z: 0.48969993}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.4976339, y: 0.45649981, z: 0.48969993}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.47651818, y: 0.50422686, z: 0.4685842}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.58141017, y: 0.4585292, z: 0.4365022}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.53661036, y: 0.51911515, z: 0.4281721}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.53661036, y: 0.51911515, z: 0.4281721}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.4523263, y: 0.3909798, z: 0.5662576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.613168, y: 0.3846791, z: 0.4519099}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.55913234, y: 0.5415956, z: 0.35797924}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.55913234, y: 0.5415956, z: 0.35797924}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.613168, y: 0.47377333, z: 0.36272287}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.6531631, y: 0.39376846, z: 0.371833}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.6391908, y: 0.8721092, z: 0.47881186}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.6391908, y: 0.8721092, z: 0.47881186}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.6166688, y: 0.94238997, z: 0.45628986}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.6166688, y: 0.94238997, z: 0.45628986}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.70044506, y: 0.9444194, z: 0.40309212}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 62
+    position: {x: -0.65564525, y: 1.0050054, z: 0.39476204}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 472
+    position: {x: -0.65564525, y: 1.0050054, z: 0.39476204}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.5713612, y: 0.8768699, z: 0.5328475}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.7322029, y: 0.8705692, z: 0.41849983}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 63
+    position: {x: -0.6781672, y: 1.0274857, z: 0.32456917}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 477
+    position: {x: -0.6781672, y: 1.0274857, z: 0.32456917}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 344
+    position: {x: -0.7322029, y: 0.9596635, z: 0.3293128}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 345
+    position: {x: -0.77219796, y: 0.8796586, z: 0.33842292}
+--- !u!114 &3361173562777817864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 16 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 0}
+  nextAction: {fileID: 5674668381910278036}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: -0.18456665, y: 0.42578125, z: 0.18456665}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.19263549, y: 0.45081055, z: 0.09482116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: -0.09482116, y: 0.45081055, z: 0.19263549}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: -0.09908752, y: 0.4791992, z: 0.09908752}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: -0.090519406, y: 0.40607908, z: 0.2764746}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: 0.000000015497207, y: 0.48885742, z: 0.101135865}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: 0.000000030994414, y: 0.45910156, z: 0.19627564}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.101135865, y: 0.48885742, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.101135865, y: 0.48885742, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.19627564, y: 0.45910156, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.19627564, y: 0.45910156, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: 0.000000004764297, y: 0.5, z: -0.0000000047683715}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.09908752, y: 0.4791992, z: 0.09908752}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: 0.000000047683713, y: 0.41286132, z: 0.2811499}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.09482116, y: 0.45081055, z: 0.19263549}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: 0.101136476, y: 0.48885742, z: -0.000000032186506}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.09908752, y: 0.4791992, z: -0.09908752}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: -0.000000044107438, y: 0.48885742, z: -0.101135865}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: -0.22205201, y: 0.6998503, z: 0.20430437}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.23012085, y: 0.7248796, z: 0.11455888}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: -0.13230652, y: 0.7248796, z: 0.21237321}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: -0.13657288, y: 0.75326824, z: 0.11882524}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: -0.12800476, y: 0.6801481, z: 0.29621232}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: -0.037485346, y: 0.76292646, z: 0.120873585}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: -0.03748533, y: 0.7331706, z: 0.21601336}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.13862123, y: 0.76292646, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.13862123, y: 0.76292646, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.233761, y: 0.7331706, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.233761, y: 0.7331706, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.06160216, y: 0.75326824, z: 0.11882524}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: -0.037485313, y: 0.6869304, z: 0.3008876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.0573358, y: 0.7248796, z: 0.21237321}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: 0.063651115, y: 0.76292646, z: 0.019737689}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.13657288, y: 0.75326824, z: -0.0793498}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: -0.037485406, y: 0.76292646, z: -0.081398144}
+--- !u!114 &3387560876402200665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 25 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -6477574201709889847}
+  nextAction: {fileID: 4933104498083178591}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 294
+    position: {x: -0.09450744, y: -0.19199951, z: 0.45026365}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 134
+    position: {x: 0.0000000667572, y: -0.2801587, z: 0.41236326}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 293
+    position: {x: -0.09021179, y: -0.2754956, z: 0.40558106}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 291
+    position: {x: -0.18394287, y: -0.18394287, z: 0.4252783}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 290
+    position: {x: -0.17487793, y: -0.2637085, z: 0.3852368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 16
+    position: {x: 0.000000057220458, y: -0.35251465, z: 0.35251465}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 429
+    position: {x: 0.000000057220458, y: -0.35251465, z: 0.35251465}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 40
+    position: {x: -0.0880603, y: -0.3469702, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 436
+    position: {x: -0.0880603, y: -0.3469702, z: 0.3469702}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 39
+    position: {x: -0.1701416, y: -0.33134764, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 435
+    position: {x: -0.1701416, y: -0.33134764, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 287
+    position: {x: -0.24850342, y: -0.24850342, z: 0.3535864}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 288
+    position: {x: -0.2637085, y: -0.17487793, z: 0.3852368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 38
+    position: {x: -0.24019286, y: -0.30890137, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 433
+    position: {x: -0.24019286, y: -0.30890137, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 189
+    position: {x: -0.17487793, y: -0.3852368, z: 0.2637085}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 190
+    position: {x: -0.0902124, y: -0.40558106, z: 0.2754956}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 104
+    position: {x: 0.000000047683713, y: -0.41236326, z: 0.2801587}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 3
+    position: {x: -0.28782713, y: -0.28782713, z: 0.28782713}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 434
+    position: {x: -0.28782713, y: -0.28782713, z: 0.28782713}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 449
+    position: {x: -0.28782713, y: -0.28782713, z: 0.28782713}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 86
+    position: {x: -0.30890137, y: -0.24019286, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 450
+    position: {x: -0.30890137, y: -0.24019286, z: 0.30890137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 188
+    position: {x: -0.24850342, y: -0.3535864, z: 0.24850342}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 35
+    position: {x: -0.30890137, y: -0.30890137, z: 0.24019286}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 451
+    position: {x: -0.30890137, y: -0.30890137, z: 0.24019286}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 87
+    position: {x: -0.33134764, y: -0.1701416, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 455
+    position: {x: -0.33134764, y: -0.1701416, z: 0.33134764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 192
+    position: {x: -0.18394287, y: -0.4252783, z: 0.18394287}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 191
+    position: {x: -0.2637085, y: -0.3852368, z: 0.17487793}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 314
+    position: {x: -0.3535864, y: -0.24850342, z: 0.24850342}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 193
+    position: {x: -0.09450744, y: -0.45026365, z: 0.19199951}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 36
+    position: {x: -0.33134764, y: -0.33134764, z: 0.1701416}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 452
+    position: {x: -0.33134764, y: -0.33134764, z: 0.1701416}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 315
+    position: {x: -0.3852368, y: -0.2637085, z: 0.17487915}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 294
+    position: {x: -0.1422212, y: -0.45153576, z: 0.56480014}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 134
+    position: {x: -0.04771369, y: -0.53969496, z: 0.5268998}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 293
+    position: {x: -0.13792554, y: -0.53503186, z: 0.5201176}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 291
+    position: {x: -0.23165663, y: -0.44347912, z: 0.53981483}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 290
+    position: {x: -0.22259168, y: -0.52324474, z: 0.49977332}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 16
+    position: {x: -0.047713697, y: -0.6120509, z: 0.46705118}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 429
+    position: {x: -0.047713697, y: -0.6120509, z: 0.46705118}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 40
+    position: {x: -0.13577405, y: -0.60650647, z: 0.46150672}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 436
+    position: {x: -0.13577405, y: -0.60650647, z: 0.46150672}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 39
+    position: {x: -0.21785535, y: -0.5908839, z: 0.44588417}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 435
+    position: {x: -0.21785535, y: -0.5908839, z: 0.44588417}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 287
+    position: {x: -0.29621717, y: -0.5080397, z: 0.46812293}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 288
+    position: {x: -0.31142226, y: -0.4344142, z: 0.49977332}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 38
+    position: {x: -0.28790662, y: -0.56843764, z: 0.4234379}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 433
+    position: {x: -0.28790662, y: -0.56843764, z: 0.4234379}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 189
+    position: {x: -0.22259168, y: -0.64477307, z: 0.37824503}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 190
+    position: {x: -0.13792616, y: -0.6651173, z: 0.3900321}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 104
+    position: {x: -0.047713708, y: -0.67189956, z: 0.39469522}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 3
+    position: {x: -0.3355409, y: -0.5473634, z: 0.40236366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 434
+    position: {x: -0.3355409, y: -0.5473634, z: 0.40236366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 449
+    position: {x: -0.3355409, y: -0.5473634, z: 0.40236366}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 86
+    position: {x: -0.35661513, y: -0.49972913, z: 0.4234379}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 450
+    position: {x: -0.35661513, y: -0.49972913, z: 0.4234379}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 188
+    position: {x: -0.29621717, y: -0.6131227, z: 0.36303994}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 35
+    position: {x: -0.35661513, y: -0.56843764, z: 0.35472938}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 451
+    position: {x: -0.35661513, y: -0.56843764, z: 0.35472938}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 87
+    position: {x: -0.3790614, y: -0.42967784, z: 0.44588417}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 455
+    position: {x: -0.3790614, y: -0.42967784, z: 0.44588417}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 192
+    position: {x: -0.23165663, y: -0.6848146, z: 0.29847938}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 191
+    position: {x: -0.31142226, y: -0.64477307, z: 0.28941447}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 314
+    position: {x: -0.40130016, y: -0.5080397, z: 0.36303994}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 193
+    position: {x: -0.1422212, y: -0.7097999, z: 0.30653602}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 36
+    position: {x: -0.3790614, y: -0.5908839, z: 0.2846781}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 452
+    position: {x: -0.3790614, y: -0.5908839, z: 0.2846781}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 315
+    position: {x: -0.43295056, y: -0.52324474, z: 0.28941566}
+--- !u!114 &3467818081566986623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 7 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -6437598121299390144}
+  nextAction: {fileID: 4228859403259349485}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 233
+    position: {x: -0.41678616, y: 0.6274943, z: -0.42538723}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 6
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 467
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 510
+    position: {x: -0.45638576, y: 0.5615348, z: -0.46498683}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 95
+    position: {x: -0.47750148, y: 0.5138078, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 509
+    position: {x: -0.47750148, y: 0.5138078, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 68
+    position: {x: -0.4084561, y: 0.5827238, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 508
+    position: {x: -0.4084561, y: 0.5827238, z: -0.48610255}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 377
+    position: {x: -0.41678616, y: 0.5221379, z: -0.5309024}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 234
+    position: {x: -0.34300685, y: 0.6592716, z: -0.44079494}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 69
+    position: {x: -0.3382632, y: 0.6052042, z: -0.50862455}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 513
+    position: {x: -0.3382632, y: 0.6052042, z: -0.50862455}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 233
+    position: {x: -0.31993696, y: 0.5183806, z: -0.32841966}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 6
+    position: {x: -0.35953656, y: 0.45242113, z: -0.36801925}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 467
+    position: {x: -0.35953656, y: 0.45242113, z: -0.36801925}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 510
+    position: {x: -0.35953656, y: 0.45242113, z: -0.36801925}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 95
+    position: {x: -0.38065228, y: 0.40469408, z: -0.38913497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 509
+    position: {x: -0.38065228, y: 0.40469408, z: -0.38913497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 68
+    position: {x: -0.31160688, y: 0.4736101, z: -0.38913497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 508
+    position: {x: -0.31160688, y: 0.4736101, z: -0.38913497}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 377
+    position: {x: -0.31993696, y: 0.4130242, z: -0.4339348}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 234
+    position: {x: -0.24615765, y: 0.5501579, z: -0.34382737}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 69
+    position: {x: -0.24141401, y: 0.49609053, z: -0.41165698}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 513
+    position: {x: -0.24141401, y: 0.49609053, z: -0.41165698}
+--- !u!114 &4228859403259349485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 3 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 3467818081566986623}
+  nextAction: {fileID: 7828281448640477545}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 235
+    position: {x: -0.25806913, y: 0.6797135, z: -0.452626}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 70
+    position: {x: -0.25590482, y: 0.620861, z: -0.5242788}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 514
+    position: {x: -0.25590482, y: 0.620861, z: -0.5242788}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 21
+    position: {x: -0.16755047, y: 0.6264225, z: -0.5298428}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 505
+    position: {x: -0.16755047, y: 0.6264225, z: -0.5298428}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 235
+    position: {x: -0.091287464, y: 0.6190157, z: -0.42024314}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 70
+    position: {x: -0.08912316, y: 0.5601632, z: -0.49189597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 514
+    position: {x: -0.08912316, y: 0.5601632, z: -0.49189597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 21
+    position: {x: -0.0007688105, y: 0.56572473, z: -0.49745995}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 505
+    position: {x: -0.0007688105, y: 0.56572473, z: -0.49745995}
+--- !u!114 &4933104498083178591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 20 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 3387560876402200665}
+  nextAction: {fileID: -3390158669515056585}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 317
+    position: {x: -0.3852368, y: -0.17487793, z: 0.2637085}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 318
+    position: {x: -0.4252783, y: -0.18394287, z: 0.18394287}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 320
+    position: {x: -0.40558106, y: -0.0902124, z: 0.2754956}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 321
+    position: {x: -0.45026365, y: -0.09450744, z: 0.19199951}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 322
+    position: {x: -0.47856933, y: -0.09875244, z: 0.09875244}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 156
+    position: {x: -0.46193847, y: -3.4924594e-11, z: 0.19134155}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 319
+    position: {x: -0.45026365, y: -0.19199951, z: 0.09450744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 157
+    position: {x: -0.49039063, y: -7.275958e-12, z: 0.09754516}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 349
+    position: {x: -0.51893246, y: 0.091937214, z: 0.1066051}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 148
+    position: {x: -0.4882324, y: -0.10079467, z: 0.000000038146972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 465
+    position: {x: -0.4882324, y: -0.10079467, z: 0.000000038146972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 12
+    position: {x: -0.5, y: 0.000000004764297, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 466
+    position: {x: -0.5, y: 0.000000004764297, z: 0}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 147
+    position: {x: -0.4585547, y: -0.19560547, z: 0.000000038528523}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 464
+    position: {x: -0.4585547, y: -0.19560547, z: 0.000000038528523}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 316
+    position: {x: -0.40558106, y: -0.2754956, z: 0.0902124}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 146
+    position: {x: -0.41236326, y: -0.2801587, z: 0.000000038146972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 463
+    position: {x: -0.41236326, y: -0.2801587, z: 0.000000038146972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 331
+    position: {x: -0.47856933, y: -0.09875244, z: -0.09875244}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 330
+    position: {x: -0.45026365, y: -0.19199951, z: -0.09450744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 155
+    position: {x: -0.41573486, y: -2.3137544e-11, z: 0.27778563}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 151
+    position: {x: -0.4896582, y: -0.000883606, z: -0.101135865}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 154
+    position: {x: -0.52863467, y: 0.093996555, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 482
+    position: {x: -0.52863467, y: 0.093996555, z: 0.007517576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 346
+    position: {x: -0.49052918, y: 0.08768186, z: 0.20015307}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 317
+    position: {x: -0.6908701, y: -0.3608294, z: 0.29045716}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 318
+    position: {x: -0.7309116, y: -0.36989433, z: 0.21069153}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 320
+    position: {x: -0.71121436, y: -0.27616388, z: 0.30224425}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 321
+    position: {x: -0.7558969, y: -0.28045893, z: 0.21874817}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 322
+    position: {x: -0.78420264, y: -0.2847039, z: 0.1255011}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 156
+    position: {x: -0.7675718, y: -0.18595147, z: 0.2180902}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 319
+    position: {x: -0.7558969, y: -0.37795097, z: 0.1212561}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 157
+    position: {x: -0.79602396, y: -0.18595147, z: 0.12429382}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 349
+    position: {x: -0.82456577, y: -0.09401426, z: 0.13335375}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 148
+    position: {x: -0.7938657, y: -0.28674614, z: 0.026748694}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 465
+    position: {x: -0.7938657, y: -0.28674614, z: 0.026748694}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 12
+    position: {x: -0.8056333, y: -0.18595147, z: 0.026748657}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 466
+    position: {x: -0.8056333, y: -0.18595147, z: 0.026748657}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 147
+    position: {x: -0.764188, y: -0.38155693, z: 0.026748696}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 464
+    position: {x: -0.764188, y: -0.38155693, z: 0.026748696}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 316
+    position: {x: -0.71121436, y: -0.46144706, z: 0.116961055}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 146
+    position: {x: -0.7179966, y: -0.46611017, z: 0.026748694}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 463
+    position: {x: -0.7179966, y: -0.46611017, z: 0.026748694}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 331
+    position: {x: -0.78420264, y: -0.2847039, z: -0.07200378}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 330
+    position: {x: -0.7558969, y: -0.37795097, z: -0.06775878}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 155
+    position: {x: -0.7213682, y: -0.18595147, z: 0.3045343}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 151
+    position: {x: -0.79529154, y: -0.18683508, z: -0.07438721}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 154
+    position: {x: -0.834268, y: -0.09195492, z: 0.034266233}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 482
+    position: {x: -0.834268, y: -0.09195492, z: 0.034266233}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 346
+    position: {x: -0.7961625, y: -0.09826961, z: 0.22690172}
+--- !u!114 &5594148934129443453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 6 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 1497015171167984471}
+  nextAction: {fileID: -21570274476002510}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.5713612, y: 0.8768699, z: 0.5328475}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.6391908, y: 0.8721092, z: 0.47881186}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.6391908, y: 0.8721092, z: 0.47881186}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.6166688, y: 0.94238997, z: 0.45628986}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.6166688, y: 0.94238997, z: 0.45628986}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.59555304, y: 0.990117, z: 0.43517414}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.7322029, y: 0.8705692, z: 0.41849983}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.70044506, y: 0.9444194, z: 0.40309212}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 299
+    position: {x: -0.23738885, y: 0.728987, z: 0.38597214}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 90
+    position: {x: -0.30521846, y: 0.72422624, z: 0.33193648}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 475
+    position: {x: -0.30521846, y: 0.72422624, z: 0.33193648}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 89
+    position: {x: -0.2826965, y: 0.794507, z: 0.30941448}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 473
+    position: {x: -0.2826965, y: 0.794507, z: 0.30941448}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 7
+    position: {x: -0.2615807, y: 0.8422341, z: 0.28829876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 437
+    position: {x: -0.2615807, y: 0.8422341, z: 0.28829876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 474
+    position: {x: -0.2615807, y: 0.8422341, z: 0.28829876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 342
+    position: {x: -0.39823055, y: 0.7226863, z: 0.27162445}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 341
+    position: {x: -0.36647272, y: 0.79653645, z: 0.25621673}
+--- !u!114 &5674668381910278036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 18 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 3361173562777817864}
+  nextAction: {fileID: 5924033316408866522}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 59
+    position: {x: -0.24090576, y: 0.30908936, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 438
+    position: {x: -0.24090576, y: 0.30908936, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 60
+    position: {x: -0.17071289, y: 0.33156982, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 439
+    position: {x: -0.17071289, y: 0.33156982, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 297
+    position: {x: -0.17545654, y: 0.26374754, z: 0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 296
+    position: {x: -0.24923584, y: 0.24850342, z: 0.35475096}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 61
+    position: {x: -0.08835449, y: 0.34722656, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 440
+    position: {x: -0.08835449, y: 0.34722656, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 298
+    position: {x: -0.090519406, y: 0.27555177, z: 0.40696776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 300
+    position: {x: -0.18456665, y: 0.18374267, z: 0.4265039}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 301
+    position: {x: -0.09482116, y: 0.19184203, z: 0.45155272}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 140
+    position: {x: 0.0000000667572, y: 0.28022215, z: 0.41374755}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 19
+    position: {x: 0.000000057220458, y: 0.3527881, z: 0.3536914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 441
+    position: {x: 0.000000057220458, y: 0.3527881, z: 0.3536914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 227
+    position: {x: -0.17545654, y: 0.3856372, z: 0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 141
+    position: {x: 0.000000076293944, y: 0.19545898, z: 0.45984372}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 58
+    position: {x: 0.08835449, y: 0.34722656, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 448
+    position: {x: 0.08835449, y: 0.34722656, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 311
+    position: {x: 0.090519406, y: 0.27555177, z: 0.40696776}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 312
+    position: {x: 0.09482116, y: 0.19184203, z: 0.45155272}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 217
+    position: {x: 0.090519406, y: 0.40607908, z: 0.2764746}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 304
+    position: {x: -0.09908752, y: 0.09823791, z: 0.47995603}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 224
+    position: {x: -0.24923584, y: 0.35385984, z: 0.24923584}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 59
+    position: {x: -0.2117145, y: 0.3544399, z: 0.5237943}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 438
+    position: {x: -0.2117145, y: 0.3544399, z: 0.5237943}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 60
+    position: {x: -0.14152163, y: 0.37692037, z: 0.54631627}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 439
+    position: {x: -0.14152163, y: 0.37692037, z: 0.54631627}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 297
+    position: {x: -0.14626528, y: 0.3090981, z: 0.6003519}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 296
+    position: {x: -0.22004458, y: 0.29385397, z: 0.5685941}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 61
+    position: {x: -0.059163235, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 440
+    position: {x: -0.059163235, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 298
+    position: {x: -0.06132815, y: 0.32090232, z: 0.62081087}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 300
+    position: {x: -0.15537539, y: 0.22909322, z: 0.640347}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 301
+    position: {x: -0.06562991, y: 0.23719259, z: 0.66539586}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 140
+    position: {x: 0.029191323, y: 0.3255727, z: 0.62759066}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 19
+    position: {x: 0.029191315, y: 0.39813864, z: 0.5675345}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 441
+    position: {x: 0.029191315, y: 0.39813864, z: 0.5675345}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 227
+    position: {x: -0.14626528, y: 0.43098775, z: 0.47848666}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 141
+    position: {x: 0.02919133, y: 0.24080953, z: 0.67368686}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 58
+    position: {x: 0.11754575, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 448
+    position: {x: 0.11754575, y: 0.3925771, z: 0.56197053}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 311
+    position: {x: 0.119710654, y: 0.32090232, z: 0.62081087}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 312
+    position: {x: 0.12401241, y: 0.23719259, z: 0.66539586}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 217
+    position: {x: 0.119710654, y: 0.45142964, z: 0.4903177}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 304
+    position: {x: -0.069896266, y: 0.14358845, z: 0.69379914}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 224
+    position: {x: -0.22004458, y: 0.3992104, z: 0.46307895}
+--- !u!114 &5924033316408866522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 21 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 5674668381910278036}
+  nextAction: {fileID: 6667845381986139221}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 305
+    position: {x: 0.24923584, y: 0.24850342, z: 0.35475096}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 77
+    position: {x: 0.30995116, y: 0.24017334, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 443
+    position: {x: 0.30995116, y: 0.24017334, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 5
+    position: {x: 0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 415
+    position: {x: 0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 444
+    position: {x: 0.28883544, y: 0.2879004, z: 0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 56
+    position: {x: 0.24090576, y: 0.30908936, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 442
+    position: {x: 0.24090576, y: 0.30908936, z: 0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 306
+    position: {x: 0.26464355, y: 0.17465332, z: 0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 78
+    position: {x: 0.33247313, y: 0.16989258, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 445
+    position: {x: 0.33247313, y: 0.16989258, z: 0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 53
+    position: {x: 0.30995116, y: 0.30908936, z: 0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 416
+    position: {x: 0.30995116, y: 0.30908936, z: 0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 260
+    position: {x: 0.35475096, y: 0.24850342, z: 0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 215
+    position: {x: 0.24923584, y: 0.35385984, z: 0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 263
+    position: {x: 0.3865088, y: 0.1746521, z: 0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 261
+    position: {x: 0.3865088, y: 0.26374754, z: 0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 54
+    position: {x: 0.33247313, y: 0.33156982, z: 0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 417
+    position: {x: 0.33247313, y: 0.33156982, z: 0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 264
+    position: {x: 0.4265039, y: 0.18374267, z: 0.18456665}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 218
+    position: {x: 0.26464355, y: 0.3856372, z: 0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 266
+    position: {x: 0.40696776, y: 0.089677125, z: 0.2764746}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 262
+    position: {x: 0.40696776, y: 0.27555177, z: 0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 79
+    position: {x: 0.34812742, y: 0.08750671, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 446
+    position: {x: 0.34812742, y: 0.08750671, z: 0.34812742}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 267
+    position: {x: 0.45155272, y: 0.09398254, z: 0.19263549}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 55
+    position: {x: 0.34812742, y: 0.34722656, z: 0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 418
+    position: {x: 0.34812742, y: 0.34722656, z: 0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 265
+    position: {x: 0.45155272, y: 0.19184203, z: 0.09482116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 268
+    position: {x: 0.47995603, y: 0.09823791, z: 0.09908752}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 305
+    position: {x: 0.54984665, y: 0.47589922, z: 0.30294117}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 77
+    position: {x: 0.61056197, y: 0.4675691, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 443
+    position: {x: 0.61056197, y: 0.4675691, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 5
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 415
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 444
+    position: {x: 0.5894462, y: 0.51529616, z: 0.23702565}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 56
+    position: {x: 0.54151654, y: 0.53648514, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 442
+    position: {x: 0.54151654, y: 0.53648514, z: 0.25814137}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 306
+    position: {x: 0.56525433, y: 0.4020491, z: 0.334699}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 78
+    position: {x: 0.63308394, y: 0.39728835, z: 0.28066334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 445
+    position: {x: 0.63308394, y: 0.39728835, z: 0.28066334}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 53
+    position: {x: 0.61056197, y: 0.53648514, z: 0.18909597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 416
+    position: {x: 0.61056197, y: 0.53648514, z: 0.18909597}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 260
+    position: {x: 0.6553618, y: 0.47589922, z: 0.19742605}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 215
+    position: {x: 0.54984665, y: 0.5812556, z: 0.19742605}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 263
+    position: {x: 0.6871196, y: 0.40204787, z: 0.21283376}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 261
+    position: {x: 0.6871196, y: 0.49114335, z: 0.12364675}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 54
+    position: {x: 0.63308394, y: 0.55896556, z: 0.1189031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 417
+    position: {x: 0.63308394, y: 0.55896556, z: 0.1189031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 264
+    position: {x: 0.7271147, y: 0.41113845, z: 0.13275686}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 218
+    position: {x: 0.56525433, y: 0.61303294, z: 0.12364675}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 266
+    position: {x: 0.70757854, y: 0.3170729, z: 0.2246648}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 262
+    position: {x: 0.70757854, y: 0.50294757, z: 0.03870962}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 79
+    position: {x: 0.6487382, y: 0.31490248, z: 0.29631764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 446
+    position: {x: 0.6487382, y: 0.31490248, z: 0.29631764}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 267
+    position: {x: 0.7521635, y: 0.32137832, z: 0.1408257}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 55
+    position: {x: 0.6487382, y: 0.57462233, z: 0.036544703}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 418
+    position: {x: 0.6487382, y: 0.57462233, z: 0.036544703}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 265
+    position: {x: 0.7521635, y: 0.4192378, z: 0.043011375}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 268
+    position: {x: 0.7805668, y: 0.32563367, z: 0.047277734}
+--- !u!114 &6056053591924063226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 16 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: -4624223615426383513}
+  nextAction: {fileID: -6437598121299390144}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.13862123, y: 0.76292646, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.13862123, y: 0.76292646, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: -0.037485357, y: 0.7740691, z: 0.019737717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: -0.13657288, y: 0.75326824, z: 0.11882524}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: -0.037485346, y: 0.76292646, z: 0.120873585}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.233761, y: 0.7331706, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.233761, y: 0.7331706, z: 0.01973772}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.23012085, y: 0.7248796, z: 0.11455888}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: -0.03748533, y: 0.7331706, z: 0.21601336}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: -0.13230652, y: 0.7248796, z: 0.21237321}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.06160216, y: 0.75326824, z: 0.11882524}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: 0.063651115, y: 0.76292646, z: 0.019737689}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: -0.22205201, y: 0.6998503, z: 0.20430437}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.0573358, y: 0.7248796, z: 0.21237321}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: -0.12800476, y: 0.6801481, z: 0.29621232}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: -0.037485313, y: 0.6869304, z: 0.3008876}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.13657288, y: 0.75326824, z: -0.0793498}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: -0.037485406, y: 0.76292646, z: -0.081398144}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 118
+    position: {x: -0.08112611, y: 0.71424735, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 404
+    position: {x: -0.08112611, y: 0.71424735, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 9
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 397
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 398
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 399
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 400
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 405
+    position: {x: 0.02000976, y: 0.72538996, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 232
+    position: {x: -0.079077765, y: 0.7045891, z: 0.18919472}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 115
+    position: {x: 0.020009771, y: 0.71424735, z: 0.19124307}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 117
+    position: {x: -0.17626588, y: 0.6844915, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 403
+    position: {x: -0.17626588, y: 0.6844915, z: 0.0901072}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 229
+    position: {x: -0.17262574, y: 0.6762005, z: 0.18492836}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 114
+    position: {x: 0.020009786, y: 0.6844915, z: 0.28638285}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 231
+    position: {x: -0.0748114, y: 0.6762005, z: 0.28274268}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 223
+    position: {x: 0.11909728, y: 0.7045891, z: 0.18919472}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 112
+    position: {x: 0.12114623, y: 0.71424735, z: 0.09010717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 228
+    position: {x: -0.16455689, y: 0.6511712, z: 0.27467385}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 220
+    position: {x: 0.11483092, y: 0.6762005, z: 0.28274268}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 230
+    position: {x: -0.07050964, y: 0.631469, z: 0.3665818}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 113
+    position: {x: 0.020009805, y: 0.6382513, z: 0.3712571}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 241
+    position: {x: -0.079077765, y: 0.7045891, z: -0.008980319}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 121
+    position: {x: 0.020009711, y: 0.71424735, z: -0.011028662}
+--- !u!114 &6667845381986139221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 21 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 5924033316408866522}
+  nextAction: {fileID: -4624223615426383513}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 208
+    position: {x: 0.2764746, y: 0.40607908, z: -0.090519406}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 207
+    position: {x: 0.26464355, y: 0.3856372, z: -0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 210
+    position: {x: 0.18456665, y: 0.42578125, z: -0.18456665}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 206
+    position: {x: 0.24923584, y: 0.35385984, z: -0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 51
+    position: {x: 0.33247313, y: 0.33156982, z: -0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 422
+    position: {x: 0.33247313, y: 0.33156982, z: -0.17071289}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 50
+    position: {x: 0.30995116, y: 0.30908936, z: -0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 420
+    position: {x: 0.30995116, y: 0.30908936, z: -0.24090576}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 209
+    position: {x: 0.17545654, y: 0.3856372, z: -0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 71
+    position: {x: 0.24090576, y: 0.30908936, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 502
+    position: {x: 0.24090576, y: 0.30908936, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 4
+    position: {x: 0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 421
+    position: {x: 0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 500
+    position: {x: 0.28883544, y: 0.2879004, z: -0.28883544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 52
+    position: {x: 0.34812742, y: 0.34722656, z: -0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 423
+    position: {x: 0.34812742, y: 0.34722656, z: -0.08835449}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 72
+    position: {x: 0.17071289, y: 0.33156982, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 503
+    position: {x: 0.17071289, y: 0.33156982, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 272
+    position: {x: 0.3865088, y: 0.26374754, z: -0.17545654}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 269
+    position: {x: 0.35475096, y: 0.24850342, z: -0.24923584}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 368
+    position: {x: 0.24923584, y: 0.24850342, z: -0.35475096}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 80
+    position: {x: 0.30995116, y: 0.24017334, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 501
+    position: {x: 0.30995116, y: 0.24017334, z: -0.30995116}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 369
+    position: {x: 0.17545654, y: 0.26374754, z: -0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 275
+    position: {x: 0.40696776, y: 0.27555177, z: -0.090518795}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 270
+    position: {x: 0.3865088, y: 0.1746521, z: -0.26464355}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 81
+    position: {x: 0.33247313, y: 0.16989258, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 506
+    position: {x: 0.33247313, y: 0.16989258, z: -0.33247313}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 371
+    position: {x: 0.26464355, y: 0.17465332, z: -0.3865088}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 273
+    position: {x: 0.4265039, y: 0.18374267, z: -0.18456665}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 208
+    position: {x: 0.5807427, y: 0.64921546, z: -0.17961368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 207
+    position: {x: 0.5689117, y: 0.62877357, z: -0.2645508}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 210
+    position: {x: 0.48883477, y: 0.66891766, z: -0.27366093}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 206
+    position: {x: 0.553504, y: 0.59699625, z: -0.33833012}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 51
+    position: {x: 0.6367413, y: 0.5747062, z: -0.25980717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 422
+    position: {x: 0.6367413, y: 0.5747062, z: -0.25980717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 50
+    position: {x: 0.6142193, y: 0.55222577, z: -0.33000004}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 420
+    position: {x: 0.6142193, y: 0.55222577, z: -0.33000004}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 209
+    position: {x: 0.47972465, y: 0.62877357, z: -0.35373783}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 71
+    position: {x: 0.5451739, y: 0.55222577, z: -0.39904544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 502
+    position: {x: 0.5451739, y: 0.55222577, z: -0.39904544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 4
+    position: {x: 0.5931035, y: 0.5310368, z: -0.37792972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 421
+    position: {x: 0.5931035, y: 0.5310368, z: -0.37792972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 500
+    position: {x: 0.5931035, y: 0.5310368, z: -0.37792972}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 52
+    position: {x: 0.65239555, y: 0.59036297, z: -0.17744878}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 423
+    position: {x: 0.65239555, y: 0.59036297, z: -0.17744878}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 72
+    position: {x: 0.474981, y: 0.5747062, z: -0.42156744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 503
+    position: {x: 0.474981, y: 0.5747062, z: -0.42156744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 272
+    position: {x: 0.69077694, y: 0.506884, z: -0.2645508}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 269
+    position: {x: 0.6590191, y: 0.49163982, z: -0.33833012}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 368
+    position: {x: 0.553504, y: 0.49163982, z: -0.44384527}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 80
+    position: {x: 0.6142193, y: 0.48330975, z: -0.39904544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 501
+    position: {x: 0.6142193, y: 0.48330975, z: -0.39904544}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 369
+    position: {x: 0.47972465, y: 0.506884, z: -0.4756031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 275
+    position: {x: 0.7112359, y: 0.5186882, z: -0.17961308}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 270
+    position: {x: 0.69077694, y: 0.4177885, z: -0.35373783}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 81
+    position: {x: 0.6367413, y: 0.413029, z: -0.42156744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 506
+    position: {x: 0.6367413, y: 0.413029, z: -0.42156744}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 371
+    position: {x: 0.5689117, y: 0.41778973, z: -0.4756031}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 273
+    position: {x: 0.730772, y: 0.42687908, z: -0.27366093}
+--- !u!114 &7828281448640477545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4681a50edf0f4e834d16529be91c0, type: 3}
+  m_Name: Moved 8 vertices
+  m_EditorClassIdentifier: 
+  stream: {fileID: 11400000}
+  previousAction: {fileID: 4228859403259349485}
+  nextAction: {fileID: -8462521146836684658}
+  prePositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 210
+    position: {x: 0.48883477, y: 0.66891766, z: -0.27366093}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 208
+    position: {x: 0.5807427, y: 0.64921546, z: -0.17961368}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 207
+    position: {x: 0.5689117, y: 0.62877357, z: -0.2645508}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 209
+    position: {x: 0.47972465, y: 0.62877357, z: -0.35373783}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 206
+    position: {x: 0.553504, y: 0.59699625, z: -0.33833012}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 52
+    position: {x: 0.65239555, y: 0.59036297, z: -0.17744878}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 423
+    position: {x: 0.65239555, y: 0.59036297, z: -0.17744878}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 51
+    position: {x: 0.6367413, y: 0.5747062, z: -0.25980717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 422
+    position: {x: 0.6367413, y: 0.5747062, z: -0.25980717}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 50
+    position: {x: 0.6142193, y: 0.55222577, z: -0.33000004}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 420
+    position: {x: 0.6142193, y: 0.55222577, z: -0.33000004}
+  postPositions:
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 210
+    position: {x: 0.2672633, y: 0.598459, z: -0.26339212}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 208
+    position: {x: 0.35917127, y: 0.5787568, z: -0.16934487}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 207
+    position: {x: 0.34734023, y: 0.5583149, z: -0.254282}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 209
+    position: {x: 0.2581532, y: 0.5583149, z: -0.34346902}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 206
+    position: {x: 0.33193254, y: 0.5265376, z: -0.3280613}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 52
+    position: {x: 0.4308241, y: 0.5199043, z: -0.16717997}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 423
+    position: {x: 0.4308241, y: 0.5199043, z: -0.16717997}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 51
+    position: {x: 0.41516984, y: 0.50424755, z: -0.24953836}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 422
+    position: {x: 0.41516984, y: 0.50424755, z: -0.24953836}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 50
+    position: {x: 0.39264786, y: 0.48176712, z: -0.31973124}
+  - mesh: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
+    vertexIndex: 420
+    position: {x: 0.39264786, y: 0.48176712, z: -0.31973124}

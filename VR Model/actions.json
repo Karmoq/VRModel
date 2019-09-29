@@ -1,9 +1,16 @@
 {
   "actions": [
     {
-      "name": "/actions/VR_Model/in/Controller_Position",
-      "type": "pose",
-      "requirement": "suggested"
+      "name": "/actions/VR_Model/in/ControllerPosition",
+      "type": "pose"
+    },
+    {
+      "name": "/actions/VR_Model/in/TriggerClick",
+      "type": "boolean"
+    },
+    {
+      "name": "/actions/VR_Model/in/TriggerStrength",
+      "type": "vector1"
     }
   ],
   "action_sets": [

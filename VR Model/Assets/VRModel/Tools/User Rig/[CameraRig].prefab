@@ -2084,6 +2084,7 @@ GameObject:
   m_Component:
   - component: {fileID: 66457852460016274}
   - component: {fileID: 106144067139530516}
+  - component: {fileID: 103318636}
   m_Layer: 0
   m_Name: Controller (left)
   m_TagString: Untagged
@@ -2119,7 +2120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poseAction:
-    actionPath: /actions/VR_Model/in/Controller_Position
+    actionPath: /actions/VR_Model/in/ControllerPosition
     needsReinit: 0
   inputSource: 1
   origin: {fileID: 0}
@@ -2139,6 +2140,23 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   broadcastDeviceChanges: 1
+--- !u!114 &103318636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66457852460189390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2429b6ca2910184eadc0444bfc16d75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activeTool: {fileID: 0}
+  onClick:
+    actionPath: /actions/VR_Model/in/TriggerClick
+    needsReinit: 0
+  inputSource: 1
 --- !u!1 &66457852460342436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2344,6 +2362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 66457852460074574}
   - component: {fileID: 106144065840148636}
+  - component: {fileID: 1459724227}
   m_Layer: 0
   m_Name: Controller (right)
   m_TagString: Untagged
@@ -2379,7 +2398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   poseAction:
-    actionPath: /actions/VR_Model/in/Controller_Position
+    actionPath: /actions/VR_Model/in/ControllerPosition
     needsReinit: 0
   inputSource: 2
   origin: {fileID: 0}
@@ -2399,6 +2418,23 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   broadcastDeviceChanges: 1
+--- !u!114 &1459724227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66457852460354792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2429b6ca2910184eadc0444bfc16d75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activeTool: {fileID: 0}
+  onClick:
+    actionPath: /actions/VR_Model/in/TriggerClick
+    needsReinit: 0
+  inputSource: 2
 --- !u!1 &66457852460389372
 GameObject:
   m_ObjectHideFlags: 0

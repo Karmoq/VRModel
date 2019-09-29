@@ -17,11 +17,27 @@ namespace Valve.VR
     public class SteamVR_Input_ActionSet_VR_Model : Valve.VR.SteamVR_ActionSet
     {
         
-        public virtual SteamVR_Action_Pose Controller_Position
+        public virtual SteamVR_Action_Pose ControllerPosition
         {
             get
             {
-                return SteamVR_Actions.vR_Model_Controller_Position;
+                return SteamVR_Actions.vR_Model_ControllerPosition;
+            }
+        }
+        
+        public virtual SteamVR_Action_Boolean TriggerClick
+        {
+            get
+            {
+                return SteamVR_Actions.vR_Model_TriggerClick;
+            }
+        }
+        
+        public virtual SteamVR_Action_Single TriggerStrength
+        {
+            get
+            {
+                return SteamVR_Actions.vR_Model_TriggerStrength;
             }
         }
     }
