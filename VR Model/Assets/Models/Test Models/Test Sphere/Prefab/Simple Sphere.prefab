@@ -12,25 +12,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: Simple Sphere
       objectReference: {fileID: 0}
-    - target: {fileID: 9139984148119263113, guid: 2da02368a6f21844184746aabf920c02,
-        type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 4300000, guid: 843c7a739584b274aba9a95180cedec9, type: 2}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.40278175
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6376001
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.8537088
+      value: -0.35
       objectReference: {fileID: 0}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
@@ -72,5 +67,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9139984148119263113, guid: 2da02368a6f21844184746aabf920c02,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 1869bea4b962ca34da47b75c860d7cd6, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2da02368a6f21844184746aabf920c02, type: 3}

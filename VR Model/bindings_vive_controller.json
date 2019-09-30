@@ -25,6 +25,8 @@
          "sources" : []
       },
       "/actions/vr_model" : {
+         "chords" : [],
+         "haptics" : [],
          "poses" : [
             {
                "output" : "/actions/vr_model/in/controllerposition",
@@ -33,35 +35,10 @@
             {
                "output" : "/actions/vr_model/in/controllerposition",
                "path" : "/user/hand/right/pose/raw"
-            },
-            {
-               "output" : "none",
-               "path" : "/user/hand/left/pose/base"
-            },
-            {
-               "output" : "/actions/vr_model/in/controller_position",
-               "path" : "/user/hand/right/pose/base"
-            },
-            {
-               "output" : "none",
-               "path" : "/user/hand/left/pose/front"
-            },
-            {
-               "output" : "none",
-               "path" : "/user/hand/right/pose/front"
             }
          ],
+         "skeleton" : [],
          "sources" : [
-            {
-               "inputs" : {},
-               "mode" : "none",
-               "path" : "/user/hand/left/input/grip"
-            },
-            {
-               "inputs" : {},
-               "mode" : "none",
-               "path" : "/user/hand/right/input/grip"
-            },
             {
                "inputs" : {
                   "click" : {
@@ -82,6 +59,24 @@
                },
                "mode" : "trigger",
                "path" : "/user/hand/right/input/trigger"
+            },
+            {
+               "inputs" : {
+                  "position" : {
+                     "output" : "/actions/vr_model/in/touchpadposition"
+                  }
+               },
+               "mode" : "trackpad",
+               "path" : "/user/hand/left/input/trackpad"
+            },
+            {
+               "inputs" : {
+                  "position" : {
+                     "output" : "/actions/vr_model/in/touchpadposition"
+                  }
+               },
+               "mode" : "trackpad",
+               "path" : "/user/hand/right/input/trackpad"
             }
          ]
       }
@@ -89,7 +84,7 @@
    "category" : "steamvr_input",
    "controller_type" : "vive_controller",
    "description" : "",
-   "name" : "VR Model Bindings",
+   "name" : "My VR Model [Testing] configuration for Vive Controller",
    "options" : {},
    "simulated_actions" : []
 }

@@ -23,6 +23,10 @@ namespace Valve.VR
         
         private static SteamVR_Action_Single p_vR_Model_TriggerStrength;
         
+        private static SteamVR_Action_Vector2 p_vR_Model_TouchPadPosition;
+        
+        private static SteamVR_Action_Boolean p_vR_Model_TouchPad;
+        
         public static SteamVR_Action_Pose vR_Model_ControllerPosition
         {
             get
@@ -47,30 +51,54 @@ namespace Valve.VR
             }
         }
         
+        public static SteamVR_Action_Vector2 vR_Model_TouchPadPosition
+        {
+            get
+            {
+                return SteamVR_Actions.p_vR_Model_TouchPadPosition.GetCopy<SteamVR_Action_Vector2>();
+            }
+        }
+        
+        public static SteamVR_Action_Boolean vR_Model_TouchPad
+        {
+            get
+            {
+                return SteamVR_Actions.p_vR_Model_TouchPad.GetCopy<SteamVR_Action_Boolean>();
+            }
+        }
+        
         private static void InitializeActionArrays()
         {
             Valve.VR.SteamVR_Input.actions = new Valve.VR.SteamVR_Action[] {
                     SteamVR_Actions.vR_Model_ControllerPosition,
                     SteamVR_Actions.vR_Model_TriggerClick,
-                    SteamVR_Actions.vR_Model_TriggerStrength};
+                    SteamVR_Actions.vR_Model_TriggerStrength,
+                    SteamVR_Actions.vR_Model_TouchPadPosition,
+                    SteamVR_Actions.vR_Model_TouchPad};
             Valve.VR.SteamVR_Input.actionsIn = new Valve.VR.ISteamVR_Action_In[] {
                     SteamVR_Actions.vR_Model_ControllerPosition,
                     SteamVR_Actions.vR_Model_TriggerClick,
-                    SteamVR_Actions.vR_Model_TriggerStrength};
+                    SteamVR_Actions.vR_Model_TriggerStrength,
+                    SteamVR_Actions.vR_Model_TouchPadPosition,
+                    SteamVR_Actions.vR_Model_TouchPad};
             Valve.VR.SteamVR_Input.actionsOut = new Valve.VR.ISteamVR_Action_Out[0];
             Valve.VR.SteamVR_Input.actionsVibration = new Valve.VR.SteamVR_Action_Vibration[0];
             Valve.VR.SteamVR_Input.actionsPose = new Valve.VR.SteamVR_Action_Pose[] {
                     SteamVR_Actions.vR_Model_ControllerPosition};
             Valve.VR.SteamVR_Input.actionsBoolean = new Valve.VR.SteamVR_Action_Boolean[] {
-                    SteamVR_Actions.vR_Model_TriggerClick};
+                    SteamVR_Actions.vR_Model_TriggerClick,
+                    SteamVR_Actions.vR_Model_TouchPad};
             Valve.VR.SteamVR_Input.actionsSingle = new Valve.VR.SteamVR_Action_Single[] {
                     SteamVR_Actions.vR_Model_TriggerStrength};
-            Valve.VR.SteamVR_Input.actionsVector2 = new Valve.VR.SteamVR_Action_Vector2[0];
+            Valve.VR.SteamVR_Input.actionsVector2 = new Valve.VR.SteamVR_Action_Vector2[] {
+                    SteamVR_Actions.vR_Model_TouchPadPosition};
             Valve.VR.SteamVR_Input.actionsVector3 = new Valve.VR.SteamVR_Action_Vector3[0];
             Valve.VR.SteamVR_Input.actionsSkeleton = new Valve.VR.SteamVR_Action_Skeleton[0];
             Valve.VR.SteamVR_Input.actionsNonPoseNonSkeletonIn = new Valve.VR.ISteamVR_Action_In[] {
                     SteamVR_Actions.vR_Model_TriggerClick,
-                    SteamVR_Actions.vR_Model_TriggerStrength};
+                    SteamVR_Actions.vR_Model_TriggerStrength,
+                    SteamVR_Actions.vR_Model_TouchPadPosition,
+                    SteamVR_Actions.vR_Model_TouchPad};
         }
         
         private static void PreInitActions()
@@ -78,6 +106,8 @@ namespace Valve.VR
             SteamVR_Actions.p_vR_Model_ControllerPosition = ((SteamVR_Action_Pose)(SteamVR_Action.Create<SteamVR_Action_Pose>("/actions/VR_Model/in/ControllerPosition")));
             SteamVR_Actions.p_vR_Model_TriggerClick = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VR_Model/in/TriggerClick")));
             SteamVR_Actions.p_vR_Model_TriggerStrength = ((SteamVR_Action_Single)(SteamVR_Action.Create<SteamVR_Action_Single>("/actions/VR_Model/in/TriggerStrength")));
+            SteamVR_Actions.p_vR_Model_TouchPadPosition = ((SteamVR_Action_Vector2)(SteamVR_Action.Create<SteamVR_Action_Vector2>("/actions/VR_Model/in/TouchPadPosition")));
+            SteamVR_Actions.p_vR_Model_TouchPad = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VR_Model/in/TouchPad")));
         }
     }
 }

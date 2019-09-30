@@ -11,6 +11,14 @@
     {
       "name": "/actions/VR_Model/in/TriggerStrength",
       "type": "vector1"
+    },
+    {
+      "name": "/actions/VR_Model/in/TouchPadPosition",
+      "type": "vector2"
+    },
+    {
+      "name": "/actions/VR_Model/in/TouchPad",
+      "type": "boolean"
     }
   ],
   "action_sets": [

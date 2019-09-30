@@ -40,5 +40,21 @@ namespace Valve.VR
                 return SteamVR_Actions.vR_Model_TriggerStrength;
             }
         }
+        
+        public virtual SteamVR_Action_Vector2 TouchPadPosition
+        {
+            get
+            {
+                return SteamVR_Actions.vR_Model_TouchPadPosition;
+            }
+        }
+        
+        public virtual SteamVR_Action_Boolean TouchPad
+        {
+            get
+            {
+                return SteamVR_Actions.vR_Model_TouchPad;
+            }
+        }
     }
 }

@@ -16,8 +16,6 @@ namespace KAR.VRModel.Tools
 
 		private void OnTriggerEnter(Collider other)
 		{
-			Debug.Log("Collider Entered");
-
 			if (active) return; // We dont want to change the vertices in the group while the tool is active
 
 			VertexController controller = other.GetComponent<VertexController>();
@@ -71,11 +69,6 @@ namespace KAR.VRModel.Tools
 				}
 			}
 		}
-
-		public override void OnUpdateAction()
-		{
-		}
-
 		public override void OnCompleteAction()
 		{
 			active = false;
@@ -93,9 +86,29 @@ namespace KAR.VRModel.Tools
 				currentAction.name = "Moved " + controllers.Count + " vertices";
 				controllers[0]?.subModel?.model?.history?.mainStream?.AddAction(currentAction);
 			}
-			Destroy(currentAction);
+			DestroyImmediate(currentAction);
 			currentAction = null;
 			controllers.Clear();
 		}
+
+
+		#region Input
+		public override void OnAxisChange(Vector2 position, Vector2 delta)
+		{
+			Debug.Log(delta);
+			if (delta.y > 0.2) return;
+			float scale = transform.localScale.x;
+			scale *= 1 - delta.y;
+			scale = Mathf.Clamp(scale, 0.01f, 10);
+			transform.localScale = Vector3.one * scale;
+		}
+
+		public override void OnAxisPress(bool newState)
+		{
+
+		}
+
+		#endregion
+
 	}
 }

@@ -23,6 +23,7 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		public Model model;
+		public Vector3 prefabSpawnPosition;
 
 		#region Flow
 		/// <summary> Launches the prefab mode from outside playmode </summary>

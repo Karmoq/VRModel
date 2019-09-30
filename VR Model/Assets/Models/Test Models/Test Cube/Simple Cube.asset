@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   m_Name: Simple Cube
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
-  history: {fileID: 0}
+  prefab: {fileID: 7076233328161453241, guid: 406ff7ee80c82a543915ce4d075e82fa, type: 3}
+  history: {fileID: 11400000, guid: ef1908332f521b04a86f90f6bc0a0246, type: 2}
   meshes: []
   modelController: {fileID: 0}
   instance: {fileID: 0}
