@@ -5,7 +5,7 @@
       "app_key": "application.generated.unity.vrmodel.exe",
       "launch_type": "url",
       "url": "steam://launch/",
-      "action_manifest_path": "D:\\Students\\Steffen\\VRModel\\VR Model\\actions.json",
+      "action_manifest_path": "F:\\Projects\\University\\Bachelor\\VR Model\\actions.json",
       "strings": {
         "en_us": {
           "name": "VR Model [Testing]"

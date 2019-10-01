@@ -10,7 +10,7 @@ namespace KAR.VRModel.Core
 	[System.Serializable]
 	public class VRMController
 	{
-		#region Singleton
+		#region [Singleton]
 		public static VRMController singleton
 		{
 			get

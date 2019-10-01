@@ -1,0 +1,52 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+using Valve.VR;
+
+namespace KAR.VRModel.UI
+{
+	public class VRCanvas : VRUIElement
+	{
+
+
+
+
+		#region Follow Mode
+		public FollowMode followMode; // The mode this canvas is in
+		public SteamVR_Input_Sources followSource; // The headset in FollowMode.HMD or the tracker in FollowMode.Tracker
+		public enum FollowMode
+		{
+			HMD, // The menu aligns to the position of the player headset, but stays at a certain height
+			Static, // The menu is static in the world
+			Tracker // The menu is bound to a tracker
+		}
+		#endregion
+	}
+
+	#region [Editor]
+#if UNITY_EDITOR
+	[CanEditMultipleObjects]
+	[CustomEditor(typeof(VRCanvas))]
+	public class VRCanvasEditor : Editor
+	{
+		VRCanvas instance = null;
+		public override void OnInspectorGUI()
+		{
+			instance = target as VRCanvas;
+
+			using (var check = new EditorGUI.ChangeCheckScope())
+			{
+				instance.followMode = (VRCanvas.FollowMode)EditorGUILayout.EnumPopup("Follow Mode", instance.followMode);
+			}
+		}
+
+		public void OnSceneGUI()
+		{
+		}
+	}
+#endif
+	#endregion
+}

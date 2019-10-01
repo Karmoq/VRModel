@@ -26,7 +26,7 @@ namespace KAR.VRModel.HistorySystem
 		{
 			if (mainStream == null)
 			{
-				mainStream = Stream.CreateStream(ScriptableObjectUtility.GetAssetFolder(this) + "/Streams/", "Main Stream", true);
+				mainStream = Stream.CreateStream(AssetUtility.GetAssetFolder(this) + "/Streams/", "Main Stream", true);
 				mainStream.history = this;
 			}
 		}
