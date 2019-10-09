@@ -71,6 +71,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: 1869bea4b962ca34da47b75c860d7cd6, type: 2}
+      objectReference: {fileID: 4300000, guid: e4c552029f6c05d42ac2afb07fec7254, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2da02368a6f21844184746aabf920c02, type: 3}

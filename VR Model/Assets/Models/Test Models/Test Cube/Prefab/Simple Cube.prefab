@@ -16,7 +16,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: a83b22c62840d344b977a770ddb4a4e2, type: 2}
+      objectReference: {fileID: 4300000, guid: ba751beafb1812d47bec04d5b69e8f67, type: 2}
     - target: {fileID: 725127346390402009, guid: 7091b1a3efdb4cf48bfd622cad641a6b,
         type: 3}
       propertyPath: m_LocalPosition.x

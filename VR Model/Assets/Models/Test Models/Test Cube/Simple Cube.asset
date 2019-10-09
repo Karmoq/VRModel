@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 7076233328161453241, guid: 406ff7ee80c82a543915ce4d075e82fa, type: 3}
   history: {fileID: 11400000, guid: ef1908332f521b04a86f90f6bc0a0246, type: 2}
-  meshes: []
+  meshes:
+  - {fileID: 4300000, guid: ba751beafb1812d47bec04d5b69e8f67, type: 2}
   modelController: {fileID: 0}
   instance: {fileID: 0}

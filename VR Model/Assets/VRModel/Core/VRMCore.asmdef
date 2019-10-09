@@ -3,7 +3,12 @@
     "references": [
         "ModelHistory",
         "KARUtility",
-        "VRMMesh"
+        "VRModel.Meshes",
+        "Unity.Entities",
+        "Unity.Entities.Editor",
+        "Unity.Mathematics",
+        "Unity.Entities.Hybrid",
+        "Unity.Transforms"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
