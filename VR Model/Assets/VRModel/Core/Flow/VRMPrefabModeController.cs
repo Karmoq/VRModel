@@ -23,7 +23,9 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		public Model model;
+		public ModelController modelController;
 		public Vector3 prefabSpawnPosition;
+
 
 		#region Flow
 		/// <summary> Launches the prefab mode from outside playmode </summary>
@@ -45,7 +47,7 @@ namespace KAR.VRModel.Core
 		{
 			if (model != null)
 			{
-				model.Load();
+				modelController = model.Load();
 			}
 		}
 
@@ -63,6 +65,7 @@ namespace KAR.VRModel.Core
 
 			model?.Save();
 			model = null;
+			modelController = null;
 		}
 
 		public static void OnEnterEditMode()
@@ -71,6 +74,7 @@ namespace KAR.VRModel.Core
 			if (singleton != null)
 			{
 				singleton.model = null;
+				singleton.modelController = null;
 			}
 		}
 		#endregion
@@ -107,6 +111,29 @@ namespace KAR.VRModel.Core
 			}
 			previousScenePaths.Clear();
 		}
+		#endregion
+
+
+		#region Control Panel
+		public void OnControlPanelGUI()
+		{
+			if (GUILayout.Button(model.name))
+			{
+				Selection.activeObject = model;
+			}
+
+			modelController?.OnControlPanelGUI();
+
+
+			GUILayout.FlexibleSpace();
+
+
+			if (GUILayout.Button("Quit Prefab Mode"))
+			{
+				Quit();
+			}
+		}
+
 		#endregion
 	}
 

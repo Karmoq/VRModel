@@ -137,15 +137,11 @@ namespace KAR.VRModel.Core
 		#region PrefabMode
 		private void ShowPrefabMode()
 		{
-			if (GUILayout.Button("Quit Prefab Mode"))
-			{
-				VRMPrefabModeController.singleton?.Quit();
-			}
 
-			if (GUILayout.Button(VRMPrefabModeController.singleton.model.name))
-			{
-				Selection.activeObject = VRMPrefabModeController.singleton.model;
-			}
+
+			VRMPrefabModeController.singleton.OnControlPanelGUI();
+
+			GUILayout.FlexibleSpace();
 		}
 		#endregion
 

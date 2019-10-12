@@ -39,7 +39,7 @@ namespace KAR.VRModel.Tools
 			{
 				activeTool.OnBeginAction();
 			}
-			Debug.Log("Pressed Controller");
+			// Debug.Log("Pressed Controller Trigger");
 		}
 
 		private void OnTriggerUp(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
@@ -48,7 +48,7 @@ namespace KAR.VRModel.Tools
 			{
 				activeTool.OnCompleteAction();
 			}
-			Debug.Log("Released Controller");
+			// Debug.Log("Released Controller Trigger");
 		}
 		#endregion
 
@@ -57,7 +57,6 @@ namespace KAR.VRModel.Tools
 		{
 			if (activeTool != null)
 			{
-				Debug.Log(delta);
 				activeTool.OnAxisChange(axis, delta);
 			}
 		}

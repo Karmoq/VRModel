@@ -1,0 +1,11 @@
+
+
+
+
+
+
+ModelController
+	SubmodelController
+		MeshController: Controls the updating of the mesh
+		VertexManager: Managers all vertexcontrollers or vertexData
+			VertexController

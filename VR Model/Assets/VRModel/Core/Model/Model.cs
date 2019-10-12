@@ -59,7 +59,7 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		#region Load/Save
-		public void Load()
+		public ModelController Load()
 		{
 			instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab); // Create an instance of the model prefab
 			DisableBehaviourStates(); // Disable all behaviours that we do not want to run while editing
@@ -74,6 +74,8 @@ namespace KAR.VRModel.Core
 			history.Load(); // Load the history
 
 			modelController.Load(); // Load the controllers
+
+			return modelController;
 		}
 
 		public void Save()

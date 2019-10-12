@@ -3,16 +3,17 @@
     "references": [
         "ModelHistory",
         "KARUtility",
-        "VRModel.Meshes",
         "Unity.Entities",
         "Unity.Entities.Editor",
         "Unity.Mathematics",
         "Unity.Entities.Hybrid",
-        "Unity.Transforms"
+        "Unity.Transforms",
+        "Unity.Physics",
+        "Unity.Collections"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
-    "allowUnsafeCode": false,
+    "allowUnsafeCode": true,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
