@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using KAR.VRModel.HistorySystem;
-using KAR.VRModel.Meshes.Vertices;
+using KAR.VRModel.Core.Meshes.Vertices;
 using Unity.Collections;
 #if ECS
 using Unity.Entities;

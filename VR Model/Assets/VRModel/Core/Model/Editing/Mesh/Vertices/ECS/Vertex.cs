@@ -2,16 +2,7 @@
 using Unity.Mathematics;
 using UnityEngine;
 
-public class Vertex : MonoBehaviour, IConvertGameObjectToEntity
-{
-	public float3 position;
 
-	public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
-	{
-		dstManager.AddComponent<VertexData>(entity);
-		dstManager.SetComponentData(entity, new VertexData() { position = this.position });
-	}
-}
 
 
 [System.Serializable]
@@ -25,4 +16,15 @@ public struct VertexData : IComponentData
 
 	/// <summary> The global position of the vertex </summary>
 	public float3 position;
+}
+
+public class Vertex : MonoBehaviour, IConvertGameObjectToEntity
+{
+	public float3 position;
+
+	public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
+	{
+		dstManager.AddComponent<VertexData>(entity);
+		dstManager.SetComponentData(entity, new VertexData() { position = this.position });
+	}
 }

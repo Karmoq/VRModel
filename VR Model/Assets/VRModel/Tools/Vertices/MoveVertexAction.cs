@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel.HistorySystem;
-using KAR.VRModel.Meshes.Vertices;
 using UnityEngine;
 
 public class MoveVertexAction : Action

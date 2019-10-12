@@ -1,12 +1,24 @@
 ﻿using System.Collections.Generic;
 using KAR.VRModel.Core;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class MeshController : MonoBehaviour
 {
 	public SubModelController subModelController;
 
 	private Mesh mesh => subModelController?.mesh;
+
+
+	#region Visibility
+	public static bool showVertices = false;
+	public static bool showEdges = false;
+	public static bool showTriangles = false;
+
+	#endregion
+
 
 	#region Indexed SubmodelController List
 #if ECS
@@ -76,4 +88,23 @@ public class MeshController : MonoBehaviour
 
 	#endregion
 
+
+	#region Editor
+#if UNITY_EDITOR
+
+
+	public static void OnControlPanelGUI()
+	{
+		EditorGUILayout.LabelField("MeshController settings");
+		using (new EditorGUI.IndentLevelScope())
+		{
+			showVertices = EditorGUILayout.Toggle("Show Vertices", showVertices);
+			showEdges = EditorGUILayout.Toggle("Show Edges", showEdges);
+			showTriangles = EditorGUILayout.Toggle("Show Triangles", showTriangles);
+		}
+	}
+#endif
+
+
+	#endregion
 }

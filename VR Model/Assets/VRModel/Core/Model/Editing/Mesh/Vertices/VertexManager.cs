@@ -13,7 +13,7 @@ using Unity.Collections;
 using UnityEngine;
 
 
-namespace KAR.VRModel.Meshes.Vertices
+namespace KAR.VRModel.Core.Meshes.Vertices
 {
 	public class VertexManager : MonoBehaviour
 	{
@@ -21,6 +21,7 @@ namespace KAR.VRModel.Meshes.Vertices
 		public MeshController meshController => subModelController.meshController;
 		public List<VertexController> vertexControllers = new List<VertexController>();
 
+		[Sirenix.OdinInspector.ReadOnly] public bool loaded = false;
 
 		public static VertexManager Create(SubModelController _subModelController)
 		{
@@ -29,7 +30,21 @@ namespace KAR.VRModel.Meshes.Vertices
 			return result;
 		}
 
-		public void Load(Mesh mesh)
+		public void Enable()
+		{
+			if (!loaded)
+			{
+				Load(subModelController.mesh);
+			}
+			MeshController.showVertices = true;
+		}
+
+		public void Disable()
+		{
+			MeshController.showVertices = false;
+		}
+
+		private void Load(Mesh mesh)
 		{
 #if !ECS
 			for (int i = 0; i < mesh.vertices.Length; i++)
@@ -130,7 +145,7 @@ namespace KAR.VRModel.Meshes.Vertices
 					setPosition = EditorGUILayout.Vector3Field("Position", setPosition);
 					if (GUILayout.Button("Set Position"))
 					{
-						VertexPositionSystem.SetVertexPosition(setIndex, setPosition);
+						VertexUpdateSystem.SetVertexPosition(setIndex, setPosition);
 					}
 				}
 			}

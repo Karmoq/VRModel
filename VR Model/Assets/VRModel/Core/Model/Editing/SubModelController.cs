@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using KAR.VRModel.Meshes.Vertices;
+using KAR.VRModel.Core.Meshes.Edges;
+using KAR.VRModel.Core.Meshes.Vertices;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
@@ -24,6 +25,7 @@ namespace KAR.VRModel.Core
 		#region Controllers & Managers;
 		public MeshController meshController; // Controls all the edits done to the mesh
 		public VertexManager vertexManager; // Controlls all vertices on the mesh of the submodel
+		public EdgeManager edgeManager;
 		#endregion
 
 		/// <summary> Creates a new SubModelController from a gameObject </summary>
@@ -69,6 +71,7 @@ namespace KAR.VRModel.Core
 			}
 
 			StartCoroutine(LoadVertices());
+			StartCoroutine(LoadEdges());
 		}
 
 		public void Save()
@@ -99,11 +102,10 @@ namespace KAR.VRModel.Core
 		{
 			if (vertexManager == null)
 			{
-				vertexManager = gameObject.AddComponent<VertexManager>();
-				vertexManager.subModelController = this;
+				vertexManager = VertexManager.Create(this);
 			}
 			yield return null; // wait for one frame
-			vertexManager.Load(mesh);
+			vertexManager.Enable();
 		}
 
 		// TODO: Not very performant!
@@ -123,6 +125,18 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 
+		#region Edges
+		private IEnumerator LoadEdges()
+		{
+			if (edgeManager == null)
+			{
+				edgeManager = EdgeManager.Create(this);
+			}
+			yield return null;
+			edgeManager.Enable();
+		}
+
+		#endregion
 
 		#region Other
 		[Button]
@@ -161,9 +175,6 @@ namespace KAR.VRModel.Core
 						Selection.activeObject = mesh;
 					}
 				}
-
-
-
 			}
 		}
 

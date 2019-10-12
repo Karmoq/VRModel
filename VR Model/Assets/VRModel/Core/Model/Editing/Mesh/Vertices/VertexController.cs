@@ -5,7 +5,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace KAR.VRModel.Meshes.Vertices
+namespace KAR.VRModel.Core.Meshes.Vertices
 {
 	public class VertexController : MonoBehaviour
 	{

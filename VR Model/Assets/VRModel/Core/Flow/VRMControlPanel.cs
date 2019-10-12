@@ -137,7 +137,7 @@ namespace KAR.VRModel.Core
 		#region PrefabMode
 		private void ShowPrefabMode()
 		{
-
+			MeshController.OnControlPanelGUI();
 
 			VRMPrefabModeController.singleton.OnControlPanelGUI();
 
