@@ -46,8 +46,10 @@ namespace KAR.VRModel.Core.Meshes.Edges
 	{
 		public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
 		{
+			var edgeData = new EdgeData();
+			edgeData.dirty = true;
 			dstManager.AddComponent<EdgeData>(entity);
-			dstManager.SetComponentData<EdgeData>(entity, new EdgeData());
+			dstManager.SetComponentData<EdgeData>(entity, edgeData);
 		}
 	}
 }

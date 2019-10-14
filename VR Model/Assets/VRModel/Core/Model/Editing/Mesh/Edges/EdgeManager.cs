@@ -27,6 +27,8 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		{
 			if (!loaded)
 			{
+				Debug.Log(transform.position);
+
 				Load(subModelController.mesh);
 			}
 			MeshController.showEdges = true;
@@ -70,6 +72,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 
 					manager.SetComponentData(entityAB, new EdgeData()
 					{
+						dirty = true,
 						indexA = indA,
 						positionA = posA,
 						indexB = indB,
@@ -78,6 +81,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 
 					manager.SetComponentData(entityBC, new EdgeData()
 					{
+						dirty = true,
 						indexA = indB,
 						positionA = posB,
 						indexB = indC,
@@ -86,6 +90,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 
 					manager.SetComponentData(entityCA, new EdgeData()
 					{
+						dirty = true,
 						indexA = indC,
 						positionA = posC,
 						indexB = indA,

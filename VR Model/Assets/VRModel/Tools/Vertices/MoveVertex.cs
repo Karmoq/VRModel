@@ -25,8 +25,6 @@ namespace KAR.VRModel.Tools
 
 		public bool active = false;
 
-
-
 		private Vector3 positionLastFrame;
 
 		private void Awake()
@@ -186,7 +184,8 @@ namespace KAR.VRModel.Tools
 
 		#region Collider Cast (ECS)
 #if ECS
-		public BlobAssetReference<Unity.Physics.Collider> ecsCollider;
+		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
+		private float maxRange = 1; // The maximum range for the distance measuring
 		public unsafe List<Entity> GetVerticesInCollider()
 		{
 			List<Entity> result = new List<Entity>();
@@ -199,7 +198,7 @@ namespace KAR.VRModel.Tools
 			ColliderDistanceInput input = new ColliderDistanceInput()
 			{
 				Collider = (Unity.Physics.Collider*)ecsCollider.GetUnsafePtr(),
-				MaxDistance = 5,
+				MaxDistance = maxRange,
 				Transform = new RigidTransform(transform.rotation, transform.position)
 			};
 
@@ -270,7 +269,9 @@ namespace KAR.VRModel.Tools
 			{
 				Debug.LogError("Collider type not designated");
 			}
-
+			float3 extents = result.Value.CalculateAabb().Extents;
+			float maxExtent = Mathf.Max(extents.x, extents.y, extents.z);
+			float castingRange = maxExtent;
 			return result;
 		}
 

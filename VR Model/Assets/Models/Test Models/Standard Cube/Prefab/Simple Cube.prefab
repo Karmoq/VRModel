@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1816758187656169322
+--- !u!1001 &8456715569374129162
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -16,7 +16,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: 4e79727b3254dc34a8132571334aaf35, type: 2}
+      objectReference: {fileID: 4300000, guid: a9e05288ccb204f4b90a467c7c729896, type: 2}
     - target: {fileID: 725127346390402009, guid: 7091b1a3efdb4cf48bfd622cad641a6b,
         type: 3}
       propertyPath: m_LocalPosition.x

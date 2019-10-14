@@ -10,7 +10,8 @@
         "Unity.Transforms",
         "Unity.Physics",
         "Unity.Collections",
-        "Unity.Rendering.Hybrid"
+        "Unity.Rendering.Hybrid",
+        "ECSUtility.Colliders"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,6 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System.ComponentModel;
+using System.Collections.Generic;
 using KAR.VRModel.Core;
 using UnityEngine;
+using KAR.VRModel.Core.Meshes;
+using Unity.Entities;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -25,10 +28,12 @@ public class MeshController : MonoBehaviour
 
 	#region Indexed SubmodelController List
 #if ECS
-	private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
+
 	private static int nextIndex = 0;
 	public int index;
 
+	#region MeshControllers
+	private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
 	public static MeshController Create(SubModelController controller)
 	{
 		MeshController result = controller.gameObject.AddComponent<MeshController>();
@@ -54,6 +59,12 @@ public class MeshController : MonoBehaviour
 		}
 		return null;
 	}
+	#endregion
+
+
+	#region Dirty Cache
+
+	#endregion
 
 	public Mesh GetMesh()
 	{
@@ -61,11 +72,11 @@ public class MeshController : MonoBehaviour
 	}
 #endif
 	#endregion
+	private DirtySystem dirtySystem => World.Active.GetExistingSystem<DirtySystem>();
+	private Dictionary<int, Vector3> globalPositionCache = new Dictionary<int, Vector3>(); // Used for updating the mesh itself
 
-
-	private Dictionary<int, Vector3> globalPositionCache = new Dictionary<int, Vector3>();
-	private List<MeshVertexIndex> dirtyCache = new List<MeshVertexIndex>(); // This list contains all indices of dirty vertices. This is used for dirtying edges and triangles
 	public bool dirty = false;
+	private static Dictionary<int, List<int>> dirtyCache = new Dictionary<int, List<int>>();
 
 	/// <summary> Adds the global position of the vertex with index i</summary>
 	public void SetVertex(int i, Vector3 globalPosition)
@@ -73,11 +84,29 @@ public class MeshController : MonoBehaviour
 		dirty = true;
 		globalPositionCache.Add(i, globalPosition);
 
-		dirtyCache.Add(new MeshVertexIndex(index, i)); // Add to the dirtyCache for use in the dirty systems
+		if (!dirtyCache.ContainsKey(index))
+		{
+			dirtyCache.Add(index, new List<int>());
+		}
+		dirtyCache[index].Add(i);
+	}
+
+	public static Dictionary<int, List<int>> GetDirtyCache()
+	{
+		return dirtyCache;
 	}
 
 	public void LateUpdate()
 	{
+		#region Mesh
+		UpdateMesh();
+		#endregion
+	}
+
+
+	private void UpdateMesh()
+	{
+		// Update the Mesh itself
 		if (dirty)
 		{
 			Vector3[] vertices = mesh.vertices;
@@ -90,7 +119,6 @@ public class MeshController : MonoBehaviour
 
 			globalPositionCache.Clear();
 		}
-		dirtyCache.Clear();
 	}
 
 	#region Editor
@@ -111,17 +139,4 @@ public class MeshController : MonoBehaviour
 
 
 	#endregion
-}
-
-[System.Serializable]
-public struct MeshVertexIndex
-{
-	public int meshIndex;
-	public int vertexIndex;
-
-	public MeshVertexIndex(int meshIndex, int vertexIndex)
-	{
-		this.meshIndex = meshIndex;
-		this.vertexIndex = vertexIndex;
-	}
 }

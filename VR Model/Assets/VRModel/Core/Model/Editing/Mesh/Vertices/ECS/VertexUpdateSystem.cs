@@ -11,10 +11,9 @@ using UnityEngine;
 
 namespace KAR.VRModel.Core.Meshes.Vertices
 {
-	[UpdateInGroup(typeof(MeshUpdateGroup))]
+	[UpdateBefore(typeof(MeshUpdateGroup))]
 	public class VertexUpdateSystem : ComponentSystem
 	{
-
 		public EntityQuery initQuery;
 
 		public static EntityQuery updateQuery;
@@ -24,8 +23,8 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 		}
 		protected override void OnUpdate()
 		{
-			UpdateStatus();
-			UpdatePosition();
+			UpdateStatus(); // Enable/Disable the vertices based on MeshController.showVertices
+			UpdateTranslationToPosition();
 		}
 
 		private void UpdateStatus()
@@ -46,19 +45,11 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 			}
 		}
 
-		private void UpdatePosition()
+		private void UpdateTranslationToPosition()
 		{
-			NativeArray<Entity> entityArray = updateQuery.ToEntityArray(Allocator.TempJob);
-			NativeArray<VertexData> vertexArray = updateQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
-			NativeArray<Translation> translationArray = updateQuery.ToComponentDataArray<Translation>(Allocator.TempJob);
 
-
-			for (int i = 0; i < entityArray.Length; i++)
+			Entities.WithAll<VertexData, Translation>().ForEach((Entity entity, ref VertexData vertexData, ref Translation translation) =>
 			{
-				Entity entity = entityArray[i];
-				VertexData vertexData = vertexArray[i];
-				Translation translation = translationArray[i];
-
 				MeshController meshController = MeshController.GetMeshController(vertexData.meshIndex);
 				if (meshController == null)
 				{
@@ -71,10 +62,7 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 					translation.Value = vertexData.position;
 					EntityManager.SetComponentData(entity, translation);
 				}
-			}
-			entityArray.Dispose();
-			vertexArray.Dispose();
-			translationArray.Dispose();
+			});
 		}
 
 		public static void SetVertexPosition(int index, Vector3 position)
