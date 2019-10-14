@@ -21,7 +21,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		protected override void OnUpdate()
 		{
 			UpdateStatus();
-			UpdateTransform();
 			UpdateDirty();
 		}
 
@@ -43,37 +42,51 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			}
 		}
 
-		private void UpdateTransform()
-		{
-			Entities
-			.WithAllReadOnly<EdgeData>()
-			.WithAll<NonUniformScale, Rotation, Translation>()
-			.ForEach((Entity entity, ref EdgeData edgeData, ref NonUniformScale scale) =>
-			{
-
-			});
-		}
 
 		private void UpdateDirty()
 		{
-			Entities.WithAll<EdgeData>().ForEach((Entity entity, ref EdgeData edgeData) =>
+
+			if (MeshController.editEdges) // If the user is currently editing edges, we need to update vertices based on edges
 			{
-				if (edgeData.dirty)
+				Entities.WithAll<EdgeData>().ForEach((Entity entity, ref EdgeData edgeData) =>
+				{
+					if (edgeData.dirty) // When the edgeData was edited
+					{
+						MeshController meshController = MeshController.GetMeshController(edgeData.meshIndex);
+						if (meshController == null)
+						{
+							Debug.LogError("Could not find MeshController at index " + edgeData.meshIndex);
+							return;
+						}
+
+						meshController.SetVertex(edgeData.indexA, edgeData.positionA);
+						meshController.SetVertex(edgeData.indexB, edgeData.positionB);
+
+						EntityManager.SetComponentData(entity, edgeData);
+					}
+				});
+			}
+			else // If the user is currently not editing edges, we need to update the edges based on the vertices
+			{
+				Entities.WithAll<EdgeData>().ForEach((Entity entity, ref EdgeData edgeData) =>
 				{
 					MeshController meshController = MeshController.GetMeshController(edgeData.meshIndex);
+
 					if (meshController == null)
 					{
 						Debug.LogError("Could not find MeshController at index " + edgeData.meshIndex);
 						return;
 					}
 
-					meshController.SetVertex(edgeData.indexA, edgeData.positionA);
-					meshController.SetVertex(edgeData.indexB, edgeData.positionB);
-
-					meshController.dirty = false;
-					EntityManager.SetComponentData(entity, edgeData);
-				}
-			});
+					if (meshController.dirty) // Check if the mesh was edited
+					{
+						Vector3[] vertices = meshController.GetMesh().vertices;
+						edgeData.positionA = vertices[edgeData.indexA];
+						edgeData.positionB = vertices[edgeData.indexB];
+						edgeData.dirty = true;
+					}
+				});
+			}
 		}
 	}
 }

@@ -13,10 +13,13 @@ public class MeshController : MonoBehaviour
 
 
 	#region Visibility
-	public static bool showVertices = false;
-	public static bool showEdges = false;
-	public static bool showTriangles = false;
+	public static bool showVertices = false; // Show Vertices
+	public static bool showEdges = false; // Show Edges
+	public static bool showTriangles = false; // Show Faces
 
+	public static bool editVertices = true; // Allow editing ertices
+	public static bool editEdges = false; // Allow editing edges
+	public static bool editTriangles = false; // Allow editing faces
 	#endregion
 
 
@@ -57,9 +60,11 @@ public class MeshController : MonoBehaviour
 		return subModelController.mesh;
 	}
 #endif
+	#endregion
 
 
 	private Dictionary<int, Vector3> globalPositionCache = new Dictionary<int, Vector3>();
+	private List<MeshVertexIndex> dirtyCache = new List<MeshVertexIndex>(); // This list contains all indices of dirty vertices. This is used for dirtying edges and triangles
 	public bool dirty = false;
 
 	/// <summary> Adds the global position of the vertex with index i</summary>
@@ -67,6 +72,8 @@ public class MeshController : MonoBehaviour
 	{
 		dirty = true;
 		globalPositionCache.Add(i, globalPosition);
+
+		dirtyCache.Add(new MeshVertexIndex(index, i)); // Add to the dirtyCache for use in the dirty systems
 	}
 
 	public void LateUpdate()
@@ -83,11 +90,8 @@ public class MeshController : MonoBehaviour
 
 			globalPositionCache.Clear();
 		}
+		dirtyCache.Clear();
 	}
-
-
-	#endregion
-
 
 	#region Editor
 #if UNITY_EDITOR
@@ -107,4 +111,17 @@ public class MeshController : MonoBehaviour
 
 
 	#endregion
+}
+
+[System.Serializable]
+public struct MeshVertexIndex
+{
+	public int meshIndex;
+	public int vertexIndex;
+
+	public MeshVertexIndex(int meshIndex, int vertexIndex)
+	{
+		this.meshIndex = meshIndex;
+		this.vertexIndex = vertexIndex;
+	}
 }

@@ -574,7 +574,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLWasmStreaming: 0
   scriptingDefineSymbols:
-    1: ODIN_INSPECTOR;ECS
+    1: ODIN_INSPECTOR;ECS;ECSUtility_Colliders
   platformArchitecture: {}
   scriptingBackend: {}
   il2cppCompilerConfiguration: {}
