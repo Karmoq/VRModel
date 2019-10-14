@@ -81,19 +81,22 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 
 				for (int i = 0; i < vertices.Length; i++)
 				{
+					Entity entity = entities[i];
 					VertexData vertexData = manager.GetComponentData<VertexData>(entities[i]);
 					vertexData.index = i;
 					vertexData.meshIndex = meshController.index;
 					vertexData.position = vertices[i] + transform.position; // set the position in the vertex data to the global position of the vertex
-					manager.SetComponentData(entities[i], vertexData);
+					manager.SetComponentData(entity, vertexData);
 
 					Translation translation = manager.GetComponentData<Translation>(entities[i]);
 					translation.Value = vertices[i] + transform.position; // set the position of the entity to the global position of the vertex
-					manager.SetComponentData(entities[i], translation);
+					manager.SetComponentData(entity, translation);
 
 					// NonUniformScale scale = manager.GetComponentData<NonUniformScale>(entities[i]);
 					// scale.Value = VRModelConfig.singleton.vertexControllerSize;
 					// manager.SetComponentData(entities[i], scale);
+
+					manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
 				}
 
 				entities.Dispose();

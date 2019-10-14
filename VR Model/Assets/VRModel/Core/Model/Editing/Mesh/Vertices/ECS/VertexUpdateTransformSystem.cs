@@ -1,0 +1,30 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using KAR.VRModel;
+using Unity.Entities;
+using Unity.Jobs;
+using Unity.Transforms;
+using UnityEngine;
+
+[UpdateInGroup(typeof(MeshUpdateGroup))]
+public class VertexUpdateTransformSystem : JobComponentSystem
+{
+	public struct VertexUpdateJob : IJobForEach<VertexData, NonUniformScale>
+	{
+		public float vertexSize;
+		public void Execute(ref VertexData vertexData, ref NonUniformScale scale)
+		{
+			scale.Value = Vector3.one * vertexSize;
+		}
+	}
+
+	protected override JobHandle OnUpdate(JobHandle inputDeps)
+	{
+		VertexUpdateJob updateJob = new VertexUpdateJob()
+		{
+			vertexSize = VRModelConfig.singleton.vertexControllerSize
+		};
+
+		return updateJob.Schedule(this, inputDeps);
+	}
+}

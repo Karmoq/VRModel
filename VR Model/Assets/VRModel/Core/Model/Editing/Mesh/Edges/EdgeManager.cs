@@ -96,7 +96,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					manager.AddComponentData<NonUniformScale>(entityBC, new NonUniformScale());
 					manager.AddComponentData<NonUniformScale>(entityCA, new NonUniformScale());
 				}
-				Debug.Log(entities.Length);
 				entities.Dispose();
 
 				manager.DestroyEntity(prefabEntity);

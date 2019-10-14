@@ -43,7 +43,6 @@ namespace KAR.VRModel.Tools
 					VertexData data = World.Active.EntityManager.GetComponentData<VertexData>(entity);
 					data.position += (Unity.Mathematics.float3)(transform.position - positionLastFrame);
 					World.Active.EntityManager.SetComponentData(entity, data);
-					Debug.Log(entity.Index);
 				}
 #else
 				foreach (var controller in controllers)
@@ -55,6 +54,8 @@ namespace KAR.VRModel.Tools
 			positionLastFrame = transform.position;
 
 			UpdateScale();
+
+			if (!active) vertexEntities = GetVerticesInCollider(); // Update all the entities in the collider
 		}
 
 
@@ -70,9 +71,6 @@ namespace KAR.VRModel.Tools
 			}
 
 #if ECS
-			vertexEntities = GetVerticesInCollider(); // Gather all the entitie currently inside the collider
-
-			Debug.Log(vertexEntities.Count);
 
 			// Add them to the current action pre status
 			foreach (var entity in vertexEntities)
@@ -205,7 +203,6 @@ namespace KAR.VRModel.Tools
 				Transform = new RigidTransform(transform.rotation, transform.position)
 			};
 
-
 			NativeList<DistanceHit> hitInfos = new NativeList<DistanceHit>(Allocator.Temp);
 			physicsWorldSystem.PhysicsWorld.CalculateDistance(input, ref hitInfos);
 
@@ -252,9 +249,6 @@ namespace KAR.VRModel.Tools
 				}
 
 				NativeArray<int> triangleArray = new NativeArray<int>(triangles, Allocator.Temp);
-
-
-
 
 				result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
 
