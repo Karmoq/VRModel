@@ -25,24 +25,36 @@ namespace KAR.VRModel
 			EditorGUILayout.LabelField("VR Model Config");
 			DrawPrefabScene();
 
-			DrawControllerSettings();
+			DrawHandleSettings();
 		}
 
-		#region Controllers
-		private void DrawControllerSettings()
+		#region Handles
+		private void DrawHandleSettings()
 		{
-			DrawVertexControllerSettings();
+			DrawVertexHandleSettings();
+			GUILayout.Space(5);
+			DrawEdgeHandleSettings();
 		}
-		#region VertexControllers
-		public void DrawVertexControllerSettings()
+		#region Vertex Handles
+		public void DrawVertexHandleSettings()
 		{
-			EditorGUILayout.LabelField("Vertex Controller Settings");
+			EditorGUILayout.LabelField("Vertex Handle Settings");
 			using (new EditorGUI.IndentLevelScope())
 			{
-				config.vertexControllerSize = EditorGUILayout.Slider("Vertex Controller Size", config.vertexControllerSize, 0.01f, 1);
+				config.vertexHandleSize = EditorGUILayout.Slider("Vertex Handle Size", config.vertexHandleSize, 0.01f, 0.1f);
 			}
 		}
+		#endregion
 
+		#region Edge Handles
+		public void DrawEdgeHandleSettings()
+		{
+			EditorGUILayout.LabelField("Vertex Handle Settings");
+			using (new EditorGUI.IndentLevelScope())
+			{
+				config.edgeHandleSize = EditorGUILayout.Slider("Edge Handle Size", config.edgeHandleSize, 0.01f, 0.1f);
+			}
+		}
 		#endregion
 		#endregion
 

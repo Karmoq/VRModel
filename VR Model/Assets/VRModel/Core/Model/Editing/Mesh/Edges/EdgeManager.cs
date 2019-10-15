@@ -27,8 +27,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		{
 			if (!loaded)
 			{
-				Debug.Log(transform.position);
-
 				Load(subModelController.mesh);
 			}
 			MeshController.showEdges = true;

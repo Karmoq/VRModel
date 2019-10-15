@@ -1,9 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using Unity.Entities;
-using UnityEngine.PlayerLoop;
-using Unity.Transforms;
+﻿using Unity.Entities;
+using KAR.VRModel.Core.Meshes.Vertices;
+using KAR.ECS.Colliders;
 
-[UpdateAfter(typeof(TransformSystemGroup))]
-public class MeshUpdateGroup : ComponentSystemGroup { }
+namespace KAR.VRModel.Core.Meshes
+{
+	[UpdateAfter(typeof(DirtySystem))]
+	[UpdateBefore(typeof(DynamicColliderScaleSystem))]
+	public class MeshUpdateGroup : ComponentSystemGroup { }
+}

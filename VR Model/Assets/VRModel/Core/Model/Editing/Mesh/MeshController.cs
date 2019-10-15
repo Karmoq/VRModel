@@ -4,6 +4,8 @@ using KAR.VRModel.Core;
 using UnityEngine;
 using KAR.VRModel.Core.Meshes;
 using Unity.Entities;
+using Unity.Collections;
+using Unity.Mathematics;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -13,6 +15,26 @@ public class MeshController : MonoBehaviour
 	public SubModelController subModelController;
 
 	private Mesh mesh => subModelController?.mesh;
+
+	#region Indexed SubmodelController List
+#if ECS
+
+	public int meshIndex;
+
+	public Mesh GetMesh()
+	{
+		return subModelController.mesh;
+	}
+#endif
+	#endregion
+
+
+	#region Static
+	private static List<VertexAddress> dirtyIndices = new List<VertexAddress>();
+	private static List<MeshVertexPosition> globalVertexPositions = new List<MeshVertexPosition>();
+
+	public static List<VertexAddress> GetDirtyIndices() => dirtyIndices;
+	public static List<MeshVertexPosition> GetMeshVertexPositions() => globalVertexPositions;
 
 
 	#region Visibility
@@ -25,14 +47,8 @@ public class MeshController : MonoBehaviour
 	public static bool editTriangles = false; // Allow editing faces
 	#endregion
 
-
-	#region Indexed SubmodelController List
-#if ECS
-
-	private static int nextIndex = 0;
-	public int index;
-
 	#region MeshControllers
+	private static int nextMeshIndex = 0;
 	private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
 	public static MeshController Create(SubModelController controller)
 	{
@@ -46,7 +62,7 @@ public class MeshController : MonoBehaviour
 
 	public static int AddMeshController(MeshController meshController)
 	{
-		int index = nextIndex++;
+		int index = nextMeshIndex++;
 		indexedControllers.Add(index, meshController);
 		return index;
 	}
@@ -60,49 +76,31 @@ public class MeshController : MonoBehaviour
 		return null;
 	}
 	#endregion
-
-
-	#region Dirty Cache
-
 	#endregion
 
-	public Mesh GetMesh()
-	{
-		return subModelController.mesh;
-	}
-#endif
-	#endregion
 	private DirtySystem dirtySystem => World.Active.GetExistingSystem<DirtySystem>();
-	private Dictionary<int, Vector3> globalPositionCache = new Dictionary<int, Vector3>(); // Used for updating the mesh itself
+	private Dictionary<int, Vector3> positionCache = new Dictionary<int, Vector3>(); // Used for updating the mesh itself
 
 	public bool dirty = false;
-	private static Dictionary<int, List<int>> dirtyCache = new Dictionary<int, List<int>>();
 
 	/// <summary> Adds the global position of the vertex with index i</summary>
 	public void SetVertex(int i, Vector3 globalPosition)
 	{
 		dirty = true;
-		globalPositionCache.Add(i, globalPosition);
+		positionCache.Add(i, globalPosition);
 
-		if (!dirtyCache.ContainsKey(index))
-		{
-			dirtyCache.Add(index, new List<int>());
-		}
-		dirtyCache[index].Add(i);
-	}
-
-	public static Dictionary<int, List<int>> GetDirtyCache()
-	{
-		return dirtyCache;
+		VertexAddress vertexAddress = new VertexAddress(meshIndex, i);
+		dirtyIndices.Add(vertexAddress);
+		globalVertexPositions.Add(new MeshVertexPosition(vertexAddress, globalPosition));
 	}
 
 	public void LateUpdate()
 	{
-		#region Mesh
 		UpdateMesh();
-		#endregion
-	}
 
+		dirtyIndices.Clear();
+		globalVertexPositions.Clear();
+	}
 
 	private void UpdateMesh()
 	{
@@ -110,17 +108,16 @@ public class MeshController : MonoBehaviour
 		if (dirty)
 		{
 			Vector3[] vertices = mesh.vertices;
-			foreach (var entry in globalPositionCache)
+			foreach (var entry in positionCache)
 			{
 				vertices[entry.Key] = entry.Value - transform.position; // we have to subtract the position of the mesh controller as the vertex position in the mesh is local space and not global space
 			}
 
 			mesh.vertices = vertices;
 
-			globalPositionCache.Clear();
+			positionCache.Clear();
 		}
 	}
-
 	#region Editor
 #if UNITY_EDITOR
 
@@ -139,4 +136,31 @@ public class MeshController : MonoBehaviour
 
 
 	#endregion
+}
+
+
+/// <summary> A combination of a meshIndex and a vertex Index </summary>
+public struct VertexAddress
+{
+	[Unity.Collections.ReadOnly] public int meshIndex;
+	[Unity.Collections.ReadOnly] public int vertexIndex;
+
+	public VertexAddress(int meshIndex, int vertexIndex)
+	{
+		this.meshIndex = meshIndex;
+		this.vertexIndex = vertexIndex;
+	}
+}
+
+/// <summary> A representation of a vertexAddress and a globalPosition </summary>
+public struct MeshVertexPosition
+{
+	[Unity.Collections.ReadOnly] public VertexAddress address;
+	[Unity.Collections.ReadOnly] public Unity.Mathematics.float3 globalPosition;
+
+	public MeshVertexPosition(VertexAddress address, float3 globalPosition)
+	{
+		this.address = address;
+		this.globalPosition = globalPosition;
+	}
 }

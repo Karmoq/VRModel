@@ -11,7 +11,6 @@ using UnityEngine;
 
 namespace KAR.VRModel.Core.Meshes.Vertices
 {
-	[UpdateBefore(typeof(MeshUpdateGroup))]
 	public class VertexUpdateSystem : ComponentSystem
 	{
 		public EntityQuery initQuery;
@@ -47,7 +46,6 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 
 		private void UpdateTranslationToPosition()
 		{
-
 			Entities.WithAll<VertexData, Translation>().ForEach((Entity entity, ref VertexData vertexData, ref Translation translation) =>
 			{
 				MeshController meshController = MeshController.GetMeshController(vertexData.meshIndex);

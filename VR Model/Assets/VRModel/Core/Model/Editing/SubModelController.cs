@@ -41,7 +41,7 @@ namespace KAR.VRModel.Core
 			result.meshController = result.gameObject.AddComponent<MeshController>(); // Add a new MeshController
 			result.meshController.subModelController = result; // Add the reference to the submodelcontroller
 #if ECS
-			result.meshController.index = MeshController.AddMeshController(result.meshController); // Add the MeshController to its static dictionary
+			result.meshController.meshIndex = MeshController.AddMeshController(result.meshController); // Add the MeshController to its static dictionary
 #endif
 			#endregion
 

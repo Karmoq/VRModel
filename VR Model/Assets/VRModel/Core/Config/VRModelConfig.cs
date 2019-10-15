@@ -22,10 +22,14 @@ namespace KAR.VRModel
 		public bool keepOriginalPrefab = true;
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
 
-		#region Controllers
-		#region VertexController
-		public GameObject vertexControllerPrefab;
-		public float vertexControllerSize = 0.05f;
+		#region Handles
+		#region Vertices
+		public float vertexHandleSize = 0.05f;
+		#endregion
+
+		#region Edges
+		public float edgeHandleSize = 0.05f;
+
 		#endregion
 		#endregion
 	}

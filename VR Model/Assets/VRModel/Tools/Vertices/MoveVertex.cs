@@ -52,8 +52,6 @@ namespace KAR.VRModel.Tools
 			positionLastFrame = transform.position;
 
 			UpdateScale();
-
-			if (!active) vertexEntities = GetVerticesInCollider(); // Update all the entities in the collider
 		}
 
 
@@ -69,6 +67,7 @@ namespace KAR.VRModel.Tools
 			}
 
 #if ECS
+			vertexEntities = GetVerticesInCollider();
 
 			// Add them to the current action pre status
 			foreach (var entity in vertexEntities)

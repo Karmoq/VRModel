@@ -12,7 +12,7 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 		public VertexManager manager;
 		public SubModelController subModel => manager.subModelController;
 		public List<int> indices = new List<int>();
-		private static float size => VRModelConfig.singleton.vertexControllerSize;
+		private static float size => VRModelConfig.singleton.vertexHandleSize;
 
 		private MeshRenderer meshRenderer;
 		private new Collider collider;

@@ -84,7 +84,7 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 					Entity entity = entities[i];
 					VertexData vertexData = manager.GetComponentData<VertexData>(entities[i]);
 					vertexData.index = i;
-					vertexData.meshIndex = meshController.index;
+					vertexData.meshIndex = meshController.meshIndex;
 					vertexData.position = vertices[i] + transform.position; // set the position in the vertex data to the global position of the vertex
 					manager.SetComponentData(entity, vertexData);
 

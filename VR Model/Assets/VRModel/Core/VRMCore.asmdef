@@ -11,7 +11,8 @@
         "Unity.Physics",
         "Unity.Collections",
         "Unity.Rendering.Hybrid",
-        "ECSUtility.Colliders"
+        "ECSUtility.Colliders",
+        "Unity.Burst"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
