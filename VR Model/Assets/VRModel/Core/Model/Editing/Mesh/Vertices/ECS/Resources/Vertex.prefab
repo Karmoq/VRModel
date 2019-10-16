@@ -63,8 +63,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   position:
-    x: 5
-    y: 2
+    x: 1
+    y: 1
     z: 1
 --- !u!33 &7388777717527976397
 MeshFilter:

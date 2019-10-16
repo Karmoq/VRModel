@@ -12,18 +12,22 @@ using UnityEngine;
 namespace KAR.VRModel.Core.Meshes.Edges
 {
 	[UpdateInGroup(typeof(MeshUpdateGroup))]
-	public class UpdaeEdgeSystem : JobComponentSystem
+	public class EdgeUpdateSystem : JobComponentSystem
 	{
+		public bool refreshAll = false; // Refreshes the positions of all edges
+
 		[BurstCompile]
 		public struct UpdatePositionsJob : IJobForEach<EdgeData>
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
 			public NativeArray<MeshVertexPosition> vertexPositions;
+			public bool forceUpdate;
 			public void Execute(ref EdgeData edgeData)
 			{
 				bool updatedA = false;
 				bool updatedB = false;
+				if (forceUpdate) edgeData.dirty = true;
 				if (edgeData.dirty)
 				{
 					for (int i = 0; i < vertexPositions.Length; i++)
@@ -59,10 +63,9 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		public struct UpdateTransformJob : IJobForEach<EdgeData, Translation, Rotation, NonUniformScale>
 		{
 			public float edgeHandleSize;
-			public bool forceUpdate;
 			public void Execute(ref EdgeData edgeData, ref Translation translation, ref Rotation rotation, ref NonUniformScale scale)
 			{
-				if (edgeData.dirty || forceUpdate)
+				if (edgeData.dirty)
 				{
 					// Position
 					float3 center = (edgeData.positionA + edgeData.positionB) * 0.5f;
@@ -70,7 +73,11 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					edgeData.center = center;
 
 					// Rotation
-					rotation.Value = Quaternion.LookRotation(edgeData.positionB - edgeData.positionA, Vector3.up);
+					Vector3 lookDirection = edgeData.positionB - edgeData.positionA;
+					if (!lookDirection.Equals(Vector3.zero))
+					{
+						rotation.Value = Quaternion.LookRotation(lookDirection, Vector3.up);
+					}
 
 					// Scale
 					float distance = Vector3.Distance(edgeData.positionA, edgeData.positionB);
@@ -83,10 +90,20 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		protected override JobHandle OnUpdate(JobHandle dependencies)
 		{
 			#region Update Positions
-			var meshVertexPositionList = MeshController.GetMeshVertexPositions().ToArray();
+			MeshVertexPosition[] meshVertexPositionList;
+			if (refreshAll)
+			{
+				meshVertexPositionList = MeshController.GetMeshVertexPositions().ToArray();
+			}
+			else
+			{
+				meshVertexPositionList = MeshController.GetDirtyMeshVertexPositions().ToArray();
+			}
+
 			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositionList, Allocator.TempJob);
 			UpdatePositionsJob positionsJob = new UpdatePositionsJob()
 			{
+				forceUpdate = refreshAll, // Force an update to refresh all positions
 				vertexPositions = meshVertexPositionArray
 			};
 			var positionJobHandle = positionsJob.Schedule(this, dependencies);
@@ -97,7 +114,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			#region Update Transform
 			UpdateTransformJob transformJob = new UpdateTransformJob()
 			{
-				forceUpdate = true,
 				edgeHandleSize = VRModelConfig.singleton.edgeHandleSize
 			};
 			var transformJobHandle = transformJob.Schedule(this, dependencies);

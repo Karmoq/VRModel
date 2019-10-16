@@ -39,16 +39,19 @@ namespace KAR.VRModel.Core.Meshes
 			public NativeArray<VertexAddress> dirtyIndices;
 			public void Execute(ref EdgeData edgeData)
 			{
-				for (int i = 0; i < dirtyIndices.Length; i++)
+				if (!edgeData.dirty)
 				{
-					var address = dirtyIndices[i];
-					if (address.meshIndex == edgeData.meshIndex)
+					for (int i = 0; i < dirtyIndices.Length; i++)
 					{
-						if (address.vertexIndex == edgeData.indexA
-						|| address.vertexIndex == edgeData.indexB)
+						var address = dirtyIndices[i];
+						if (address.meshIndex == edgeData.meshIndex)
 						{
-							edgeData.dirty = true;
-							return;
+							if (address.vertexIndex == edgeData.indexA
+							|| address.vertexIndex == edgeData.indexB)
+							{
+								edgeData.dirty = true;
+								return;
+							}
 						}
 					}
 				}
@@ -58,14 +61,18 @@ namespace KAR.VRModel.Core.Meshes
 		// TODO: Add DirtyTriangles Job
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			var _dirtyIndices = MeshController.GetDirtyIndices();
-			NativeArray<VertexAddress> dirtyIndexArray = new NativeArray<VertexAddress>(_dirtyIndices.ToArray(), Allocator.TempJob);
-
-			JobHandle edgeJob = new DirtyEdgesJob()
+			if (MeshController.showEdges)
 			{
-				dirtyIndices = dirtyIndexArray
-			}.Schedule(this, inputDeps);
-			return edgeJob;
+				var _dirtyIndices = MeshController.GetDirtyIndices();
+				NativeArray<VertexAddress> dirtyIndexArray = new NativeArray<VertexAddress>(_dirtyIndices.ToArray(), Allocator.TempJob);
+				var dirtyEdgesJob = new DirtyEdgesJob()
+				{
+					dirtyIndices = dirtyIndexArray
+				};
+				JobHandle dirtyEdgesHandle = dirtyEdgesJob.Schedule(this, inputDeps);
+				inputDeps = JobHandle.CombineDependencies(inputDeps, dirtyEdgesHandle);
+			}
+			return inputDeps;
 		}
 	}
 }

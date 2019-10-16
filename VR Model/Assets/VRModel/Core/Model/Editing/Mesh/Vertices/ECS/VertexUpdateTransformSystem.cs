@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel;
+using Unity.Burst;
 using Unity.Entities;
 using Unity.Jobs;
 using Unity.Transforms;
@@ -12,6 +13,7 @@ namespace KAR.VRModel.Core.Meshes
 	[UpdateInGroup(typeof(MeshUpdateGroup))]
 	public class VertexUpdateTransformSystem : JobComponentSystem
 	{
+		[BurstCompile]
 		public struct VertexUpdateJob : IJobForEach<VertexData, NonUniformScale>
 		{
 			public float vertexSize;

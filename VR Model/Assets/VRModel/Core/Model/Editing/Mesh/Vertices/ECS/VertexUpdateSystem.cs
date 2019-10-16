@@ -22,26 +22,7 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 		}
 		protected override void OnUpdate()
 		{
-			UpdateStatus(); // Enable/Disable the vertices based on MeshController.showVertices
 			UpdateTranslationToPosition();
-		}
-
-		private void UpdateStatus()
-		{
-			if (MeshController.showVertices)
-			{
-				Entities.WithAll<VertexData, Disabled>().ForEach((Entity entity) =>
-				{
-					EntityManager.SetEnabled(entity, true);
-				});
-			}
-			else
-			{
-				Entities.WithAll<VertexData>().ForEach((Entity entity) =>
-				{
-					EntityManager.SetEnabled(entity, false);
-				});
-			}
 		}
 
 		private void UpdateTranslationToPosition()

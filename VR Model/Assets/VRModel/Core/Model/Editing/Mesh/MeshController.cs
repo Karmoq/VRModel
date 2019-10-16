@@ -31,10 +31,31 @@ public class MeshController : MonoBehaviour
 
 	#region Static
 	private static List<VertexAddress> dirtyIndices = new List<VertexAddress>();
-	private static List<MeshVertexPosition> globalVertexPositions = new List<MeshVertexPosition>();
+	private static List<MeshVertexPosition> dirtyGlobalVertexPositions = new List<MeshVertexPosition>();
 
 	public static List<VertexAddress> GetDirtyIndices() => dirtyIndices;
-	public static List<MeshVertexPosition> GetMeshVertexPositions() => globalVertexPositions;
+
+	/// <summary> Returns all vertex positions of all meshcontrollers in the scene </summary>
+	public static List<MeshVertexPosition> GetMeshVertexPositions()
+	{
+		List<MeshVertexPosition> result = new List<MeshVertexPosition>();
+		foreach (var meshController in indexedControllers.Values)
+		{
+			Vector3[] vertices = meshController.GetMesh().vertices;
+			for (int i = 0; i < vertices.Length; i++)
+			{
+				var address = new VertexAddress(meshController.meshIndex, i);
+				result.Add(new MeshVertexPosition(address, vertices[i] + meshController.transform.position));
+			}
+		}
+		return result;
+	}
+
+	/// <summary> Returns all dirty vertex positions of all meshcontrollers in the scene </summary>
+	public static List<MeshVertexPosition> GetDirtyMeshVertexPositions()
+	{
+		return dirtyGlobalVertexPositions;
+	}
 
 
 	#region Visibility
@@ -91,7 +112,7 @@ public class MeshController : MonoBehaviour
 
 		VertexAddress vertexAddress = new VertexAddress(meshIndex, i);
 		dirtyIndices.Add(vertexAddress);
-		globalVertexPositions.Add(new MeshVertexPosition(vertexAddress, globalPosition));
+		dirtyGlobalVertexPositions.Add(new MeshVertexPosition(vertexAddress, globalPosition));
 	}
 
 	public void LateUpdate()
@@ -99,7 +120,7 @@ public class MeshController : MonoBehaviour
 		UpdateMesh();
 
 		dirtyIndices.Clear();
-		globalVertexPositions.Clear();
+		dirtyGlobalVertexPositions.Clear();
 	}
 
 	private void UpdateMesh()

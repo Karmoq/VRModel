@@ -16,7 +16,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 		/// <summary> The dirty state of this edge </summary>
 		public bool dirty;
 
-
 		#region Vertex A
 		/// <summary> The index of the first vertex </summary>
 		public int indexA;
