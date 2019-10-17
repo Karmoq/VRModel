@@ -1,13 +1,9 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using KAR.VRModel.HistorySystem;
-using KAR.VRModel.Core.Meshes.Vertices;
 using Unity.Collections;
-#if ECS
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Physics;
-#endif
 using UnityEngine;
 
 
@@ -15,11 +11,7 @@ namespace KAR.VRModel.Tools
 {
 	public class MoveVertex : Tool
 	{
-#if ECS
 		public List<Entity> vertexEntities = new List<Entity>(); // The vertices to be moved (when inactive, all vertices inside the collider, when active, the vertices that were inside the collider when starting the action)
-#else
-		public List<VertexController> controllers = new List<VertexController>();
-#endif
 		public MoveVertexAction currentAction;
 		public new UnityEngine.Collider collider;
 
@@ -35,19 +27,12 @@ namespace KAR.VRModel.Tools
 		{
 			if (active)
 			{
-#if ECS
 				foreach (var entity in vertexEntities)
 				{
 					VertexData data = World.Active.EntityManager.GetComponentData<VertexData>(entity);
 					data.position += (Unity.Mathematics.float3)(transform.position - positionLastFrame);
 					World.Active.EntityManager.SetComponentData(entity, data);
 				}
-#else
-				foreach (var controller in controllers)
-				{
-					controller.Move(transform.position - positionLastFrame);
-				}
-#endif
 			}
 			positionLastFrame = transform.position;
 
@@ -66,7 +51,6 @@ namespace KAR.VRModel.Tools
 				currentAction = Action.CreateInstance<MoveVertexAction>();
 			}
 
-#if ECS
 			vertexEntities = GetVerticesInCollider();
 
 			// Add them to the current action pre status
@@ -76,23 +60,12 @@ namespace KAR.VRModel.Tools
 				Mesh mesh = MeshController.GetMeshController(vertexData.meshIndex).GetMesh();
 				currentAction.prePositions.Add(new VertexPosition(mesh, vertexData.index, vertexData.position));
 			}
-
-#else
-			foreach (var controller in controllers)
-			{
-				foreach (int index in controller.indices)
-				{
-					currentAction.prePositions.Add(new VertexPosition(controller.subModel.mesh, index, controller.GetLocalPosition()));
-				}
-			}
-#endif
 		}
 		public override void OnCompleteAction()
 		{
 			active = false;
 
 
-#if ECS
 			foreach (var entity in vertexEntities)
 			{
 				// Add the positions to the current action
@@ -106,24 +79,6 @@ namespace KAR.VRModel.Tools
 				currentAction.name = "Moved " + vertexEntities.Count + " vertices";
 
 			}
-#else
-			foreach (var controller in controllers)
-			{
-				foreach (int index in controller.indices)
-				{
-					currentAction.postPositions.Add(new VertexPosition(controller.subModel.mesh, index, controller.GetLocalPosition()));
-				}
-			}
-
-			if (controllers.Count > 0)
-			{
-				currentAction.name = "Moved " + controllers.Count + " vertices";
-				controllers[0]?.subModel?.model?.history?.mainStream?.AddAction(currentAction);
-			}
-			DestroyImmediate(currentAction);
-			currentAction = null;
-			controllers.Clear();
-#endif
 		}
 		#endregion
 

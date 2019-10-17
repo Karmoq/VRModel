@@ -1,7 +1,8 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using System.IO;
+using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Edges;
+using KAR.VRModel.Core.Meshes.Triangles;
 using KAR.VRModel.Core.Meshes.Vertices;
 using Sirenix.OdinInspector;
 using UnityEditor;
@@ -25,7 +26,8 @@ namespace KAR.VRModel.Core
 		#region Controllers & Managers;
 		public MeshController meshController; // Controls all the edits done to the mesh
 		public VertexManager vertexManager; // Controlls all vertices on the mesh of the submodel
-		public EdgeManager edgeManager;
+		public EdgeManager edgeManager; // Controls all edges on the mesh of the submodel
+		public TriangleManager triangleManager;
 		#endregion
 
 		/// <summary> Creates a new SubModelController from a gameObject </summary>
@@ -40,9 +42,7 @@ namespace KAR.VRModel.Core
 			#region MeshController
 			result.meshController = result.gameObject.AddComponent<MeshController>(); // Add a new MeshController
 			result.meshController.subModelController = result; // Add the reference to the submodelcontroller
-#if ECS
 			result.meshController.meshIndex = MeshController.AddMeshController(result.meshController); // Add the MeshController to its static dictionary
-#endif
 			#endregion
 
 			return result;
@@ -72,6 +72,7 @@ namespace KAR.VRModel.Core
 
 			StartCoroutine(LoadVertices());
 			StartCoroutine(LoadEdges());
+			StartCoroutine(LoadTriangles());
 		}
 
 		public void Save()
@@ -92,6 +93,7 @@ namespace KAR.VRModel.Core
 			{
 				AssetDatabase.CreateAsset(mesh, modelFolder + mesh.name + ".mesh");
 				model.meshes.Add(mesh);
+				AssetDatabase.SaveAssets();
 			} // otherwise, AssetDatabase.SaveAssets should save the internal mesh
 		}
 		#endregion
@@ -102,26 +104,10 @@ namespace KAR.VRModel.Core
 		{
 			if (vertexManager == null)
 			{
-				vertexManager = VertexManager.Create(this);
+				vertexManager = HandleManager.Create<VertexManager>(this);
 			}
 			yield return null; // wait for one frame
 			vertexManager.Enable();
-		}
-
-		// TODO: Not very performant!
-		/// <summary> Gets called when one of the vertex controllers was moved</summary>
-		public void OnVertexEdit(VertexController controller)
-		{
-			List<Vector3> vertices = new List<Vector3>();
-			mesh.GetVertices(vertices);
-
-			foreach (int index in controller.indices)
-			{
-				vertices[index] = controller.GetLocalPosition(); // Apply the edit of the vertexController to the mesh
-				Debug.Log("SetVertex at " + index);
-			}
-			mesh.SetVertices(vertices);
-			editedMesh = true;
 		}
 		#endregion
 
@@ -130,11 +116,23 @@ namespace KAR.VRModel.Core
 		{
 			if (edgeManager == null)
 			{
-				edgeManager = EdgeManager.Create(this);
+				edgeManager = HandleManager.Create<EdgeManager>(this);
 			}
 			yield return null;
 			edgeManager.Enable();
 		}
+
+		#region Triangles
+		private IEnumerator LoadTriangles()
+		{
+			if (triangleManager == null)
+			{
+				triangleManager = HandleManager.Create<TriangleManager>(this);
+			}
+			yield return null;
+			triangleManager.Enable();
+		}
+		#endregion
 
 		#endregion
 
