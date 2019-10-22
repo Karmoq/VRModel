@@ -53,7 +53,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					manager.SetComponentData(entityAB, new EdgeData()
 					{
 						dirty = true,
-						meshIndex = meshController.meshIndex,
+						meshID = meshController.meshID,
 						indexA = indA,
 						positionA = posA,
 						indexB = indB,
@@ -63,7 +63,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					manager.SetComponentData(entityBC, new EdgeData()
 					{
 						dirty = true,
-						meshIndex = meshController.meshIndex,
+						meshID = meshController.meshID,
 						indexA = indB,
 						positionA = posB,
 						indexB = indC,
@@ -73,7 +73,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					manager.SetComponentData(entityCA, new EdgeData()
 					{
 						dirty = true,
-						meshIndex = meshController.meshIndex,
+						meshID = meshController.meshID,
 						indexA = indC,
 						positionA = posC,
 						indexB = indA,

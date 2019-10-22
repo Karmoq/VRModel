@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools
 {
-	public class MoveVertexInfo : ToolInfo
+	public class MoveInfo : ToolInfo
 	{
 		public TMP_Text text;
 
-		public MoveVertex tool;
+		public Move tool;
 
 
 		private void Awake()
@@ -19,7 +19,7 @@ namespace KAR.VRModel.Tools
 		}
 		public void Update()
 		{
-			text.text = "Vertices: " + tool.vertexEntities.Count;
+			text.text = "Vertices: " + tool.selectedEntities.Count;
 		}
 	}
 }

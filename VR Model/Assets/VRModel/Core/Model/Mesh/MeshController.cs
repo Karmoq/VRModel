@@ -4,7 +4,6 @@ using KAR.VRModel.Core;
 using UnityEngine;
 using KAR.VRModel.Core.Meshes;
 using Unity.Entities;
-using Unity.Collections;
 using Unity.Mathematics;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -17,17 +16,12 @@ public class MeshController : MonoBehaviour
 	private Mesh mesh => subModelController?.mesh;
 
 	#region Indexed SubmodelController List
-#if ECS
-
-	public int meshIndex;
-
+	public int meshID;
 	public Mesh GetMesh()
 	{
 		return subModelController.mesh;
 	}
-#endif
 	#endregion
-
 
 	#region Static
 	private static List<VertexAddress> dirtyIndices = new List<VertexAddress>();
@@ -44,7 +38,7 @@ public class MeshController : MonoBehaviour
 			Vector3[] vertices = meshController.GetMesh().vertices;
 			for (int i = 0; i < vertices.Length; i++)
 			{
-				var address = new VertexAddress(meshController.meshIndex, i);
+				var address = new VertexAddress(meshController.meshID, i);
 				result.Add(new MeshVertexPosition(address, vertices[i] + meshController.transform.position));
 			}
 		}
@@ -57,7 +51,6 @@ public class MeshController : MonoBehaviour
 		return dirtyGlobalVertexPositions;
 	}
 
-
 	#region Visibility
 	public static bool showVertices = false; // Show Vertices
 	public static bool showEdges = false; // Show Edges
@@ -69,23 +62,21 @@ public class MeshController : MonoBehaviour
 	#endregion
 
 	#region MeshControllers
-	private static int nextMeshIndex = 0;
 	private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
-	public static MeshController Create(SubModelController controller)
+	public static MeshController Create(SubModelController subModelController)
 	{
-		MeshController result = controller.gameObject.AddComponent<MeshController>();
-		controller.meshController = result;
-		result.subModelController = controller;
-
-
+		MeshController result = subModelController.gameObject.AddComponent<MeshController>();
+		subModelController.meshController = result;
+		result.subModelController = subModelController;
+		result.meshID = AddMeshController(result);
 		return result;
 	}
 
-	public static int AddMeshController(MeshController meshController)
+	private static int AddMeshController(MeshController meshController)
 	{
-		int index = nextMeshIndex++;
-		indexedControllers.Add(index, meshController);
-		return index;
+		int instanceID = meshController.mesh.GetInstanceID();
+		indexedControllers.Add(instanceID, meshController);
+		return instanceID;
 	}
 
 	public static MeshController GetMeshController(int index)
@@ -104,13 +95,14 @@ public class MeshController : MonoBehaviour
 
 	public bool dirty = false;
 
+
 	/// <summary> Adds the global position of the vertex with index i</summary>
 	public void SetVertex(int i, Vector3 globalPosition)
 	{
 		dirty = true;
 		positionCache.Add(i, globalPosition);
 
-		VertexAddress vertexAddress = new VertexAddress(meshIndex, i);
+		VertexAddress vertexAddress = new VertexAddress(meshID, i);
 		dirtyIndices.Add(vertexAddress);
 		dirtyGlobalVertexPositions.Add(new MeshVertexPosition(vertexAddress, globalPosition));
 	}
@@ -122,7 +114,6 @@ public class MeshController : MonoBehaviour
 		dirtyIndices.Clear();
 		dirtyGlobalVertexPositions.Clear();
 	}
-
 	private void UpdateMesh()
 	{
 		// Update the Mesh itself
@@ -139,10 +130,33 @@ public class MeshController : MonoBehaviour
 			positionCache.Clear();
 		}
 	}
+
+	public void OnDestroy()
+	{
+		indexedControllers.Remove(meshID);
+	}
+
+
+	public static Vector3 GetLocalPositionOfVertex(VertexData vertexData)
+	{
+		MeshController meshController = GetMeshController(vertexData.address.meshID);
+		if (meshController == null) return Vector3.zero;
+
+		// TODO: Implement rotation as well
+
+		return (Vector3)vertexData.globalPosition - meshController.transform.position;
+	}
+
+	public static Vector3 GetLocalPositionOfVertex(int meshID, Vector3 globalPosition)
+	{
+		MeshController meshController = GetMeshController(meshID);
+		if (meshController == null) return Vector3.zero;
+
+		return (Vector3)globalPosition - meshController.transform.position;
+	}
+
 	#region Editor
 #if UNITY_EDITOR
-
-
 	public static void OnControlPanelGUI()
 	{
 		EditorGUILayout.LabelField("MeshController settings");
@@ -151,37 +165,27 @@ public class MeshController : MonoBehaviour
 			showVertices = EditorGUILayout.Toggle("Show Vertices", showVertices);
 			showEdges = EditorGUILayout.Toggle("Show Edges", showEdges);
 			showTriangles = EditorGUILayout.Toggle("Show Triangles", showTriangles);
+
+			using (new EditorGUI.IndentLevelScope())
+			{
+				using (new EditorGUI.IndentLevelScope())
+				{
+					foreach (var entry in indexedControllers)
+					{
+						EditorGUILayout.LabelField(entry.Value.name);
+						using (new EditorGUI.IndentLevelScope())
+						{
+							Mesh mesh = entry.Value.mesh;
+							EditorGUILayout.LabelField("" + mesh.GetInstanceID());
+							EditorGUILayout.LabelField("" + entry.Key);
+						}
+					}
+				}
+			}
 		}
 	}
 #endif
 
 
 	#endregion
-}
-
-
-/// <summary> A combination of a meshIndex and a vertex Index </summary>
-public struct VertexAddress
-{
-	[Unity.Collections.ReadOnly] public int meshIndex;
-	[Unity.Collections.ReadOnly] public int vertexIndex;
-
-	public VertexAddress(int meshIndex, int vertexIndex)
-	{
-		this.meshIndex = meshIndex;
-		this.vertexIndex = vertexIndex;
-	}
-}
-
-/// <summary> A representation of a vertexAddress and a globalPosition </summary>
-public struct MeshVertexPosition
-{
-	[Unity.Collections.ReadOnly] public VertexAddress address;
-	[Unity.Collections.ReadOnly] public Unity.Mathematics.float3 globalPosition;
-
-	public MeshVertexPosition(VertexAddress address, float3 globalPosition)
-	{
-		this.address = address;
-		this.globalPosition = globalPosition;
-	}
 }

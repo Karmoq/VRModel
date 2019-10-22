@@ -42,7 +42,7 @@ namespace KAR.VRModel.Core.Meshes
 					for (int i = 0; i < dirtyIndices.Length; i++)
 					{
 						var address = dirtyIndices[i];
-						if (address.meshIndex == edgeData.meshIndex)
+						if (address.meshID == edgeData.meshID)
 						{
 							if (address.vertexIndex == edgeData.indexA
 							|| address.vertexIndex == edgeData.indexB)

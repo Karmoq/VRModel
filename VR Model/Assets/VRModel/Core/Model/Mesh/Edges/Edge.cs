@@ -11,7 +11,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 	public struct EdgeData : IComponentData
 	{
 		/// <summary> The index of the referenced mesh </summary>
-		public int meshIndex;
+		public int meshID;
 
 		/// <summary> The dirty state of this edge </summary>
 		public bool dirty;

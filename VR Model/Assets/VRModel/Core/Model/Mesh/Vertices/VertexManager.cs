@@ -40,9 +40,8 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 				{
 					Entity entity = entities[i];
 					VertexData vertexData = manager.GetComponentData<VertexData>(entities[i]);
-					vertexData.index = i;
-					vertexData.meshIndex = meshController.meshIndex;
-					vertexData.position = vertices[i] + transform.position; // set the position in the vertex data to the global position of the vertex
+					vertexData.address = new VertexAddress(meshController.meshID, i);
+					vertexData.globalPosition = vertices[i] + transform.position; // set the position in the vertex data to the global position of the vertex
 					manager.SetComponentData(entity, vertexData);
 
 					Translation translation = manager.GetComponentData<Translation>(entities[i]);
@@ -67,30 +66,8 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 #if UNITY_EDITOR
 		public void OnControlPanelUI()
 		{
-			ShowSetPosition();
 		}
 
-		#region SetPosition
-		private bool showSetPosition;
-		private int setIndex;
-		private Vector3 setPosition;
-		private void ShowSetPosition()
-		{
-			showSetPosition = EditorGUILayout.Foldout(showSetPosition, "Set Position");
-			if (showSetPosition)
-			{
-				using (new EditorGUILayout.VerticalScope())
-				{
-					setIndex = EditorGUILayout.IntField("Index", setIndex);
-					setPosition = EditorGUILayout.Vector3Field("Position", setPosition);
-					if (GUILayout.Button("Set Position"))
-					{
-						VertexUpdateSystem.SetVertexPosition(setIndex, setPosition);
-					}
-				}
-			}
-		}
-		#endregion
 #endif
 		#endregion
 	}

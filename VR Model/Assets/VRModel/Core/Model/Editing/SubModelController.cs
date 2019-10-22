@@ -38,13 +38,6 @@ namespace KAR.VRModel.Core
 			result.instanceObject = modelObject;
 			result.meshRenderer = modelObject.GetComponent<MeshRenderer>();
 			result.meshFilter = modelObject.GetComponent<MeshFilter>();
-
-			#region MeshController
-			result.meshController = result.gameObject.AddComponent<MeshController>(); // Add a new MeshController
-			result.meshController.subModelController = result; // Add the reference to the submodelcontroller
-			result.meshController.meshIndex = MeshController.AddMeshController(result.meshController); // Add the MeshController to its static dictionary
-			#endregion
-
 			return result;
 		}
 
@@ -69,6 +62,8 @@ namespace KAR.VRModel.Core
 			{
 				mesh = meshFilter.sharedMesh;
 			}
+			meshController = MeshController.Create(this);
+
 
 			StartCoroutine(LoadVertices());
 			StartCoroutine(LoadEdges());

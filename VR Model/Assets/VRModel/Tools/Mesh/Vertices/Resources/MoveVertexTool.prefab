@@ -420,12 +420,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 8607498955986941435}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 822f369e88de21846a045b238491b881, type: 3}
+  m_Script: {fileID: 11500000, guid: 5f484b4d1ba3e5345a1d5cfe562cd798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   currentAction: {fileID: 0}
-  collider: {fileID: 0}
+  collider: {fileID: 8607498955986941413}
   active: 0
+  currentAxis: 0
 --- !u!135 &8607498955986941413
 SphereCollider:
   m_ObjectHideFlags: 0

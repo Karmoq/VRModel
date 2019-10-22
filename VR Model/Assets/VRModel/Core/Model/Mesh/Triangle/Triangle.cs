@@ -8,7 +8,7 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 	public struct TriangleData : IComponentData
 	{
 
-		public int meshIndex;
+		public int meshID;
 
 		public bool dirty;
 

@@ -1,4 +1,5 @@
-﻿using Unity.Collections;
+﻿using System;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Transforms;
 using UnityEngine;
@@ -7,6 +8,7 @@ using UnityEngine;
 
 namespace KAR.VRModel.Core.Meshes.Vertices
 {
+	// TODO: Convert this into a jobsystem
 	public class VertexUpdateSystem : ComponentSystem
 	{
 		public EntityQuery initQuery;
@@ -25,39 +27,34 @@ namespace KAR.VRModel.Core.Meshes.Vertices
 		{
 			Entities.WithAll<VertexData, Translation>().ForEach((Entity entity, ref VertexData vertexData, ref Translation translation) =>
 			{
-				MeshController meshController = MeshController.GetMeshController(vertexData.meshIndex);
+				MeshController meshController = MeshController.GetMeshController(vertexData.address.meshID);
 				if (meshController == null)
 				{
-					Debug.LogError("Mesh Controller not found at " + vertexData.meshIndex);
+					Debug.LogError("Mesh Controller not found at " + vertexData.address.meshID);
 				}
 
-				if (!vertexData.position.Equals(translation.Value))
+				if (!vertexData.globalPosition.Equals(translation.Value))
 				{
-					meshController.SetVertex(vertexData.index, vertexData.position);
-					translation.Value = vertexData.position;
+					meshController.SetVertex(vertexData.address.vertexIndex, vertexData.globalPosition);
+					translation.Value = vertexData.globalPosition;
 					EntityManager.SetComponentData(entity, translation);
 				}
 			});
 		}
 
-		public static void SetVertexPosition(int index, Vector3 position)
+		// TODO: Convert this into a job
+		public void SetVertexPositions(params MeshVertexPosition[] meshVertexPositions)
 		{
-			NativeArray<Entity> entityArray = updateQuery.ToEntityArray(Allocator.TempJob);
-			NativeArray<VertexData> vertexDataArray = updateQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
-			for (int i = 0; i < entityArray.Length; i++)
+			Entities.WithAll<VertexData>().ForEach((Entity entity, ref VertexData vertexData) =>
 			{
-				Entity entity = entityArray[i];
-				VertexData vertexData = vertexDataArray[i];
-
-				if (vertexData.index == index)
+				foreach (var meshVertexPosition in meshVertexPositions)
 				{
-					vertexData.position = position;
-					World.Active.EntityManager.SetComponentData(entity, vertexData);
-					break;
+					if (meshVertexPosition.address == vertexData.address)
+					{
+						vertexData.globalPosition = meshVertexPosition.globalPosition;
+					}
 				}
-			}
-			entityArray.Dispose();
-			vertexDataArray.Dispose();
+			});
 		}
 	}
 }

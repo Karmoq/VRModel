@@ -1,6 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
+using KAR.VRModel.Core.Meshes.Edges;
+using Unity.Entities;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -19,13 +19,17 @@ namespace KAR.VRModel
 			window.Show();
 		}
 
-
 		public void OnGUI()
 		{
 			EditorGUILayout.LabelField("VR Model Config");
 			DrawPrefabScene();
 
 			DrawHandleSettings();
+		}
+
+		void OnDestroy()
+		{
+			AssetDatabase.SaveAssets();
 		}
 
 		#region Handles
@@ -39,9 +43,16 @@ namespace KAR.VRModel
 		public void DrawVertexHandleSettings()
 		{
 			EditorGUILayout.LabelField("Vertex Handle Settings");
-			using (new EditorGUI.IndentLevelScope())
+			using (var check = new EditorGUI.ChangeCheckScope())
 			{
-				config.vertexHandleSize = EditorGUILayout.Slider("Vertex Handle Size", config.vertexHandleSize, 0.01f, 0.1f);
+				using (new EditorGUI.IndentLevelScope())
+				{
+					config.vertexHandleSize = EditorGUILayout.Slider("Vertex Handle Size", config.vertexHandleSize, 0.01f, 0.1f);
+				}
+				if (check.changed)
+				{
+					EditorUtility.SetDirty(config);
+				}
 			}
 		}
 		#endregion
@@ -50,9 +61,18 @@ namespace KAR.VRModel
 		public void DrawEdgeHandleSettings()
 		{
 			EditorGUILayout.LabelField("Vertex Handle Settings");
-			using (new EditorGUI.IndentLevelScope())
+			using (var check = new EditorGUI.ChangeCheckScope())
 			{
-				config.edgeHandleSize = EditorGUILayout.Slider("Edge Handle Size", config.edgeHandleSize, 0.01f, 0.1f);
+				using (new EditorGUI.IndentLevelScope())
+				{
+					config.edgeHandleSize = EditorGUILayout.Slider("Edge Handle Size", config.edgeHandleSize, 0.01f, 0.1f);
+				}
+				if (check.changed)
+				{
+					var edgeUpdateSystem = World.Active.GetExistingSystem<EdgeUpdateSystem>();
+					if (edgeUpdateSystem != null) edgeUpdateSystem.refreshAll = true;
+					EditorUtility.SetDirty(config);
+				}
 			}
 		}
 		#endregion

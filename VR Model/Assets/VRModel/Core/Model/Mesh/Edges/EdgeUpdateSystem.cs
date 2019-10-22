@@ -34,7 +34,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 					{
 						var vertexPosition = vertexPositions[i];
 						// Compare the meshIndex of the edge with the meshIndex of the address
-						if (vertexPosition.address.meshIndex == edgeData.meshIndex)
+						if (vertexPosition.address.meshID == edgeData.meshID)
 						{
 							// Compare the two vertex indices of the edge with the vertex index of the address
 							if (edgeData.indexA == vertexPosition.address.vertexIndex)

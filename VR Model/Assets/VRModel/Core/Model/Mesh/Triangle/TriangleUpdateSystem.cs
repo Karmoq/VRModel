@@ -37,7 +37,7 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 					{
 						var vertexPosition = vertexPositions[i];
 
-						if (vertexPosition.address.meshIndex == triangleData.meshIndex)
+						if (vertexPosition.address.meshID == triangleData.meshID)
 						{
 							if (triangleData.indexA == vertexPosition.address.vertexIndex)
 							{

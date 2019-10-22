@@ -53,7 +53,7 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 				manager.SetComponentData(entity, new TriangleData()
 				{
 					dirty = true,
-					meshIndex = meshController.meshIndex,
+					meshID = meshController.meshID,
 					indexA = indA,
 					positionA = posA,
 					indexB = indB,
