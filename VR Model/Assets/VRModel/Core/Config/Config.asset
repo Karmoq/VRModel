@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   keepOriginalPrefab: 1
   prefabScenePath: Assets/VRModel/Scenes/Default Prefab Scene.unity
-  vertexControllerPrefab: {fileID: 1224845485101853328, guid: 22b4adecc45c2da43b33f0cea73d3049,
-    type: 3}
+  vertexHandleSize: 0.01
+  edgeHandleSize: 0.01

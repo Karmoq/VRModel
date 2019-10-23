@@ -116,7 +116,6 @@ namespace KAR.VRModel.Tools
 			}
 
 			selectedEntities = GetVerticesInCollider();
-			Debug.Log(selectedEntities.Count);
 
 
 			#region Add Prepositions

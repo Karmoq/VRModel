@@ -107,35 +107,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b275e5f92732148048d7b77e264ac30e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ShapeType: 31
+  m_ShapeType: 4
   m_PrimitiveCenter:
     x: 0
     y: 0
     z: 0
   m_PrimitiveSize:
     x: 1
-    y: 1
-    z: 6.1232336e-17
+    y: 0
+    z: 1
   m_PrimitiveOrientation:
     Value:
       x: -0
-      y: 0
-      z: 0
+      y: 270
+      z: 270
     RotationOrder: 4
   m_Capsule:
     Height: 1
     Radius: 0.5
-    Axis: 1
-  m_Cylinder:
-    Height: 6.1232336e-17
-    Radius: 0.5
     Axis: 2
+  m_Cylinder:
+    Height: 0
+    Radius: 0.5
+    Axis: 1
   m_CylinderSideCount: 20
   m_SphereRadius: 0.5
   m_MinimumSkinnedVertexWeight: 0.1
   m_ConvexHullGenerationParameters:
     m_SimplificationTolerance: 0.015
-    m_BevelRadius: 6.123234e-18
+    m_BevelRadius: 0
     m_MinimumAngle: 2.5000002
   m_CustomMesh: {fileID: 4300000, guid: a8c6917a4c4c604409405d51b2cc1cdf, type: 2}
   m_Material:

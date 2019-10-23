@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using KAR.VRModel.Core.Meshes.Vertices;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
@@ -87,6 +86,15 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			}
 		}
 
+		[BurstCompile]
+		public struct CleanJob : IJobForEach<EdgeData>
+		{
+			public void Execute(ref EdgeData edgeData)
+			{
+				edgeData.dirty = false;
+			}
+		}
+
 		protected override JobHandle OnUpdate(JobHandle dependencies)
 		{
 			#region Update Positions
@@ -97,7 +105,7 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			}
 			else
 			{
-				meshVertexPositions = MeshController.GetDirtyMeshVertexPositions().ToArray();
+				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertices().ToArray();
 			}
 
 			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositions, Allocator.TempJob);
@@ -118,6 +126,13 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			};
 			var transformJobHandle = transformJob.Schedule(this, dependencies);
 			dependencies = JobHandle.CombineDependencies(dependencies, transformJobHandle);
+			#endregion
+
+
+			#region Clean
+			var cleanJob = new CleanJob();
+			var cleanJobHandle = cleanJob.Schedule(this, dependencies);
+			dependencies = JobHandle.CombineDependencies(cleanJobHandle, dependencies);
 			#endregion
 
 			return dependencies;

@@ -1,8 +1,10 @@
-﻿using Unity.Burst;
+﻿using KAR.VRModel.Core.Meshes.Vertices;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
 using Unity.Mathematics;
+using Unity.Physics;
 using Unity.Transforms;
 using UnityEngine;
 
@@ -94,6 +96,45 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 			}
 		}
 
+		public struct UpdateColliderJob : IJobForEach<TriangleData, PhysicsCollider, LocalToWorld>
+		{
+			public unsafe void Execute([ReadOnly] ref TriangleData triangleData, ref PhysicsCollider colliderData, [ReadOnly] ref LocalToWorld localToWorld)
+			{
+				if (triangleData.dirty)
+				{
+					BlobAssetReference<Unity.Physics.Collider> collider;
+					CollisionFilter filter = colliderData.Value.Value.Filter;
+
+					Matrix4x4 ltWMatrix = ((Matrix4x4)localToWorld.Value).inverse;
+
+					NativeArray<float3> points = new NativeArray<float3>(new float3[] {
+						ltWMatrix.MultiplyPoint(triangleData.positionA),
+						ltWMatrix.MultiplyPoint(triangleData.positionB),
+						ltWMatrix.MultiplyPoint(triangleData.positionC)
+					}, Allocator.Temp);
+
+					NativeArray<int> indices = new NativeArray<int>(new int[] {
+						0, 1, 2
+					}, Allocator.Temp);
+
+					collider = Unity.Physics.MeshCollider.Create(points, indices, filter);
+					colliderData.Value = collider;
+
+					points.Dispose();
+					indices.Dispose();
+				}
+			}
+		}
+
+		public struct CleanJob : IJobForEach<TriangleData>
+		{
+			public void Execute([WriteOnly] ref TriangleData triangleData)
+			{
+				triangleData.dirty = false;
+			}
+		}
+
+
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
 			#region Update Positions
@@ -104,7 +145,7 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 			}
 			else
 			{
-				meshVertexPositions = MeshController.GetDirtyMeshVertexPositions().ToArray();
+				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertices().ToArray();
 			}
 
 			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositions, Allocator.TempJob);
@@ -116,17 +157,26 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 			var positionsJobHandle = positionsJob.Schedule(this, inputDeps);
 			#endregion
 
-			inputDeps = JobHandle.CombineDependencies(positionsJobHandle, inputDeps);
-
 			#region Update Transform
 			UpdateTransformJob transformJob = new UpdateTransformJob();
 
-			var transformJobHandle = transformJob.Schedule(this, inputDeps);
+			var transformJobHandle = transformJob.Schedule(this, positionsJobHandle);
 			#endregion
 
-			inputDeps = JobHandle.CombineDependencies(transformJobHandle, inputDeps);
 
-			return inputDeps;
+			#region Update Collider
+			UpdateColliderJob colliderJob = new UpdateColliderJob();
+
+			var colliderJobHandle = colliderJob.Schedule(this, transformJobHandle);
+			#endregion
+
+			#region Cleanup
+			CleanJob cleanJob = new CleanJob();
+
+			var cleanJobHandle = cleanJob.Schedule(this, colliderJobHandle);
+			#endregion
+
+			return JobHandle.CombineDependencies(transformJobHandle, colliderJobHandle, cleanJobHandle);
 		}
 	}
 }

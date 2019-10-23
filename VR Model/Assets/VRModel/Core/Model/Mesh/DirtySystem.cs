@@ -1,9 +1,10 @@
 ﻿using KAR.VRModel.Core.Meshes.Edges;
+using KAR.VRModel.Core.Meshes.Triangles;
+using KAR.VRModel.Core.Meshes.Vertices;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
-
 
 namespace KAR.VRModel.Core.Meshes
 {
@@ -12,22 +13,7 @@ namespace KAR.VRModel.Core.Meshes
 	[UpdateBefore(typeof(MeshUpdateGroup))]
 	public class DirtySystem : JobComponentSystem
 	{
-		private NativeList<int> dirtyMeshes;
-
-		// This is the array that contains the index pairs of mesh Indices and vertex Indices
-		private NativeList<int> indexCache;
-
-		protected override void OnCreate()
-		{
-			dirtyMeshes = new NativeList<int>(1, Allocator.Persistent);
-			indexCache = new NativeList<int>(100, Allocator.Persistent);
-		}
-
-		protected override void OnDestroy()
-		{
-			dirtyMeshes.Dispose();
-			indexCache.Dispose();
-		}
+		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
 		[BurstCompile]
 		public struct DirtyEdgesJob : IJobForEach<EdgeData>
@@ -52,23 +38,62 @@ namespace KAR.VRModel.Core.Meshes
 							}
 						}
 					}
+					edgeData.dirty = false;
 				}
 			}
 		}
 
-		// TODO: Add DirtyTriangles Job
+		public struct DirtyTrianglesJob : IJobForEach<TriangleData>
+		{
+			[ReadOnly]
+			[DeallocateOnJobCompletion]
+			public NativeArray<VertexAddress> dirtyIndices;
+			public void Execute(ref TriangleData triangleData)
+			{
+				if (!triangleData.dirty)
+				{
+					for (int i = 0; i < dirtyIndices.Length; i++)
+					{
+						var address = dirtyIndices[i];
+						if (address.meshID == triangleData.meshID)
+						{
+							if (address.vertexIndex == triangleData.indexA
+							|| address.vertexIndex == triangleData.indexB
+							|| address.vertexIndex == triangleData.indexC)
+							{
+								triangleData.dirty = true;
+								return;
+							}
+						}
+					}
+					triangleData.dirty = false;
+				}
+			}
+		}
+
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
+			var dirtyAddresses = vertexUpdateSystem.GetDirtyAddresses();
+
 			if (MeshController.showEdges)
 			{
-				var _dirtyIndices = MeshController.GetDirtyIndices();
-				NativeArray<VertexAddress> dirtyIndexArray = new NativeArray<VertexAddress>(_dirtyIndices.ToArray(), Allocator.TempJob);
+				NativeArray<VertexAddress> dirtyIndexArray = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 				var dirtyEdgesJob = new DirtyEdgesJob()
 				{
 					dirtyIndices = dirtyIndexArray
 				};
 				JobHandle dirtyEdgesHandle = dirtyEdgesJob.Schedule(this, inputDeps);
 				inputDeps = JobHandle.CombineDependencies(inputDeps, dirtyEdgesHandle);
+			}
+			if (MeshController.showTriangles)
+			{
+				NativeArray<VertexAddress> dirtyIndexArray = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+				var dirtyTrianglesJob = new DirtyTrianglesJob()
+				{
+					dirtyIndices = dirtyIndexArray
+				};
+				JobHandle dirtyTrianglesHandle = dirtyTrianglesJob.Schedule(this, inputDeps);
+				inputDeps = JobHandle.CombineDependencies(inputDeps, dirtyTrianglesHandle);
 			}
 			return inputDeps;
 		}

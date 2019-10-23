@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 
@@ -19,7 +17,7 @@ namespace KAR.VRModel.Tools
 		}
 		public void Update()
 		{
-			text.text = "Vertices: " + tool.selectedEntities.Count;
+			text.text = "Entities: " + tool.selectedEntities.Count;
 		}
 	}
 }

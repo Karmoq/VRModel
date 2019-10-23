@@ -12,6 +12,9 @@ public struct VertexData : IComponentData
 
 	/// <summary> The global position of the vertex </summary>
 	public float3 globalPosition;
+
+	/// <summary> True if the vertex has changed position </summary>
+	public bool dirty;
 }
 
 public class Vertex : MonoBehaviour, IConvertGameObjectToEntity

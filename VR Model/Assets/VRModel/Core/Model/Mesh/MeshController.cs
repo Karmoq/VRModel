@@ -96,6 +96,7 @@ public class MeshController : MonoBehaviour
 	public bool dirty = false;
 
 
+
 	/// <summary> Adds the global position of the vertex with index i</summary>
 	public void SetVertex(int i, Vector3 globalPosition)
 	{
@@ -126,7 +127,6 @@ public class MeshController : MonoBehaviour
 			}
 
 			mesh.vertices = vertices;
-
 			positionCache.Clear();
 		}
 	}
@@ -135,7 +135,6 @@ public class MeshController : MonoBehaviour
 	{
 		indexedControllers.Remove(meshID);
 	}
-
 
 	public static Vector3 GetLocalPositionOfVertex(VertexData vertexData)
 	{

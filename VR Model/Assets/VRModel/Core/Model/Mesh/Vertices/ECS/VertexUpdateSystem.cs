@@ -1,60 +1,80 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Transforms;
-using UnityEngine;
-
-
+using Unity.Jobs;
 
 namespace KAR.VRModel.Core.Meshes.Vertices
 {
-	// TODO: Convert this into a jobsystem
-	public class VertexUpdateSystem : ComponentSystem
+
+	// Caches the MeshVertexPositions and applies them to the vertexData components
+	public class VertexUpdateSystem : JobComponentSystem
 	{
-		public EntityQuery initQuery;
+		/// <summary> The cache of all the dirty vertices (Gets cleared in MeshUpdateSystem) </summary>
+		private List<MeshVertexPosition> positionCache = new List<MeshVertexPosition>();
 
-		public static EntityQuery updateQuery;
-		protected override void OnCreate()
-		{
-			updateQuery = GetEntityQuery(typeof(VertexData), typeof(Translation));
-		}
-		protected override void OnUpdate()
-		{
-			UpdateTranslationToPosition();
-		}
+		/// <summary> The cache of all addresses of dirty vertices (Gets cleared in MeshUpdateSystem) </summary>
+		private List<VertexAddress> addressCache = new List<VertexAddress>();
 
-		private void UpdateTranslationToPosition()
+		public struct UpdatePositionJob : IJobForEach<VertexData>
 		{
-			Entities.WithAll<VertexData, Translation>().ForEach((Entity entity, ref VertexData vertexData, ref Translation translation) =>
+			[ReadOnly]
+			[DeallocateOnJobCompletion]
+			public NativeArray<MeshVertexPosition> meshVertexPositions;
+			public void Execute(ref VertexData vertexData)
 			{
-				MeshController meshController = MeshController.GetMeshController(vertexData.address.meshID);
-				if (meshController == null)
+				for (int i = 0; i < meshVertexPositions.Length; i++)
 				{
-					Debug.LogError("Mesh Controller not found at " + vertexData.address.meshID);
-				}
+					MeshVertexPosition position = meshVertexPositions[i];
 
-				if (!vertexData.globalPosition.Equals(translation.Value))
-				{
-					meshController.SetVertex(vertexData.address.vertexIndex, vertexData.globalPosition);
-					translation.Value = vertexData.globalPosition;
-					EntityManager.SetComponentData(entity, translation);
-				}
-			});
-		}
-
-		// TODO: Convert this into a job
-		public void SetVertexPositions(params MeshVertexPosition[] meshVertexPositions)
-		{
-			Entities.WithAll<VertexData>().ForEach((Entity entity, ref VertexData vertexData) =>
-			{
-				foreach (var meshVertexPosition in meshVertexPositions)
-				{
-					if (meshVertexPosition.address == vertexData.address)
+					if (position.address == vertexData.address)
 					{
-						vertexData.globalPosition = meshVertexPosition.globalPosition;
+						vertexData.globalPosition = position.globalPosition;
+						vertexData.dirty = true;
+						return; // We can exit here because the address was already found and there should be no duplicates
 					}
 				}
-			});
+			}
+		}
+
+		public void SetVertexPositions(params MeshVertexPosition[] meshVertexPositions)
+		{
+			positionCache.AddRange(meshVertexPositions);
+
+			foreach (var position in meshVertexPositions)
+			{
+				addressCache.Add(position.address);
+			}
+		}
+
+		/// <summary> Returns the addresses of all dirty Vertices </summary>
+		public List<VertexAddress> GetDirtyAddresses()
+		{
+			return addressCache;
+		}
+
+		/// <summary> Returns all dirty MeshVertexPositions </summary>
+		public List<MeshVertexPosition> GetDirtyVertices()
+		{
+			return positionCache;
+		}
+
+		public void ClearCache()
+		{
+			positionCache.Clear();
+			addressCache.Clear();
+		}
+
+		protected override JobHandle OnUpdate(JobHandle inputDeps)
+		{
+			NativeArray<MeshVertexPosition> positions = new NativeArray<MeshVertexPosition>(positionCache.ToArray(), Allocator.TempJob);
+			UpdatePositionJob positionJob = new UpdatePositionJob()
+			{
+				meshVertexPositions = positions
+			};
+			var positionJobHandle = positionJob.Schedule(this, inputDeps);
+
+			return positionJobHandle;
 		}
 	}
 }
