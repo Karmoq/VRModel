@@ -1,10 +1,8 @@
-﻿using System.ComponentModel;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using KAR.VRModel.Core;
 using UnityEngine;
 using KAR.VRModel.Core.Meshes;
 using Unity.Entities;
-using Unity.Mathematics;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -55,10 +53,6 @@ public class MeshController : MonoBehaviour
 	public static bool showVertices = false; // Show Vertices
 	public static bool showEdges = false; // Show Edges
 	public static bool showTriangles = false; // Show Faces
-
-	public static bool editVertices = true; // Allow editing ertices
-	public static bool editEdges = false; // Allow editing edges
-	public static bool editTriangles = false; // Allow editing faces
 	#endregion
 
 	#region MeshControllers

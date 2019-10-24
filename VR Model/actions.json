@@ -1,29 +1,48 @@
 {
   "actions": [
     {
-      "name": "/actions/VR_Model/in/ControllerPosition",
-      "type": "pose"
+      "name": "/actions/VRUI/in/UIButton",
+      "type": "boolean",
+      "requirement": "suggested"
     },
     {
-      "name": "/actions/VR_Model/in/TriggerClick",
+      "name": "/actions/VRTool_Move/in/Activate",
       "type": "boolean"
     },
     {
-      "name": "/actions/VR_Model/in/TriggerStrength",
-      "type": "vector1"
-    },
-    {
-      "name": "/actions/VR_Model/in/TouchPadPosition",
+      "name": "/actions/VRTool_Move/in/ScaleZone",
       "type": "vector2"
     },
     {
-      "name": "/actions/VR_Model/in/TouchPad",
+      "name": "/actions/VRTool_Move/in/NextHandleMode",
+      "type": "boolean",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/VRTool_Move/in/PreviousHandleMode",
       "type": "boolean"
+    },
+    {
+      "name": "/actions/VRTool_Move/out/OnActivate",
+      "type": "vibration"
+    },
+    {
+      "name": "/actions/Main/in/Controller",
+      "type": "pose",
+      "requirement": "mandatory"
     }
   ],
   "action_sets": [
     {
-      "name": "/actions/VR_Model",
+      "name": "/actions/VRUI",
+      "usage": "single"
+    },
+    {
+      "name": "/actions/VRTool_Move",
+      "usage": "single"
+    },
+    {
+      "name": "/actions/Main",
       "usage": "single"
     }
   ],

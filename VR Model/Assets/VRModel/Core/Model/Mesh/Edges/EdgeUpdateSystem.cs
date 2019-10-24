@@ -128,7 +128,6 @@ namespace KAR.VRModel.Core.Meshes.Edges
 			dependencies = JobHandle.CombineDependencies(dependencies, transformJobHandle);
 			#endregion
 
-
 			#region Clean
 			var cleanJob = new CleanJob();
 			var cleanJobHandle = cleanJob.Schedule(this, dependencies);

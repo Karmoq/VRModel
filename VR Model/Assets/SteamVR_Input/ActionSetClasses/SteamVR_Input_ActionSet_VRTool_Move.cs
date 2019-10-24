@@ -14,46 +14,46 @@ namespace Valve.VR
     using UnityEngine;
     
     
-    public class SteamVR_Input_ActionSet_VR_Model : Valve.VR.SteamVR_ActionSet
+    public class SteamVR_Input_ActionSet_VRTool_Move : Valve.VR.SteamVR_ActionSet
     {
         
-        public virtual SteamVR_Action_Pose ControllerPosition
+        public virtual SteamVR_Action_Boolean Activate
         {
             get
             {
-                return SteamVR_Actions.vR_Model_ControllerPosition;
+                return SteamVR_Actions.vRTool_Move_Activate;
             }
         }
         
-        public virtual SteamVR_Action_Boolean TriggerClick
+        public virtual SteamVR_Action_Vector2 ScaleZone
         {
             get
             {
-                return SteamVR_Actions.vR_Model_TriggerClick;
+                return SteamVR_Actions.vRTool_Move_ScaleZone;
             }
         }
         
-        public virtual SteamVR_Action_Single TriggerStrength
+        public virtual SteamVR_Action_Boolean NextHandleMode
         {
             get
             {
-                return SteamVR_Actions.vR_Model_TriggerStrength;
+                return SteamVR_Actions.vRTool_Move_NextHandleMode;
             }
         }
         
-        public virtual SteamVR_Action_Vector2 TouchPadPosition
+        public virtual SteamVR_Action_Boolean PreviousHandleMode
         {
             get
             {
-                return SteamVR_Actions.vR_Model_TouchPadPosition;
+                return SteamVR_Actions.vRTool_Move_PreviousHandleMode;
             }
         }
         
-        public virtual SteamVR_Action_Boolean TouchPad
+        public virtual SteamVR_Action_Vibration OnActivate
         {
             get
             {
-                return SteamVR_Actions.vR_Model_TouchPad;
+                return SteamVR_Actions.vRTool_Move_OnActivate;
             }
         }
     }

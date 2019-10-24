@@ -4,20 +4,22 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools
 {
-	public class MoveInfo : ToolInfo
+	public class MoveToolInfo : ToolInfo
 	{
 		public TMP_Text text;
 
-		public Move tool;
+		public MoveTool tool;
 
 
 		private void Awake()
 		{
 			canvas.worldCamera = Camera.main;
 		}
+
 		public void Update()
 		{
-			text.text = "Entities: " + tool.selectedEntities.Count;
+			string modeText = tool.mode.ToString();
+			text.text = modeText + ": " + tool.selectedEntities.Count;
 		}
 	}
 }

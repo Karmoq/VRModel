@@ -137,6 +137,8 @@ namespace KAR.VRModel.Core.Meshes.Triangles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
+			if (!MeshController.showTriangles) return inputDeps;
+
 			#region Update Positions
 			MeshVertexPosition[] meshVertexPositions;
 			if (refreshAll)

@@ -9,35 +9,17 @@ using Unity.Mathematics;
 using Unity.Physics;
 using UnityEngine;
 
-
 namespace KAR.VRModel.Tools
 {
 
 	/// <summary> Moves handles in a zone, depending on the mode </summary>
-	public class Move : Tool
+	public class MoveTool : MeshTool
 	{
 		public MoveAction currentAction;
 		public new UnityEngine.Collider collider;
 		public EntityManager manager => World.Active.EntityManager;
-		public bool active = false;
 
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
-
-
-		#region Mode
-		public enum Mode
-		{
-			Vertices,
-			Edges,
-			Triangles
-		}
-		public Mode mode = Mode.Vertices;
-
-		public void SetMode(Mode mode)
-		{
-			this.mode = mode;
-		}
-		#endregion
 
 		public List<Entity> selectedEntities = new List<Entity>(); // Depending on the mode,  the selected vertices, edges or triangles
 
@@ -47,6 +29,7 @@ namespace KAR.VRModel.Tools
 		{
 			collider = GetComponent<UnityEngine.Collider>();
 		}
+
 		private void Update()
 		{
 			if (active)
@@ -54,8 +37,6 @@ namespace KAR.VRModel.Tools
 				UpdatePosition();
 			}
 			positionLastFrame = transform.position;
-
-			UpdateScale();
 		}
 
 		private void UpdatePosition()
@@ -100,12 +81,12 @@ namespace KAR.VRModel.Tools
 				}
 			}
 
-
+			Debug.Log(positions.Count + " - " + vertexUpdateSystem);
 			vertexUpdateSystem?.SetVertexPositions(positions.ToArray());
 		}
 
 		#region Action
-		public override void OnBeginAction()
+		protected override void OnBeginAction()
 		{
 			// find the mesh we are editing
 			active = true;
@@ -153,7 +134,7 @@ namespace KAR.VRModel.Tools
 			}
 			#endregion
 		}
-		public override void OnCompleteAction()
+		protected override void OnCompleteAction()
 		{
 			active = false;
 
@@ -197,29 +178,6 @@ namespace KAR.VRModel.Tools
 				currentAction.name = "Moved " + selectedEntities.Count + " handles";
 			}
 		}
-		#endregion
-
-		#region Input
-		public float currentAxis = 0;
-		public override void OnAxisChange(Vector2 position, Vector2 delta)
-		{
-			currentAxis = position.y;
-		}
-
-		private void UpdateScale()
-		{
-			if (Mathf.Abs(currentAxis) <= 0.2f) return; // Prevent stick idle position output
-			float scale = transform.localScale.x;
-			scale += (currentAxis * (scale * 0.1f));
-			scale = Mathf.Clamp(scale, 0.01f, 10);
-			transform.localScale = Vector3.one * scale;
-		}
-
-		public override void OnAxisPress(bool newState)
-		{
-
-		}
-
 		#endregion
 
 		#region Physics
@@ -325,6 +283,5 @@ namespace KAR.VRModel.Tools
 		}
 		#endregion
 		#endregion
-
 	}
 }

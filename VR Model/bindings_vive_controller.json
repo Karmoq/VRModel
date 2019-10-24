@@ -1,90 +1,167 @@
 {
-   "action_manifest_version" : 0,
-   "alias_info" : {},
-   "app_key" : "application.generated.unity.vrmodel.exe",
-   "bindings" : {
-      "/actions/buggy" : {
-         "chords" : [],
-         "haptics" : [],
-         "poses" : [],
-         "skeleton" : [],
-         "sources" : []
-      },
-      "/actions/default" : {
-         "chords" : [],
-         "haptics" : [],
-         "poses" : [],
-         "skeleton" : [],
-         "sources" : []
-      },
-      "/actions/platformer" : {
-         "chords" : [],
-         "haptics" : [],
-         "poses" : [],
-         "skeleton" : [],
-         "sources" : []
-      },
-      "/actions/vr_model" : {
-         "chords" : [],
-         "haptics" : [],
-         "poses" : [
-            {
-               "output" : "/actions/vr_model/in/controllerposition",
-               "path" : "/user/hand/left/pose/raw"
-            },
-            {
-               "output" : "/actions/vr_model/in/controllerposition",
-               "path" : "/user/hand/right/pose/raw"
+  "app_key": "application.generated.unity.vrmodel.exe",
+  "bindings": {
+    "/actions/buggy": {
+      "chords": [],
+      "poses": [],
+      "haptics": [],
+      "sources": [],
+      "skeleton": []
+    },
+    "/actions/default": {
+      "chords": [],
+      "poses": [],
+      "haptics": [],
+      "sources": [],
+      "skeleton": []
+    },
+    "/actions/main": {
+      "chords": [],
+      "poses": [
+        {
+          "output": "/actions/main/in/controller",
+          "path": "/user/hand/left/pose/raw"
+        },
+        {
+          "output": "/actions/main/in/controller",
+          "path": "/user/hand/right/pose/raw"
+        }
+      ],
+      "haptics": [],
+      "sources": [],
+      "skeleton": []
+    },
+    "/actions/platformer": {
+      "chords": [],
+      "poses": [],
+      "haptics": [],
+      "sources": [],
+      "skeleton": []
+    },
+    "/actions/vr_model": {
+      "chords": [],
+      "poses": [],
+      "haptics": [],
+      "sources": [],
+      "skeleton": []
+    },
+    "/actions/vrtool_move": {
+      "chords": [],
+      "poses": [],
+      "haptics": [
+        {
+          "output": "/actions/vrtool_move/out/onactivate",
+          "path": "/user/hand/left/output/haptic"
+        },
+        {
+          "output": "/actions/vrtool_move/out/onactivate",
+          "path": "/user/hand/right/output/haptic"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/user/hand/left/input/trigger",
+          "mode": "trigger",
+          "parameters": {},
+          "inputs": {
+            "click": {
+              "output": "/actions/vrtool_move/in/activate"
             }
-         ],
-         "skeleton" : [],
-         "sources" : [
-            {
-               "inputs" : {
-                  "click" : {
-                     "output" : "/actions/vr_model/in/triggerclick"
-                  },
-                  "pull" : {
-                     "output" : "/actions/vr_model/in/triggerstrength"
-                  }
-               },
-               "mode" : "trigger",
-               "path" : "/user/hand/left/input/trigger"
-            },
-            {
-               "inputs" : {
-                  "click" : {
-                     "output" : "/actions/vr_model/in/triggerclick"
-                  }
-               },
-               "mode" : "trigger",
-               "path" : "/user/hand/right/input/trigger"
-            },
-            {
-               "inputs" : {
-                  "position" : {
-                     "output" : "/actions/vr_model/in/touchpadposition"
-                  }
-               },
-               "mode" : "trackpad",
-               "path" : "/user/hand/left/input/trackpad"
-            },
-            {
-               "inputs" : {
-                  "position" : {
-                     "output" : "/actions/vr_model/in/touchpadposition"
-                  }
-               },
-               "mode" : "trackpad",
-               "path" : "/user/hand/right/input/trackpad"
+          }
+        },
+        {
+          "path": "/user/hand/right/input/trigger",
+          "mode": "trigger",
+          "parameters": {},
+          "inputs": {
+            "click": {
+              "output": "/actions/vrtool_move/in/activate"
             }
-         ]
-      }
-   },
-   "category" : "steamvr_input",
-   "controller_type" : "vive_controller",
-   "description" : "",
-   "name" : "My VR Model [Testing] configuration for Vive Controller",
-   "options" : {},
-   "simulated_actions" : []
+          }
+        },
+        {
+          "path": "/user/hand/left/input/trackpad",
+          "mode": "dpad",
+          "parameters": {
+            "sub_mode": "click"
+          },
+          "inputs": {
+            "east": {
+              "output": "/actions/vrtool_move/in/nexthandlemode"
+            },
+            "west": {
+              "output": "/actions/vrtool_move/in/previoushandlemode"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/trackpad",
+          "mode": "dpad",
+          "parameters": {
+            "sub_mode": "click"
+          },
+          "inputs": {
+            "east": {
+              "output": "/actions/vrtool_move/in/nexthandlemode"
+            },
+            "west": {
+              "output": "/actions/vrtool_move/in/previoushandlemode"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/left/input/trackpad",
+          "mode": "scroll",
+          "parameters": {},
+          "inputs": {
+            "scroll": {
+              "output": "/actions/vrtool_move/in/scalezone"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/trackpad",
+          "mode": "scroll",
+          "parameters": {},
+          "inputs": {
+            "scroll": {
+              "output": "/actions/vrtool_move/in/scalezone"
+            }
+          }
+        }
+      ],
+      "skeleton": []
+    },
+    "/actions/vrui": {
+      "chords": [],
+      "poses": [],
+      "haptics": [],
+      "sources": [
+        {
+          "path": "/user/hand/left/input/application_menu",
+          "mode": "button",
+          "parameters": {},
+          "inputs": {
+            "held": {
+              "output": "/actions/vrui/in/uibutton"
+            }
+          }
+        },
+        {
+          "path": "/user/hand/right/input/application_menu",
+          "mode": "button",
+          "parameters": {},
+          "inputs": {
+            "held": {
+              "output": "/actions/vrui/in/uibutton"
+            }
+          }
+        }
+      ],
+      "skeleton": []
+    }
+  },
+  "controller_type": "vive_controller",
+  "description": "",
+  "name": "My VR Model [Testing] configuration for Vive Controller"
 }
