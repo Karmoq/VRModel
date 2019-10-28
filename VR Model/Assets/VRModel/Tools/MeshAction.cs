@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
-using KAR.VRModel.Core.Meshes.Vertices;
-using Unity.Entities;
+using KAR.VRModel.Core.Meshes;
 using UnityEngine;
 
 namespace KAR.VRModel.HistorySystem

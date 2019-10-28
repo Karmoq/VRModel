@@ -1,4 +1,5 @@
 ﻿using System;
+using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Tools;
 using UnityEngine;
 using Valve.VR;
@@ -13,10 +14,10 @@ public abstract class MeshTool : Tool
 	{
 		base.OnEnable();
 
-
 		previousHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		nextHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		scaleZone.AddOnChangeListener(OnChangeZoneScale, inputSource);
+		SetVisibility(mode);
 	}
 
 
@@ -54,7 +55,16 @@ public abstract class MeshTool : Tool
 		if (modeIndex < 0) modeIndex = 2;
 
 		mode = (Mode)modeIndex;
+
+		SetVisibility(mode);
 		#endregion
+	}
+
+	public void SetVisibility(Mode mode)
+	{
+		MeshController.showVertices = mode == Mode.Vertices;
+		MeshController.showEdges = mode == Mode.Edges;
+		MeshController.showTriangles = mode == Mode.Triangles;
 	}
 	#endregion
 

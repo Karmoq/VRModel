@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
-using KAR.VRModel.Core.Meshes.Edges;
-using KAR.VRModel.Core.Meshes.Triangles;
-using KAR.VRModel.Core.Meshes.Vertices;
+using KAR.VRModel.Core.Meshes;
+using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
 using Unity.Collections;
 using Unity.Entities;
@@ -48,7 +47,7 @@ namespace KAR.VRModel.Tools
 			{
 				foreach (var entity in selectedEntities)
 				{
-					VertexData data = manager.GetComponentData<VertexData>(entity);
+					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
 					positions.Add(new MeshVertexPosition(data.address, data.globalPosition + delta));
 				}
 			}
@@ -56,7 +55,7 @@ namespace KAR.VRModel.Tools
 			{
 				foreach (var entity in selectedEntities)
 				{
-					EdgeData data = manager.GetComponentData<EdgeData>(entity);
+					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
 
 					VertexAddress addressA = new VertexAddress(data.meshID, data.indexA);
 					positions.Add(new MeshVertexPosition(addressA, data.positionA + delta));
@@ -69,7 +68,7 @@ namespace KAR.VRModel.Tools
 			{
 				foreach (var entity in selectedEntities)
 				{
-					TriangleData data = manager.GetComponentData<TriangleData>(entity);
+					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
 					VertexAddress addressA = new VertexAddress(data.meshID, data.indexA);
 					positions.Add(new MeshVertexPosition(addressA, data.positionA + delta));
 
@@ -96,7 +95,7 @@ namespace KAR.VRModel.Tools
 				currentAction = Action.CreateInstance<MoveAction>();
 			}
 
-			selectedEntities = GetVerticesInCollider();
+			selectedEntities = GetEntitiesInCollider();
 
 
 			#region Add Prepositions
@@ -104,13 +103,13 @@ namespace KAR.VRModel.Tools
 			{
 				if (mode == Mode.Vertices)
 				{
-					VertexData vertexData = manager.GetComponentData<VertexData>(entity);
+					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
 					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
 					currentAction.AddPrePosition(vertexData.address, localPosition);
 				}
 				else if (mode == Mode.Edges)
 				{
-					EdgeData edgeData = manager.GetComponentData<EdgeData>(entity);
+					EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
 
 					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
 					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
@@ -120,7 +119,7 @@ namespace KAR.VRModel.Tools
 				}
 				else if (mode == Mode.Triangles)
 				{
-					TriangleData triangleData = manager.GetComponentData<TriangleData>(entity);
+					TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
 
 					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
 					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
@@ -143,13 +142,13 @@ namespace KAR.VRModel.Tools
 			{
 				if (mode == Mode.Vertices)
 				{
-					VertexData vertexData = manager.GetComponentData<VertexData>(entity);
+					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
 					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
 					currentAction.AddPostPosition(vertexData.address, localPosition);
 				}
 				else if (mode == Mode.Edges)
 				{
-					EdgeData edgeData = manager.GetComponentData<EdgeData>(entity);
+					EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
 
 					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
 					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
@@ -159,7 +158,7 @@ namespace KAR.VRModel.Tools
 				}
 				else if (mode == Mode.Triangles)
 				{
-					TriangleData triangleData = manager.GetComponentData<TriangleData>(entity);
+					TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
 
 					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
 					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
@@ -184,7 +183,7 @@ namespace KAR.VRModel.Tools
 		#region Collider Cast (ECS)
 		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
 		private float maxRange = 1; // The maximum range for the distance measuring
-		public unsafe List<Entity> GetVerticesInCollider()
+		public unsafe List<Entity> GetEntitiesInCollider()
 		{
 			List<Entity> result = new List<Entity>();
 
@@ -209,15 +208,15 @@ namespace KAR.VRModel.Tools
 				{
 					Entity entity = physicsWorldSystem.PhysicsWorld.Bodies[hitInfo.RigidBodyIndex].Entity;
 
-					if (mode == Mode.Vertices && manager.HasComponent<VertexData>(entity))
+					if (mode == Mode.Vertices && manager.HasComponent<VertexHandleData>(entity))
 					{
 						result.Add(entity);
 					}
-					else if (mode == Mode.Edges && manager.HasComponent<EdgeData>(entity))
+					else if (mode == Mode.Edges && manager.HasComponent<EdgeHandleData>(entity))
 					{
 						result.Add(entity);
 					}
-					else if (mode == Mode.Triangles && manager.HasComponent<TriangleData>(entity))
+					else if (mode == Mode.Triangles && manager.HasComponent<TriangleHandleData>(entity))
 					{
 						result.Add(entity);
 					}

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   keepOriginalPrefab: 1
   prefabScenePath: Assets/VRModel/Scenes/Default Prefab Scene.unity
-  vertexHandleSize: 0.01
+  vertexHandleSize: 0.0369
   edgeHandleSize: 0.01

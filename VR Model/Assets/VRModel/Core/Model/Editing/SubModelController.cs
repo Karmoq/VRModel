@@ -1,10 +1,10 @@
 ﻿using System.Collections;
 using System.IO;
 using KAR.VRModel.Core.Meshes;
-using KAR.VRModel.Core.Meshes.Edges;
-using KAR.VRModel.Core.Meshes.Triangles;
-using KAR.VRModel.Core.Meshes.Vertices;
+using KAR.VRModel.Core.Meshes.Handles;
 using Sirenix.OdinInspector;
+using Unity.Collections;
+using Unity.Entities;
 using UnityEditor;
 using UnityEngine;
 
@@ -23,11 +23,12 @@ namespace KAR.VRModel.Core
 		public bool editedMesh = true; // Was the mesh edited (for checking if the mesh has to be saved)
 		#endregion
 
-		#region Controllers & Managers;
+		#region Controllers & Managers
 		public MeshController meshController; // Controls all the edits done to the mesh
-		public VertexManager vertexManager; // Controlls all vertices on the mesh of the submodel
-		public EdgeManager edgeManager; // Controls all edges on the mesh of the submodel
-		public TriangleManager triangleManager;
+
+		public VertexHandleManager vertexHandleManager; // Controlls all vertex handles on the mesh of the submodel
+		public EdgeHandleManager edgeHandleManager; // Controls all edge handles on the mesh of the submodel
+		public TriangleHandleManager triangleHandleManager; // Controls all triangle handles on the mesh of the submodel
 		#endregion
 
 		/// <summary> Creates a new SubModelController from a gameObject </summary>
@@ -65,9 +66,11 @@ namespace KAR.VRModel.Core
 			meshController = MeshController.Create(this);
 
 
-			StartCoroutine(LoadVertices());
-			StartCoroutine(LoadEdges());
-			StartCoroutine(LoadTriangles());
+			LoadVertices();
+
+			StartCoroutine(LoadVertexHandles());
+			StartCoroutine(LoadEdgeHandles());
+			StartCoroutine(LoadTriangleHandles());
 		}
 
 		public void Save()
@@ -94,39 +97,67 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		#region Editing
-		#region Vertices
-		private IEnumerator LoadVertices()
+
+		private void LoadVertices()
 		{
-			if (vertexManager == null)
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity prefabEntity = manager.CreateEntity();
+			manager.AddComponentData<VertexData>(prefabEntity, new VertexData());
+
+			Vector3[] vertices = mesh.vertices;
+
+			NativeArray<Entity> entities = new NativeArray<Entity>(vertices.Length, Allocator.Temp);
+			manager.Instantiate(prefabEntity, entities);
+			for (int i = 0; i < vertices.Length; i++)
 			{
-				vertexManager = HandleManager.Create<VertexManager>(this);
+				Entity entity = entities[i];
+
+				manager.SetComponentData<VertexData>(entity, new VertexData()
+				{
+					address = new VertexAddress(meshController.meshID, i),
+					globalPosition = transform.localToWorldMatrix.MultiplyPoint(vertices[i])
+				});
+			}
+			entities.Dispose();
+		}
+
+		#region Handles
+		#region Vertices
+		private IEnumerator LoadVertexHandles()
+		{
+			if (vertexHandleManager == null)
+			{
+				vertexHandleManager = HandleManager.Create<VertexHandleManager>(this);
 			}
 			yield return null; // wait for one frame
-			vertexManager.Enable();
+			vertexHandleManager.Enable();
 		}
 		#endregion
 
 		#region Edges
-		private IEnumerator LoadEdges()
+		private IEnumerator LoadEdgeHandles()
 		{
-			if (edgeManager == null)
+			if (edgeHandleManager == null)
 			{
-				edgeManager = HandleManager.Create<EdgeManager>(this);
+				edgeHandleManager = HandleManager.Create<EdgeHandleManager>(this);
 			}
 			yield return null;
-			edgeManager.Enable();
+			edgeHandleManager.Enable();
 		}
 
 		#region Triangles
-		private IEnumerator LoadTriangles()
+		private IEnumerator LoadTriangleHandles()
 		{
-			if (triangleManager == null)
+			if (triangleHandleManager == null)
 			{
-				triangleManager = HandleManager.Create<TriangleManager>(this);
+				triangleHandleManager = HandleManager.Create<TriangleHandleManager>(this);
 			}
 			yield return null;
-			triangleManager.Enable();
+			triangleHandleManager.Enable();
 		}
+
+		#endregion
 		#endregion
 
 		#endregion
@@ -179,7 +210,7 @@ namespace KAR.VRModel.Core
 				showManagers = EditorGUILayout.Foldout(showManagers, "Managers");
 				if (showManagers)
 				{
-					vertexManager.OnControlPanelUI();
+					vertexHandleManager.OnControlPanelUI();
 				}
 			}
 		}

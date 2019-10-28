@@ -1,9 +1,7 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using Unity.Entities;
+﻿using Unity.Entities;
 using UnityEngine;
 
-namespace KAR.VRModel.Core.Meshes
+namespace KAR.VRModel.Core.Meshes.Handles
 {
 	public abstract class HandleManager : MonoBehaviour
 	{

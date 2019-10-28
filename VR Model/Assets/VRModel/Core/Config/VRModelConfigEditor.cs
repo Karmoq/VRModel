@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
-using KAR.VRModel.Core.Meshes.Edges;
 using Unity.Entities;
+using KAR.VRModel.Core.Meshes.Handles;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -69,7 +69,7 @@ namespace KAR.VRModel
 				}
 				if (check.changed)
 				{
-					var edgeUpdateSystem = World.Active.GetExistingSystem<EdgeUpdateSystem>();
+					var edgeUpdateSystem = World.Active.GetExistingSystem<EdgeHandleUpdateSystem>();
 					if (edgeUpdateSystem != null) edgeUpdateSystem.refreshAll = true;
 					EditorUtility.SetDirty(config);
 				}

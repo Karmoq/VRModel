@@ -1,11 +1,9 @@
-﻿using KAR.VRModel.Core.Meshes.Edges;
-using KAR.VRModel.Core.Meshes.Vertices;
-using Unity.Entities;
+﻿using Unity.Entities;
 
 
-namespace KAR.VRModel.Core.Meshes
+namespace KAR.VRModel.Core.Meshes.Handles
 {
-	[UpdateBefore(typeof(VertexUpdateSystem))]
+	[UpdateBefore(typeof(DirtyHandlesSystem))]
 	public class EnableHandleSystem : ComponentSystem
 	{
 		protected override void OnUpdate()
@@ -18,14 +16,14 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			if (MeshController.showVertices)
 			{
-				Entities.WithAll<VertexData, Disabled>().ForEach((Entity entity, ref VertexData vertexData) =>
+				Entities.WithAll<VertexHandleData, Disabled>().ForEach((Entity entity, ref VertexHandleData vertexData) =>
 				{
 					EntityManager.RemoveComponent<Disabled>(entity);
 				});
 			}
 			else
 			{
-				Entities.WithAll<VertexData>().WithNone<Disabled>().ForEach((Entity entity) =>
+				Entities.WithAll<VertexHandleData>().WithNone<Disabled>().ForEach((Entity entity) =>
 				{
 					EntityManager.AddComponentData<Disabled>(entity, new Disabled());
 				});
@@ -36,10 +34,10 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			if (MeshController.showEdges)
 			{
-				Entities.WithAll<EdgeData, Disabled>().ForEach((Entity entity, ref EdgeData edgeData) =>
+				Entities.WithAll<EdgeHandleData, Disabled>().ForEach((Entity entity, ref EdgeHandleData edgeData) =>
 				{
 					EntityManager.RemoveComponent<Disabled>(entity);
-					var edgeUpdateSystem = World.GetExistingSystem<EdgeUpdateSystem>();
+					var edgeUpdateSystem = World.GetExistingSystem<EdgeHandleUpdateSystem>();
 					if (edgeUpdateSystem != null)
 					{
 						edgeUpdateSystem.refreshAll = true;
@@ -52,7 +50,7 @@ namespace KAR.VRModel.Core.Meshes
 			}
 			else
 			{
-				Entities.WithAll<EdgeData>().WithNone<Disabled>().ForEach((Entity entity) =>
+				Entities.WithAll<EdgeHandleData>().WithNone<Disabled>().ForEach((Entity entity) =>
 				{
 					EntityManager.AddComponentData<Disabled>(entity, new Disabled());
 				});
