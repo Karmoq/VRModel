@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using KAR.VRModel.Core.Meshes.Handles;
+using TMPro;
 using UnityEngine;
 
 
@@ -18,7 +19,7 @@ namespace KAR.VRModel.Tools
 
 		public void Update()
 		{
-			string modeText = tool.mode.ToString();
+			string modeText = Handles.mode.ToString();
 			text.text = modeText + ": " + tool.selectedEntities.Count;
 		}
 	}

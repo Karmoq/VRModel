@@ -10,10 +10,16 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 	// Updates the vertexhandles
 	[UpdateInGroup(typeof(HandleUpdateGroup))]
+	[AlwaysUpdateSystem]
 	public class VertexHandleUpdateSystem : JobComponentSystem
 	{
 
-		public bool refreshAll = false;
+		private static bool refreshAll = false;
+
+		public static void RefreshAll()
+		{
+			refreshAll = true;
+		}
 
 		[BurstCompile]
 		public struct UpdatePositionJob : IJobForEach<VertexHandleData>
@@ -63,6 +69,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
+			if (Handles.mode != HandleMode.Vertices) return inputDeps;
+
 
 			#region Update Positions
 			MeshVertexPosition[] meshVertexPositions;
@@ -78,7 +86,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositions, Allocator.TempJob);
 			var positionJob = new UpdatePositionJob()
 			{
-				forceUpdate = refreshAll, // Force an update to refresh all positions
+				forceUpdate = refreshAll,
 				dirtyPositions = meshVertexPositionArray
 			};
 

@@ -1,5 +1,5 @@
-﻿using System;
-using KAR.VRModel.Core.Meshes;
+﻿using KAR.VRModel.Core.Meshes;
+using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Tools;
 using UnityEngine;
 using Valve.VR;
@@ -17,7 +17,7 @@ public abstract class MeshTool : Tool
 		previousHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		nextHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		scaleZone.AddOnChangeListener(OnChangeZoneScale, inputSource);
-		SetVisibility(mode);
+
 	}
 
 
@@ -31,41 +31,12 @@ public abstract class MeshTool : Tool
 
 
 	#region Mode
-	public enum Mode
-	{
-		Vertices,
-		Edges,
-		Triangles
-	}
-	public Mode mode = Mode.Vertices;
-
 	private void OnChangeHandleMode(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
 	{
-		#region ModeIndex
-		int modeIndex = (int)mode;
-		if (fromAction == previousHandleMode)
-		{
-			modeIndex--;
-		}
-		else if (fromAction == nextHandleMode)
-		{
-			modeIndex++;
-		}
-		if (modeIndex >= 3) modeIndex = 0;
-		if (modeIndex < 0) modeIndex = 2;
-
-		mode = (Mode)modeIndex;
-
-		SetVisibility(mode);
-		#endregion
+		if (fromAction == nextHandleMode) Handles.NextMode();
+		else if (fromAction == previousHandleMode) Handles.NextMode(-1);
 	}
 
-	public void SetVisibility(Mode mode)
-	{
-		MeshController.showVertices = mode == Mode.Vertices;
-		MeshController.showEdges = mode == Mode.Edges;
-		MeshController.showTriangles = mode == Mode.Triangles;
-	}
 	#endregion
 
 	#region Zone/Collider

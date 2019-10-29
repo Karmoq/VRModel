@@ -10,10 +10,15 @@ using UnityEngine;
 namespace KAR.VRModel.Core.Meshes.Handles
 {
 	[UpdateInGroup(typeof(HandleUpdateGroup))]
+	[AlwaysUpdateSystem]
 	public class TriangleHandleUpdateSystem : JobComponentSystem
 	{
-		public bool refreshAll = false;
+		private static bool refreshAll = false;
 
+		public static void RefreshAll()
+		{
+			refreshAll = true;
+		}
 
 		[BurstCompile]
 		public struct UpdatePositionsJob : IJobForEach<TriangleHandleData>
@@ -31,7 +36,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				bool updatedC = false;
 
 				if (forceUpdate) triangleData.dirty = true; // Dirty it so that all triangles get updated
-
 				if (triangleData.dirty)
 				{
 					for (int i = 0; i < dirtyPositions.Length; i++)
@@ -136,7 +140,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			if (!MeshController.showTriangles) return inputDeps;
+			if (Handles.mode != HandleMode.Triangles) return inputDeps;
 
 			#region Update Positions
 			MeshVertexPosition[] meshVertexPositions;

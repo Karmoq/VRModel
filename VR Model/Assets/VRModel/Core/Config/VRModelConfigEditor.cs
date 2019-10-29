@@ -80,8 +80,7 @@ namespace KAR.VRModel
 				}
 				if (check.changed)
 				{
-					var edgeUpdateSystem = World.Active.GetExistingSystem<EdgeHandleUpdateSystem>();
-					if (edgeUpdateSystem != null) edgeUpdateSystem.refreshAll = true;
+					EdgeHandleUpdateSystem.RefreshAll();
 					EditorUtility.SetDirty(config);
 				}
 			}

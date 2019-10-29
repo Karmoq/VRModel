@@ -50,12 +50,6 @@ namespace KAR.VRModel.Core.Meshes
 			return dirtyGlobalVertexPositions;
 		}
 
-		#region Visibility
-		public static bool showVertices = false; // Show Vertices
-		public static bool showEdges = false; // Show Edges
-		public static bool showTriangles = false; // Show Faces
-		#endregion
-
 		#region MeshControllers
 		private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
 		public static MeshController Create(SubModelController subModelController)
@@ -156,9 +150,6 @@ namespace KAR.VRModel.Core.Meshes
 			EditorGUILayout.LabelField("MeshController settings");
 			using (new EditorGUI.IndentLevelScope())
 			{
-				showVertices = EditorGUILayout.Toggle("Show Vertices", showVertices);
-				showEdges = EditorGUILayout.Toggle("Show Edges", showEdges);
-				showTriangles = EditorGUILayout.Toggle("Show Triangles", showTriangles);
 
 				using (new EditorGUI.IndentLevelScope())
 				{

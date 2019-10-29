@@ -16,12 +16,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				Load(subModelController.mesh);
 			}
-			MeshController.showTriangles = true;
 		}
 
 		public override void Disable()
 		{
-			MeshController.showTriangles = false;
 		}
 
 		protected override void Load(Mesh mesh)

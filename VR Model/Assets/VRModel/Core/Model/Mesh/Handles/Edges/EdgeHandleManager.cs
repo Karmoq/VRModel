@@ -14,12 +14,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				Load(subModelController.mesh);
 			}
-			MeshController.showEdges = true;
 		}
 
 		public override void Disable()
 		{
-			MeshController.showEdges = false;
 		}
 
 		protected override void Load(Mesh mesh)

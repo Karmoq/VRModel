@@ -9,8 +9,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 {
 	[UpdateInGroup(typeof(PresentationSystemGroup))]
 	[UpdateAfter(typeof(RenderMeshSystemV2))]
-	[ExecuteAlways]
-	[ExecuteInEditMode]
+	[AlwaysUpdateSystem]
 	public class HandleRenderSystem : ComponentSystem
 	{
 		public Color selectedColor;
@@ -47,7 +46,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderVertices()
 		{
-			if (MeshController.showVertices)
+			if (Handles.mode == HandleMode.Vertices)
 			{
 				List<Vector4> colors = new List<Vector4>();
 				List<Matrix4x4> matrices = new List<Matrix4x4>();
@@ -72,7 +71,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					matrices.Add(matrix);
 				});
 
-				vertexPropertyBlock.SetVectorArray("_Color", colors);
+				if (colors.Count != 0)
+				{
+					vertexPropertyBlock.SetVectorArray("_Color", colors);
+				}
 				Graphics.DrawMeshInstanced(vertexMesh, 0, vertexMaterial, matrices, vertexPropertyBlock);
 			}
 		}
@@ -91,7 +93,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderEdges()
 		{
-			if (MeshController.showEdges)
+			if (Handles.mode == HandleMode.Edges)
 			{
 				List<Vector4> colors = new List<Vector4>();
 				List<Matrix4x4> matrices = new List<Matrix4x4>();
@@ -116,8 +118,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					matrices.Add(matrix);
 				});
 
-				Debug.Log(matrices.Count);
-				edgePropertyBlock.SetVectorArray("_Color", colors);
+				if (colors.Count != 0)
+				{
+					edgePropertyBlock.SetVectorArray("_Color", colors);
+				}
 				Graphics.DrawMeshInstanced(edgeMesh, 0, edgeMaterial, matrices, edgePropertyBlock);
 			}
 		}
@@ -137,7 +141,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderTriangles()
 		{
-			if (MeshController.showTriangles)
+			if (Handles.mode == HandleMode.Triangles)
 			{
 				List<Vector4> positionsA = new List<Vector4>();
 				List<Vector4> positionsB = new List<Vector4>();

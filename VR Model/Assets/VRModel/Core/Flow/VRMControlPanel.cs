@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using KAR.VRModel.Core.Meshes;
+using KAR.VRModel.Core.Meshes.Handles;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -138,6 +139,8 @@ namespace KAR.VRModel.Core
 		#region PrefabMode
 		private void ShowPrefabMode()
 		{
+			Meshes.Handles.Handles.OnControlPanelGUI();
+
 			MeshController.OnControlPanelGUI();
 
 			VRMPrefabModeController.singleton.OnControlPanelGUI();

@@ -8,13 +8,23 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 	[UpdateAfter(typeof(VertexUpdateSystem))]
 	[UpdateBefore(typeof(HandleUpdateGroup))]
+	[AlwaysUpdateSystem]
 	public class DirtyHandlesSystem : JobComponentSystem
 	{
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
+		protected override void OnStartRunning()
+		{
+			Handles.onChangeMode += OnHandleModeChange;
+		}
+
+		protected override void OnStopRunning()
+		{
+			Handles.onChangeMode -= OnHandleModeChange;
+		}
 
 		[BurstCompile]
-		public struct DirtyVerticesJob : IJobForEach<VertexHandleData>
+		public struct DirtyVertexHandlesJob : IJobForEach<VertexHandleData>
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
@@ -38,11 +48,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		[BurstCompile]
-		public struct DirtyEdgesJob : IJobForEach<EdgeHandleData>
+		public struct DirtyEdgeHandlesJob : IJobForEach<EdgeHandleData>
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
 			public NativeArray<VertexAddress> dirtyAdresses;
+
 			public void Execute(ref EdgeHandleData edgeHandle)
 			{
 				if (!edgeHandle.dirty)
@@ -65,30 +76,30 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		[BurstCompile]
-		public struct DirtyTrianglesJob : IJobForEach<TriangleHandleData>
+		public struct DirtyTriangleHandlesJob : IJobForEach<TriangleHandleData>
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
 			public NativeArray<VertexAddress> dirtyIndices;
-			public void Execute(ref TriangleHandleData triangleData)
+			public void Execute(ref TriangleHandleData triangleHandle)
 			{
-				if (!triangleData.dirty)
+				if (!triangleHandle.dirty)
 				{
 					for (int i = 0; i < dirtyIndices.Length; i++)
 					{
 						var address = dirtyIndices[i];
-						if (address.meshID == triangleData.meshID)
+						if (address.meshID == triangleHandle.meshID)
 						{
-							if (address.vertexIndex == triangleData.indexA
-							|| address.vertexIndex == triangleData.indexB
-							|| address.vertexIndex == triangleData.indexC)
+							if (address.vertexIndex == triangleHandle.indexA
+							|| address.vertexIndex == triangleHandle.indexB
+							|| address.vertexIndex == triangleHandle.indexC)
 							{
-								triangleData.dirty = true;
+								triangleHandle.dirty = true;
 								return;
 							}
 						}
 					}
-					triangleData.dirty = false;
+					triangleHandle.dirty = false;
 				}
 			}
 		}
@@ -98,36 +109,59 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			var dirtyAddresses = vertexUpdateSystem?.GetDirtyAddresses();
 			if (dirtyAddresses == null || dirtyAddresses.Count == 0) return inputDeps;
 
-			if (MeshController.showVertices)
+			if (Handles.mode == HandleMode.Vertices)
 			{
 				NativeArray<VertexAddress> dirtyAddressArray = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
-				var dirtyVerticesJob = new DirtyVerticesJob()
+				var dirtyVertexHandlesJob = new DirtyVertexHandlesJob()
 				{
 					dirtyAddresses = dirtyAddressArray
 				};
-				inputDeps = dirtyVerticesJob.Schedule(this, inputDeps);
+				inputDeps = dirtyVertexHandlesJob.Schedule(this, inputDeps);
 			}
 
-			if (MeshController.showEdges)
+			if (Handles.mode == HandleMode.Edges)
 			{
 				NativeArray<VertexAddress> dirtyAddressArray = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
-				var dirtyEdgesJob = new DirtyEdgesJob()
+				var dirtyEdgeHandlesJob = new DirtyEdgeHandlesJob()
 				{
 					dirtyAdresses = dirtyAddressArray
 				};
-				inputDeps = dirtyEdgesJob.Schedule(this, inputDeps);
+				inputDeps = dirtyEdgeHandlesJob.Schedule(this, inputDeps);
 			}
 
-			if (MeshController.showTriangles)
+			if (Handles.mode == HandleMode.Triangles)
 			{
 				NativeArray<VertexAddress> dirtyAddressArray = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
-				var dirtyTrianglesJob = new DirtyTrianglesJob()
+				var dirtyTriangleHandlesJob = new DirtyTriangleHandlesJob()
 				{
 					dirtyIndices = dirtyAddressArray
 				};
-				inputDeps = dirtyTrianglesJob.Schedule(this, inputDeps);
+				inputDeps = dirtyTriangleHandlesJob.Schedule(this, inputDeps);
 			}
+
+
 			return inputDeps;
 		}
+
+
+
+
+
+		public static void OnHandleModeChange(HandleMode _mode)
+		{
+			switch (_mode)
+			{
+				case HandleMode.Vertices:
+					VertexHandleUpdateSystem.RefreshAll();
+					break;
+				case HandleMode.Edges:
+					EdgeHandleUpdateSystem.RefreshAll();
+					break;
+				case HandleMode.Triangles:
+					TriangleHandleUpdateSystem.RefreshAll();
+					break;
+			}
+		}
+
 	}
 }

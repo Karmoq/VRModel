@@ -10,9 +10,15 @@ using UnityEngine;
 namespace KAR.VRModel.Core.Meshes.Handles
 {
 	[UpdateInGroup(typeof(HandleUpdateGroup))]
+	[AlwaysUpdateSystem]
 	public class EdgeHandleUpdateSystem : JobComponentSystem
 	{
-		public bool refreshAll = false; // Refreshes the positions of all edges
+		private static bool refreshAll = false; // Refreshes the positions of all edges
+		public static void RefreshAll()
+		{
+			refreshAll = true;
+		}
+
 
 		[BurstCompile]
 		public struct UpdatePositionsJob : IJobForEach<EdgeHandleData>
@@ -96,6 +102,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
+			if (Handles.mode != HandleMode.Edges) return inputDeps;
+
+
 			#region Update Positions
 			MeshVertexPosition[] meshVertexPositions;
 			if (refreshAll)

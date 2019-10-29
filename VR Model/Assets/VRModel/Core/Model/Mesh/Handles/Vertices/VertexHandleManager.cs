@@ -17,12 +17,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				Load(subModelController.mesh);
 			}
-			MeshController.showVertices = true;
 		}
 
 		public override void Disable()
 		{
-			MeshController.showVertices = false;
 		}
 
 		protected override void Load(Mesh mesh)
