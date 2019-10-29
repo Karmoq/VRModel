@@ -7,11 +7,11 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: TriangleMaterial
-  m_Shader: {fileID: 4800000, guid: 535662bc0a66ea041a00c37d595d3838, type: 3}
+  m_Name: Simple Cube
+  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
   m_ShaderKeywords: 
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 1
+  m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -73,8 +73,5 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 0, a: 1}
+    - _Color: {r: 0, g: 1, b: 0.2531724, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Pos0: {r: 0, g: 0.07, b: 0, a: 1}
-    - _Pos1: {r: 0.075, g: -0.03, b: 0, a: 1}
-    - _Pos2: {r: -0.075, g: -0.03, b: 0, a: 1}

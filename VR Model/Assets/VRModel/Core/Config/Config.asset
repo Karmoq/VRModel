@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   keepOriginalPrefab: 1
   prefabScenePath: Assets/VRModel/Scenes/Default Prefab Scene.unity
-  vertexHandleSize: 0.0369
-  edgeHandleSize: 0.01
+  defaultHandleColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  selectedHandleColor: {r: 1, g: 0.65705234, b: 0, a: 1}
+  vertexHandleSize: 0.0181
+  edgeHandleSize: 0.0175

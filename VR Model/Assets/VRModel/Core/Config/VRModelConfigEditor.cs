@@ -35,10 +35,21 @@ namespace KAR.VRModel
 		#region Handles
 		private void DrawHandleSettings()
 		{
+			DrawHandleColors();
 			DrawVertexHandleSettings();
 			GUILayout.Space(5);
 			DrawEdgeHandleSettings();
 		}
+		private void DrawHandleColors()
+		{
+			EditorGUILayout.LabelField("Handle Colors");
+			using (new EditorGUI.IndentLevelScope())
+			{
+				config.defaultHandleColor = EditorGUILayout.ColorField("Default Handle Color", config.defaultHandleColor);
+				config.selectedHandleColor = EditorGUILayout.ColorField("Selected Handle Color", config.selectedHandleColor);
+			}
+		}
+
 		#region Vertex Handles
 		public void DrawVertexHandleSettings()
 		{

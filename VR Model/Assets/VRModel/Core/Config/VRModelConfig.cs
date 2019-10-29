@@ -23,6 +23,9 @@ namespace KAR.VRModel
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
 
 		#region Handles
+		public Color defaultHandleColor;
+		public Color selectedHandleColor;
+
 		#region Vertices
 		public float vertexHandleSize = 0.05f;
 		#endregion

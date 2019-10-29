@@ -106,6 +106,11 @@ namespace KAR.VRModel.Tools
 					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
 					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
 					currentAction.AddPrePosition(vertexData.address, localPosition);
+
+					if (!manager.HasComponent<SelectedData>(entity))
+					{
+						manager.AddComponentData(entity, new SelectedData());
+					}
 				}
 				else if (mode == Mode.Edges)
 				{
@@ -116,6 +121,12 @@ namespace KAR.VRModel.Tools
 
 					currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.indexA), localPositionA);
 					currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.indexB), localPositionB);
+
+
+					if (!manager.HasComponent<SelectedData>(entity))
+					{
+						manager.AddComponentData(entity, new SelectedData());
+					}
 				}
 				else if (mode == Mode.Triangles)
 				{
@@ -128,8 +139,13 @@ namespace KAR.VRModel.Tools
 					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexA), localPositionA);
 					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexB), localPositionB);
 					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
+
+
+					if (!manager.HasComponent<SelectedData>(entity))
+					{
+						manager.AddComponentData(entity, new SelectedData());
+					}
 				}
-				// TODO: Add the vertex to the postpositions of the action
 			}
 			#endregion
 		}
@@ -168,7 +184,11 @@ namespace KAR.VRModel.Tools
 					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexB), localPositionB);
 					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
 				}
-				// TODO: Add the vertex to the postpositions of the action
+
+				if (manager.HasComponent<SelectedData>(entity))
+				{
+					manager.RemoveComponent<SelectedData>(entity);
+				}
 			}
 			#endregion
 

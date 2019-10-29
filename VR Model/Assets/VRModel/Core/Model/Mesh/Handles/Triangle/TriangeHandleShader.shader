@@ -34,20 +34,21 @@
 			{
 				float2 uv : TEXCOORD0;
 				float4 vertex : SV_POSITION;
+				UNITY_VERTEX_INPUT_INSTANCE_ID
 			};
-
-			float4 _Color;
 
 			UNITY_INSTANCING_BUFFER_START(Props)
 				UNITY_DEFINE_INSTANCED_PROP(fixed4, _Pos0)
 				UNITY_DEFINE_INSTANCED_PROP(fixed4, _Pos1)
 				UNITY_DEFINE_INSTANCED_PROP(fixed4, _Pos2)
+				UNITY_DEFINE_INSTANCED_PROP(fixed4, _Color)
 			UNITY_INSTANCING_BUFFER_END(Props)
 
 			v2f vert (appdata v)
 			{
 				v2f o;
 				UNITY_SETUP_INSTANCE_ID(v);
+				UNITY_TRANSFER_INSTANCE_ID(v, o);
 
 				if(v.index == 0) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos0);
 				else if (v.index == 1) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos1);
@@ -60,7 +61,9 @@
 
 			fixed4 frag (v2f i) : SV_Target
 			{
-			fixed4 col = _Color;
+				UNITY_SETUP_INSTANCE_ID(i);
+
+				fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
 				return col;
 			}
 			ENDCG
