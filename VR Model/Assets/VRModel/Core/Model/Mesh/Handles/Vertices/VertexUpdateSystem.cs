@@ -40,7 +40,6 @@ namespace KAR.VRModel.Core.Meshes
 				dirtyPositions = positions
 			};
 			var positionJobHandle = positionJob.Schedule(this, inputDeps);
-			UnityEngine.Debug.Log(positionCache.Count);
 			return positionJobHandle;
 		}
 		#endregion

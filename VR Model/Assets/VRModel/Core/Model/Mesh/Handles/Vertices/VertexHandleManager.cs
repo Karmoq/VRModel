@@ -5,7 +5,7 @@ using Unity.Entities;
 using Unity.Transforms;
 using Unity.Collections;
 using UnityEngine;
-
+using Unity.Mathematics;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
@@ -37,14 +37,20 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				for (int i = 0; i < vertices.Length; i++)
 				{
 					Entity entity = entities[i];
-					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entities[i]);
-					vertexData.address = new VertexAddress(meshController.meshID, i);
-					vertexData.globalPosition = vertices[i] + transform.position; // set the position in the vertex data to the global position of the vertex
-					manager.SetComponentData(entity, vertexData);
 
-					Translation translation = manager.GetComponentData<Translation>(entities[i]);
-					translation.Value = vertices[i] + transform.position; // set the position of the entity to the global position of the vertex
-					manager.SetComponentData(entity, translation);
+					float3 position = transform.localToWorldMatrix.MultiplyPoint(vertices[i]);
+
+					manager.SetComponentData(entity, new VertexHandleData()
+					{
+						address = new VertexAddress(meshController.meshID, i),
+						globalPosition = position,
+						dirty = true,
+					});
+
+					manager.SetComponentData(entity, new Translation()
+					{
+						Value = position
+					});
 
 					// NonUniformScale scale = manager.GetComponentData<NonUniformScale>(entities[i]);
 					// scale.Value = VRModelConfig.singleton.vertexControllerSize;

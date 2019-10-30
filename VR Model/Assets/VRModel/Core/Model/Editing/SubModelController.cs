@@ -120,6 +120,7 @@ namespace KAR.VRModel.Core
 				});
 			}
 			entities.Dispose();
+			Debug.Log("Loaded Vertices for " + meshController.meshID);
 		}
 
 		#region Handles

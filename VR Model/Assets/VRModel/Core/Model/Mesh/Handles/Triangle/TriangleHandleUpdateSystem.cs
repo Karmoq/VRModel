@@ -181,6 +181,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			var cleanJobHandle = cleanJob.Schedule(this, colliderJobHandle);
 			#endregion
 
+			refreshAll = false;
+
 			return JobHandle.CombineDependencies(transformJobHandle, colliderJobHandle, cleanJobHandle);
 		}
 	}

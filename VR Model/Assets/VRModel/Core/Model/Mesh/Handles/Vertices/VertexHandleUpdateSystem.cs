@@ -106,6 +106,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			inputDeps = cleanJob.Schedule(this, inputDeps);
 			#endregion
 
+			refreshAll = false;
+
 			return inputDeps;
 		}
 	}
