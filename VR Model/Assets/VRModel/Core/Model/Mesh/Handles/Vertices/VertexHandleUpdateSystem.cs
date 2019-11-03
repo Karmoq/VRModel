@@ -69,7 +69,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			if (Handles.mode != HandleMode.Vertices) return inputDeps;
+			// if (Handles.mode != HandleMode.Vertices) return inputDeps;
 
 
 			#region Update Positions

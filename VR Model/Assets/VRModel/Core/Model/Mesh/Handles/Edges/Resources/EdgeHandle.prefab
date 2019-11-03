@@ -10,10 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 7192732323714810554}
   - component: {fileID: 7192732323714810553}
+  - component: {fileID: 1004665197915713242}
+  - component: {fileID: 2713772571550403649}
   - component: {fileID: 7091658947255333471}
   - component: {fileID: 5164930153900343562}
   - component: {fileID: 1792966338}
-  - component: {fileID: 1004665197915713242}
   m_Layer: 0
   m_Name: EdgeHandle
   m_TagString: Untagged
@@ -48,6 +49,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ConversionMode: 0
+--- !u!114 &1004665197915713242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7192732323714810555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14847d1e6340ee543a49faef3bbd9e14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2713772571550403649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7192732323714810555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f91ced1da2f17cc4f9c69d8c7780710a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &7091658947255333471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,17 +204,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb8e4f0e49075f04885464eb89e849da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1004665197915713242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7192732323714810555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14847d1e6340ee543a49faef3bbd9e14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

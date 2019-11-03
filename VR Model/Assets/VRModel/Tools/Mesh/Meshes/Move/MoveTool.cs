@@ -2,8 +2,10 @@
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Physics;
 using UnityEngine;
@@ -20,7 +22,8 @@ namespace KAR.VRModel.Tools
 
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
-		public List<Entity> selectedEntities = new List<Entity>(); // Depending on the mode,  the selected vertices, edges or triangles
+		/// <summary> Depending on the HandleMode, this list contains all handles that are in the zone. It gets only updated while the tool is inactive, as the list should not change while the tool is active. </summary>
+		public List<Entity> selectedEntities = new List<Entity>();
 
 		private Vector3 positionLastFrame; // The position of the tool last frame
 
@@ -34,6 +37,10 @@ namespace KAR.VRModel.Tools
 			if (active)
 			{
 				UpdatePosition();
+			}
+			else
+			{
+				UpdateHovered();
 			}
 			positionLastFrame = transform.position;
 		}
@@ -83,6 +90,42 @@ namespace KAR.VRModel.Tools
 			vertexUpdateSystem?.SetVertexPositions(positions.ToArray());
 		}
 
+		private void UpdateHovered()
+		{
+			// This is using two lists that are compared to each other to prevent a huge amount of data accessing on the entities (only changing entities get updated)
+			// TODO: Check if this is actually more performant
+
+			var lastFrameEntities = new List<Entity>(selectedEntities); // all entities that were in the collider last frame
+			selectedEntities = GetEntitiesInCollider(); // Update the entities that are hovered this frame
+
+			// Step 1: Find the common entities
+			foreach (var entity in selectedEntities)
+			{
+				if (lastFrameEntities.Contains(entity))
+				{
+					lastFrameEntities.Remove(entity); // Remove the entity from the lastFrameEntities so they are not iterated in the next step and the data does not need to be accessed
+				}
+				else
+				{
+					// If the entity was not selected last frame, we need to update the state to hovered (since it is probably None or Selected)
+					manager.SetComponentData(entity, new SelectableData()
+					{
+						state = SelectState.Hovered
+					});
+				}
+			}
+
+			// Step 2: Clean up and reset the state on the uncommon entities between the lists
+			foreach (var entity in lastFrameEntities)
+			{
+				// Reset the entity to be not hovered anymore
+				manager.SetComponentData(entity, new SelectableData()
+				{
+					state = SelectState.None
+				});
+			}
+
+		}
 		#region Action
 		protected override void OnBeginAction()
 		{
@@ -94,7 +137,13 @@ namespace KAR.VRModel.Tools
 				currentAction = Action.CreateInstance<MoveAction>();
 			}
 
-			selectedEntities = GetEntitiesInCollider();
+			foreach (var entity in selectedEntities)
+			{
+				manager.SetComponentData(entity, new SelectableData()
+				{
+					state = SelectState.Selected
+				});
+			}
 
 
 			#region Add Prepositions
@@ -106,9 +155,9 @@ namespace KAR.VRModel.Tools
 					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
 					currentAction.AddPrePosition(vertexData.address, localPosition);
 
-					if (!manager.HasComponent<SelectedData>(entity))
+					if (!manager.HasComponent<SelectableData>(entity))
 					{
-						manager.AddComponentData(entity, new SelectedData());
+						manager.AddComponentData(entity, new SelectableData());
 					}
 				}
 				else if (Handles.mode == HandleMode.Edges)
@@ -122,9 +171,9 @@ namespace KAR.VRModel.Tools
 					currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.indexB), localPositionB);
 
 
-					if (!manager.HasComponent<SelectedData>(entity))
+					if (!manager.HasComponent<SelectableData>(entity))
 					{
-						manager.AddComponentData(entity, new SelectedData());
+						manager.AddComponentData(entity, new SelectableData());
 					}
 				}
 				else if (Handles.mode == HandleMode.Triangles)
@@ -140,9 +189,9 @@ namespace KAR.VRModel.Tools
 					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
 
 
-					if (!manager.HasComponent<SelectedData>(entity))
+					if (!manager.HasComponent<SelectableData>(entity))
 					{
-						manager.AddComponentData(entity, new SelectedData());
+						manager.AddComponentData(entity, new SelectableData());
 					}
 				}
 			}
@@ -184,10 +233,11 @@ namespace KAR.VRModel.Tools
 					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
 				}
 
-				if (manager.HasComponent<SelectedData>(entity))
+				// Cleanup selected Entitities
+				manager.SetComponentData(entity, new SelectableData()
 				{
-					manager.RemoveComponent<SelectedData>(entity);
-				}
+					state = SelectState.None
+				});
 			}
 			#endregion
 
@@ -195,15 +245,18 @@ namespace KAR.VRModel.Tools
 			{
 				currentAction.name = "Moved " + selectedEntities.Count + " handles";
 			}
+
+			selectedEntities.Clear(); // Clear selectedEntities so that they get refreshed next frame
 		}
 		#endregion
 
 		#region Physics
 		#region Collider Cast (ECS)
 		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
-		private float maxRange = 1; // The maximum range for the distance measuring
+		public float maxRange = 1; // The maximum range for the distance measuring
 		public unsafe List<Entity> GetEntitiesInCollider()
 		{
+
 			List<Entity> result = new List<Entity>();
 
 			var physicsWorldSystem = World.Active.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
@@ -219,6 +272,7 @@ namespace KAR.VRModel.Tools
 			};
 
 			NativeList<DistanceHit> hitInfos = new NativeList<DistanceHit>(Allocator.Temp);
+
 			physicsWorldSystem.PhysicsWorld.CalculateDistance(input, ref hitInfos);
 
 			foreach (var hitInfo in hitInfos.ToArray())
@@ -242,22 +296,49 @@ namespace KAR.VRModel.Tools
 				}
 			}
 
+			Debug.Log(hitInfos.Length);
+
 			hitInfos.Dispose();
 			return result;
+		}
+
+		[System.Flags]
+		private enum CollisionMask
+		{
+			Vertices = 1, // 0000 0001
+			Edges = 2, // 0000 0010
+			Triangles = 4, // 0000 0100
+			Quads = 8 // 0000 1000
 		}
 
 		private BlobAssetReference<Unity.Physics.Collider> CreateCollider()
 		{
 			BlobAssetReference<Unity.Physics.Collider> result;
 
+			CollisionMask collisionMask;
+			switch (Handles.mode)
+			{
+				case HandleMode.Vertices:
+					collisionMask = CollisionMask.Vertices;
+					break;
+				case HandleMode.Edges:
+					collisionMask = CollisionMask.Edges;
+					break;
+				case HandleMode.Triangles:
+					collisionMask = CollisionMask.Triangles;
+					break;
+				default:
+					collisionMask = CollisionMask.Vertices;
+					break;
+			}
+
 			CollisionFilter filter = new CollisionFilter()
 			{
-				BelongsTo = ~0u,
-				CollidesWith = ~0u,
+				BelongsTo = 64u,
+				CollidesWith = (uint)collisionMask,
 				GroupIndex = 0
 			};
-
-
+			Debug.Log((uint)collisionMask);
 
 			if (collider is UnityEngine.MeshCollider)
 			{
@@ -278,6 +359,9 @@ namespace KAR.VRModel.Tools
 
 				vertexArray.Dispose();
 				triangleArray.Dispose();
+
+				float3 extents = result.Value.CalculateAabb().Extents;
+				maxRange = Mathf.Max(extents.x, extents.y, extents.z);
 			}
 			else if (collider is UnityEngine.SphereCollider)
 			{
@@ -289,17 +373,17 @@ namespace KAR.VRModel.Tools
 					Radius = sphereCollider.radius * transform.localScale.y
 				};
 				result = Unity.Physics.SphereCollider.Create(sphereGeometry, filter);
+				maxRange = sphereGeometry.Radius * 1.05f;
 			}
 			else
 			{
 				Debug.LogError("Collider type not designated");
 			}
-			float3 extents = result.Value.CalculateAabb().Extents;
-			float maxExtent = Mathf.Max(extents.x, extents.y, extents.z);
-			float castingRange = maxExtent;
+
 			return result;
 		}
 		#endregion
+
 		#endregion
 	}
 }

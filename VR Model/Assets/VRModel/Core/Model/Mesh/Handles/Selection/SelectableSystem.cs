@@ -4,7 +4,7 @@ using Unity.Jobs;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
-	public class SelectionSystem : JobComponentSystem
+	public class SelectableSystem : JobComponentSystem
 	{
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{

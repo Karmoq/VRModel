@@ -24,7 +24,9 @@ namespace KAR.VRModel
 
 		#region Handles
 		public Color defaultHandleColor;
+		public Color hoveredHandleColor;
 		public Color selectedHandleColor;
+		public Color backgroundHandleColor;
 
 		#region Vertices
 		public float vertexHandleSize = 0.05f;

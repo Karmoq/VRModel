@@ -10,13 +10,14 @@ GameObject:
   m_Component:
   - component: {fileID: 5063548303803534659}
   - component: {fileID: 5063548303803534670}
+  - component: {fileID: 53428047495940837}
   - component: {fileID: 5063548303803534658}
   - component: {fileID: 5063548303803534657}
   - component: {fileID: 5063548303803534656}
   - component: {fileID: 5063548303803534668}
   - component: {fileID: 5063548303803534669}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: TriangleHandle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,6 +47,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 702bef44ae3e9bd448d60f965fd6b0b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &53428047495940837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5063548303803534663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f91ced1da2f17cc4f9c69d8c7780710a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!33 &5063548303803534658

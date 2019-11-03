@@ -8,9 +8,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	{
 		protected override void OnUpdate()
 		{
-			UpdateVertices();
-			UpdateEdges();
-			UpdateTriangles();
+			// UpdateVertices();
+			// UpdateEdges();
+			// UpdateTriangles();
 		}
 
 		private void UpdateVertices()

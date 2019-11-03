@@ -101,13 +101,13 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		public struct UpdateColliderJob : IJobForEach<TriangleHandleData, PhysicsCollider, LocalToWorld>
 		{
+			public bool forceUpdate;
 			public unsafe void Execute([ReadOnly] ref TriangleHandleData triangleData, ref PhysicsCollider colliderData, [ReadOnly] ref LocalToWorld localToWorld)
 			{
-				if (triangleData.dirty)
+				if (triangleData.dirty || forceUpdate)
 				{
 					BlobAssetReference<Unity.Physics.Collider> collider;
 					CollisionFilter filter = colliderData.Value.Value.Filter;
-
 					Matrix4x4 ltWMatrix = ((Matrix4x4)localToWorld.Value).inverse;
 
 					NativeArray<float3> points = new NativeArray<float3>(new float3[] {
@@ -140,7 +140,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			if (Handles.mode != HandleMode.Triangles) return inputDeps;
+			// if (Handles.mode != HandleMode.Triangles) return inputDeps;
 
 			#region Update Positions
 			MeshVertexPosition[] meshVertexPositions;
@@ -159,31 +159,37 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				forceUpdate = refreshAll,
 				dirtyPositions = meshVertexPositionArray
 			};
-			var positionsJobHandle = positionsJob.Schedule(this, inputDeps);
+			inputDeps = positionsJob.Schedule(this, inputDeps);
 			#endregion
 
 			#region Update Transform
 			UpdateTransformJob transformJob = new UpdateTransformJob();
 
-			var transformJobHandle = transformJob.Schedule(this, positionsJobHandle);
+			inputDeps = transformJob.Schedule(this, inputDeps);
 			#endregion
 
 
-			#region Update Collider
-			UpdateColliderJob colliderJob = new UpdateColliderJob();
+			if (Handles.mode == HandleMode.Triangles || refreshAll) // Only update collider when we really need it
+			{
+				#region Update Collider
+				UpdateColliderJob colliderJob = new UpdateColliderJob()
+				{
+					forceUpdate = refreshAll
+				};
 
-			var colliderJobHandle = colliderJob.Schedule(this, transformJobHandle);
-			#endregion
+				inputDeps = colliderJob.Schedule(this, inputDeps);
+				#endregion
+			}
 
 			#region Cleanup
 			CleanJob cleanJob = new CleanJob();
 
-			var cleanJobHandle = cleanJob.Schedule(this, colliderJobHandle);
+			inputDeps = cleanJob.Schedule(this, inputDeps);
 			#endregion
 
 			refreshAll = false;
 
-			return JobHandle.CombineDependencies(transformJobHandle, colliderJobHandle, cleanJobHandle);
+			return inputDeps;
 		}
 	}
 }

@@ -31,6 +31,13 @@ namespace KAR.VRModel.Core
 		public TriangleHandleManager triangleHandleManager; // Controls all triangle handles on the mesh of the submodel
 		#endregion
 
+		#region Prefab States
+		// This is a collection of states that should be tracked to prevent unwanted state changes in the prefab
+		private bool meshRendererEnabled = true;
+
+
+		#endregion
+
 		/// <summary> Creates a new SubModelController from a gameObject </summary>
 		public static SubModelController Create(ModelController controller, GameObject modelObject)
 		{
@@ -65,6 +72,8 @@ namespace KAR.VRModel.Core
 			}
 			meshController = MeshController.Create(this);
 
+			meshRendererEnabled = meshRenderer.enabled; // Save the state before changing it (gets reset in Save())
+			meshRenderer.enabled = false;
 
 			LoadVertices();
 
@@ -75,6 +84,7 @@ namespace KAR.VRModel.Core
 
 		public void Save()
 		{
+			meshRenderer.enabled = meshRendererEnabled; // Reset the state of the meshrenderer
 			if (editedMesh)
 			{
 				SaveMesh();

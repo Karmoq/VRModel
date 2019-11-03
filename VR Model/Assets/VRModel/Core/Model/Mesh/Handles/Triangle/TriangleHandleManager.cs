@@ -1,4 +1,5 @@
-﻿using Unity.Collections;
+﻿using KAR.ECS.Colliders;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
@@ -42,9 +43,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				int indB = triangles[i + 1];
 				int indC = triangles[i + 2];
 
-				float3 posA = vertices[indA] + transform.position;
-				float3 posB = vertices[indB] + transform.position;
-				float3 posC = vertices[indC] + transform.position;
+				float3 posA = transform.localToWorldMatrix.MultiplyPoint(vertices[indA]);
+				float3 posB = transform.localToWorldMatrix.MultiplyPoint(vertices[indB]);
+				float3 posC = transform.localToWorldMatrix.MultiplyPoint(vertices[indC]);
 
 				manager.SetComponentData(entity, new TriangleHandleData()
 				{

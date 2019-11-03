@@ -12,8 +12,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[AlwaysUpdateSystem]
 	public class HandleRenderSystem : ComponentSystem
 	{
-		public Color selectedColor;
 		public Color defaultColor;
+		public Color hoveredColor;
+		public Color selectedColor;
+		public Color backgroundColor;
 
 		protected override void OnCreate()
 		{
@@ -26,6 +28,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			defaultColor = VRModelConfig.singleton.defaultHandleColor;
 			selectedColor = VRModelConfig.singleton.selectedHandleColor;
+			hoveredColor = VRModelConfig.singleton.hoveredHandleColor;
+			backgroundColor = VRModelConfig.singleton.backgroundHandleColor;
 
 			RenderVertices();
 			RenderEdges();
@@ -46,37 +50,44 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderVertices()
 		{
-			if (Handles.mode == HandleMode.Vertices)
+			List<Vector4> colors = new List<Vector4>();
+			List<Matrix4x4> matrices = new List<Matrix4x4>();
+			Entities.WithAll<VertexHandleData, SelectableData>().ForEach((Entity entity, ref VertexHandleData vertexHandle, ref SelectableData selectable) =>
 			{
-				List<Vector4> colors = new List<Vector4>();
-				List<Matrix4x4> matrices = new List<Matrix4x4>();
-				Entities.WithAll<VertexHandleData, SelectedData>().ForEach((Entity entity, ref VertexHandleData vertexHandle) =>
+				if (Handles.mode == HandleMode.Vertices)
 				{
-					colors.Add(selectedColor);
-					var matrix = Matrix4x4.TRS(
-						vertexHandle.globalPosition,
-						Quaternion.identity,
-						Vector3.one * VRModelConfig.singleton.vertexHandleSize);
-					matrices.Add(matrix);
-				});
-
-				Entities.WithAll<VertexHandleData>().WithNone<SelectedData>().ForEach((Entity entity, ref VertexHandleData vertexHandle) =>
-				{
-					colors.Add(defaultColor);
-
-					var matrix = Matrix4x4.TRS(
-						vertexHandle.globalPosition,
-						Quaternion.identity,
-						Vector3.one * VRModelConfig.singleton.vertexHandleSize);
-					matrices.Add(matrix);
-				});
-
-				if (colors.Count != 0)
-				{
-					vertexPropertyBlock.SetVectorArray("_Color", colors);
+					switch (selectable.state)
+					{
+						case SelectState.None:
+							colors.Add(defaultColor);
+							break;
+						case SelectState.Hovered:
+							colors.Add(hoveredColor);
+							break;
+						case SelectState.Selected:
+							colors.Add(selectedColor);
+							break;
+					}
 				}
-				Graphics.DrawMeshInstanced(vertexMesh, 0, vertexMaterial, matrices, vertexPropertyBlock);
-			}
+				else
+				{
+					colors.Add(backgroundColor);
+				}
+
+				var matrix = Matrix4x4.TRS(
+					vertexHandle.globalPosition,
+					Quaternion.identity,
+					Vector3.one * VRModelConfig.singleton.vertexHandleSize);
+				matrices.Add(matrix);
+			});
+
+			// if (colors.Count != 0)
+			// {
+			// 	vertexPropertyBlock.SetVectorArray("_Color", colors);
+			// }
+
+			RenderInstanced(vertexMesh, vertexMaterial, matrices, new MaterialProperty("_Color", colors));
+			// Graphics.DrawMeshInstanced(vertexMesh, 0, vertexMaterial, matrices, vertexPropertyBlock);
 		}
 		#endregion
 
@@ -93,37 +104,41 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderEdges()
 		{
-			if (Handles.mode == HandleMode.Edges)
+			List<Vector4> colors = new List<Vector4>();
+			List<Matrix4x4> matrices = new List<Matrix4x4>();
+			Entities.WithAll<EdgeHandleData, SelectableData, NonUniformScale, Rotation>().ForEach((Entity entity, ref EdgeHandleData edgeHandle, ref SelectableData selectable, ref NonUniformScale scale, ref Rotation rotation) =>
 			{
-				List<Vector4> colors = new List<Vector4>();
-				List<Matrix4x4> matrices = new List<Matrix4x4>();
-				Entities.WithAll<EdgeHandleData, SelectedData, NonUniformScale, Rotation>().ForEach((Entity entity, ref EdgeHandleData edgeHandle, ref NonUniformScale scale, ref Rotation rotation) =>
+				if (Handles.mode == HandleMode.Edges)
 				{
-					colors.Add(selectedColor);
-					var matrix = Matrix4x4.TRS(
-						edgeHandle.center,
-						rotation.Value,
-						scale.Value);
-					matrices.Add(matrix);
-				});
-
-				Entities.WithAll<EdgeHandleData, NonUniformScale, Rotation>().WithNone<SelectedData>().ForEach((Entity entity, ref EdgeHandleData edgeHandle, ref NonUniformScale scale, ref Rotation rotation) =>
-				{
-					colors.Add(defaultColor);
-
-					var matrix = Matrix4x4.TRS(
-						edgeHandle.center,
-						rotation.Value,
-						scale.Value);
-					matrices.Add(matrix);
-				});
-
-				if (colors.Count != 0)
-				{
-					edgePropertyBlock.SetVectorArray("_Color", colors);
+					switch (selectable.state)
+					{
+						case SelectState.None:
+							colors.Add(defaultColor);
+							break;
+						case SelectState.Hovered:
+							colors.Add(hoveredColor);
+							break;
+						case SelectState.Selected:
+							colors.Add(selectedColor);
+							break;
+					}
 				}
-				Graphics.DrawMeshInstanced(edgeMesh, 0, edgeMaterial, matrices, edgePropertyBlock);
-			}
+				else
+				{
+					colors.Add(backgroundColor);
+				}
+
+				var matrix = Matrix4x4.TRS(
+					edgeHandle.center,
+					rotation.Value,
+					scale.Value);
+				matrices.Add(matrix);
+			});
+
+			// Graphics.DrawMeshInstanced(edgeMesh, 0, edgeMaterial, matrices, edgePropertyBlock);
+
+			var colorProperty = new MaterialProperty("_Color", colors);
+			RenderInstanced(edgeMesh, edgeMaterial, matrices, colorProperty);
 		}
 		#endregion
 
@@ -141,56 +156,90 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void RenderTriangles()
 		{
-			if (Handles.mode == HandleMode.Triangles)
+			List<Vector4> positionsA = new List<Vector4>();
+			List<Vector4> positionsB = new List<Vector4>();
+			List<Vector4> positionsC = new List<Vector4>();
+
+			List<Vector4> colors = new List<Vector4>();
+
+			List<Matrix4x4> matrices = new List<Matrix4x4>();
+
+			// Selected Entities
+			Entities.WithAll<TriangleHandleData, Rotation, SelectableData>().ForEach((Entity entity, ref TriangleHandleData triangleData, ref SelectableData selectable, ref Rotation rotation) =>
 			{
-				List<Vector4> positionsA = new List<Vector4>();
-				List<Vector4> positionsB = new List<Vector4>();
-				List<Vector4> positionsC = new List<Vector4>();
+				positionsA.Add((Vector3)triangleData.positionA);
+				positionsB.Add((Vector3)triangleData.positionB);
+				positionsC.Add((Vector3)triangleData.positionC);
 
-				List<Vector4> colors = new List<Vector4>();
-
-				List<Matrix4x4> matrices = new List<Matrix4x4>();
-
-				// Selected Entities
-				Entities.WithAll<TriangleHandleData, Rotation, SelectedData>().ForEach((Entity entity, ref TriangleHandleData triangleData, ref Rotation rotation) =>
+				if (Handles.mode == HandleMode.Triangles)
 				{
-					positionsA.Add((Vector3)triangleData.positionA);
-					positionsB.Add((Vector3)triangleData.positionB);
-					positionsC.Add((Vector3)triangleData.positionC);
-
-					colors.Add(selectedColor);
-
-					Vector3 center = triangleData.center;
-					center += (Quaternion)rotation.Value * (Vector3.forward * 0.001f); // To avoid Z-Fighting with the actual mesh
-					Matrix4x4 matrix = Matrix4x4.TRS(center, Quaternion.identity, Vector3.one);
-					matrices.Add(matrix);
-				});
-
-				// Not selected entities
-				Entities.WithAll<TriangleHandleData, Rotation>().WithNone<SelectedData>().ForEach((Entity entity, ref TriangleHandleData triangleData, ref Rotation rotation) =>
-				{
-					positionsA.Add((Vector3)triangleData.positionA);
-					positionsB.Add((Vector3)triangleData.positionB);
-					positionsC.Add((Vector3)triangleData.positionC);
-
-					colors.Add(defaultColor);
-
-					Vector3 center = triangleData.center;
-					center += (Quaternion)rotation.Value * (Vector3.forward * 0.001f); // To avoid Z-Fighting with the actual mesh
-					Matrix4x4 matrix = Matrix4x4.TRS(center, Quaternion.identity, Vector3.one);
-					matrices.Add(matrix);
-				});
-
-				if (matrices.Count > 0)
-				{
-					trianglePropertyBlock.SetVectorArray("_Pos0", positionsA);
-					trianglePropertyBlock.SetVectorArray("_Pos1", positionsB);
-					trianglePropertyBlock.SetVectorArray("_Pos2", positionsC);
-					trianglePropertyBlock.SetVectorArray("_Color", colors);
-
-					Graphics.DrawMeshInstanced(triangleMesh, 0, triangleMaterial, matrices, trianglePropertyBlock);
+					switch (selectable.state)
+					{
+						case SelectState.None:
+							colors.Add(defaultColor);
+							break;
+						case SelectState.Hovered:
+							colors.Add(hoveredColor);
+							break;
+						case SelectState.Selected:
+							colors.Add(selectedColor);
+							break;
+					}
 				}
+				else
+				{
+					colors.Add(backgroundColor);
+				}
+				Vector3 center = triangleData.center;
+				center += (Quaternion)rotation.Value * (Vector3.forward * 0.001f); // To avoid Z-Fighting with the actual mesh
+				Matrix4x4 matrix = Matrix4x4.TRS(center, Quaternion.identity, Vector3.one);
+				matrices.Add(matrix);
+			});
+
+			if (matrices.Count > 0)
+			{
+				List<MaterialProperty> properties = new List<MaterialProperty>();
+				properties.Add(new MaterialProperty("_Pos0", positionsA));
+				properties.Add(new MaterialProperty("_Pos1", positionsB));
+				properties.Add(new MaterialProperty("_Pos2", positionsC));
+				properties.Add(new MaterialProperty("_Color", colors));
+
+				RenderInstanced(triangleMesh, triangleMaterial, matrices, properties.ToArray());
+				// Graphics.DrawMeshInstanced(triangleMesh, 0, triangleMaterial, matrices, trianglePropertyBlock);
 			}
+		}
+		#endregion
+
+		#region Shared
+		private static void RenderInstanced(Mesh mesh, Material material, List<Matrix4x4> matrices, params MaterialProperty[] materialProperties)
+		{
+			for (int i = 0; i < matrices.Count; i += 1023)
+			{
+				int batchSize = Mathf.Clamp(1023, 0, matrices.Count - i);
+
+				Matrix4x4[] batchMatrices = matrices.GetRange(i, batchSize).ToArray();
+
+				// Set all properties
+				MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
+				foreach (var property in materialProperties)
+				{
+					Vector4[] propertyValues = property.values.GetRange(i, batchSize).ToArray(); // Get the property values for this batch
+					propertyBlock.SetVectorArray(property.name, propertyValues);
+				}
+
+				Graphics.DrawMeshInstanced(mesh, 0, material, batchMatrices, batchMatrices.Length, propertyBlock);
+			}
+		}
+
+		private struct MaterialProperty
+		{
+			public MaterialProperty(string _name, List<Vector4> _values)
+			{
+				name = _name;
+				values = _values;
+			}
+			public string name;
+			public List<Vector4> values;
 		}
 		#endregion
 	}

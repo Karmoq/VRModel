@@ -7,16 +7,23 @@ using UnityEngine;
 namespace KAR.VRModel.Core.Meshes.Handles
 {
 	[System.Serializable]
-	public struct SelectedData : IComponentData
+	public struct SelectableData : IComponentData
 	{
-
+		public SelectState state;
 	}
 
-	public class Selected : MonoBehaviour, IConvertGameObjectToEntity
+	public class Selectable : MonoBehaviour, IConvertGameObjectToEntity
 	{
 		public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
 		{
-
+			dstManager.AddComponentData(entity, new SelectableData());
 		}
+	}
+
+	public enum SelectState
+	{
+		None,
+		Selected,
+		Hovered,
 	}
 }

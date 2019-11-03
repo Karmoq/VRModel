@@ -17,7 +17,6 @@ public abstract class MeshTool : Tool
 		previousHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		nextHandleMode.AddOnStateDownListener(OnChangeHandleMode, inputSource);
 		scaleZone.AddOnChangeListener(OnChangeZoneScale, inputSource);
-
 	}
 
 
