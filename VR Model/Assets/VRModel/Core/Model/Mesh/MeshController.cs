@@ -125,24 +125,6 @@ namespace KAR.VRModel.Core.Meshes
 			indexedControllers.Remove(meshID);
 		}
 
-		public static Vector3 GetLocalPositionOfVertex(VertexHandleData vertexData)
-		{
-			MeshController meshController = GetMeshController(vertexData.address.meshID);
-			if (meshController == null) return Vector3.zero;
-
-			// TODO: Implement rotation as well
-
-			return (Vector3)vertexData.globalPosition - meshController.transform.position;
-		}
-
-		public static Vector3 GetLocalPositionOfVertex(int meshID, Vector3 globalPosition)
-		{
-			MeshController meshController = GetMeshController(meshID);
-			if (meshController == null) return Vector3.zero;
-
-			return (Vector3)globalPosition - meshController.transform.position;
-		}
-
 		#region Editor
 #if UNITY_EDITOR
 		public static void OnControlPanelGUI()

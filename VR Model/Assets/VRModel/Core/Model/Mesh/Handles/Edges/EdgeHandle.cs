@@ -10,15 +10,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct EdgeHandleData : IComponentData
 	{
-		/// <summary> The index of the referenced mesh </summary>
-		public int meshID;
-
 		/// <summary> The dirty state of this edge </summary>
 		public bool dirty;
 
 		#region Vertex A
 		/// <summary> The index of the first vertex </summary>
-		public int indexA;
+		public int vertexA;
 
 		/// <summary> The intended global position of the first vertex </summary>
 		public float3 positionA;
@@ -26,12 +23,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		#region VertexB
 		/// <summary> The index of the second vertex </summary>
-		public int indexB;
+		public int vertexB;
+
 		/// <summary> The intended global position of the second vertex </summary>
 		public float3 positionB;
 		#endregion
-
-
 
 
 		#region Information Data

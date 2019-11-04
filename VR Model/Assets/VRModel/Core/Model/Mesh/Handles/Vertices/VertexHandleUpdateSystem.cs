@@ -26,19 +26,19 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<MeshVertexPosition> dirtyPositions;
+			public NativeArray<VertexIDPosition> dirtyVertices;
 			public bool forceUpdate;
 			public void Execute(ref VertexHandleData vertexHandle)
 			{
 				if (forceUpdate) vertexHandle.dirty = true;
 				if (vertexHandle.dirty)
 				{
-					for (int i = 0; i < dirtyPositions.Length; i++)
+					for (int i = 0; i < dirtyVertices.Length; i++)
 					{
-						var dirtyPosition = dirtyPositions[i];
-						if (dirtyPosition.address == vertexHandle.address)
+						var dirtyVertex = dirtyVertices[i];
+						if (vertexHandle.vertexID == dirtyVertex.vertexID)
 						{
-							vertexHandle.globalPosition = dirtyPosition.globalPosition;
+							vertexHandle.globalPosition = dirtyVertex.globalPosition;
 							return;
 						}
 					}
@@ -73,21 +73,21 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 
 			#region Update Positions
-			MeshVertexPosition[] meshVertexPositions;
+			VertexIDPosition[] dirtyVertexPositions;
 			if (refreshAll)
 			{
-				meshVertexPositions = MeshController.GetMeshVertexPositions().ToArray();
+				dirtyVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
 			}
 			else
 			{
-				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertices().ToArray();
+				dirtyVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
 			}
 
-			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositions, Allocator.TempJob);
+			NativeArray<VertexIDPosition> dirtyVertexPositionArray = new NativeArray<VertexIDPosition>(dirtyVertexPositions, Allocator.TempJob);
 			var positionJob = new UpdatePositionJob()
 			{
 				forceUpdate = refreshAll,
-				dirtyPositions = meshVertexPositionArray
+				dirtyVertices = dirtyVertexPositionArray
 			};
 
 			inputDeps = positionJob.Schedule(this, inputDeps);

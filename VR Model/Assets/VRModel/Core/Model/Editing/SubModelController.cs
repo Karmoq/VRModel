@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.IO;
+using System.Collections.Generic;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Sirenix.OdinInspector;
@@ -75,11 +76,19 @@ namespace KAR.VRModel.Core
 			meshRendererEnabled = meshRenderer.enabled; // Save the state before changing it (gets reset in Save())
 			meshRenderer.enabled = false;
 
-			LoadVertices();
+			StartCoroutine(LoadMesh());
+		}
 
-			StartCoroutine(LoadVertexHandles());
-			StartCoroutine(LoadEdgeHandles());
-			StartCoroutine(LoadTriangleHandles());
+		public IEnumerator LoadMesh()
+		{
+			yield return null; // We wait one frame to allow the meshController transform to be properly initialized, so that we dont get offset localPositions for the vertices
+			VertexUpdateSystem.LoadVertices(meshController);
+			yield return null;
+			yield return StartCoroutine(LoadVertexHandles());
+			yield return null;
+			yield return StartCoroutine(LoadEdgeHandles());
+			yield return null;
+			yield return StartCoroutine(LoadTriangleHandles());
 		}
 
 		public void Save()
@@ -108,30 +117,10 @@ namespace KAR.VRModel.Core
 
 		#region Editing
 
-		private void LoadVertices()
-		{
-			EntityManager manager = World.Active.EntityManager;
 
-			Entity prefabEntity = manager.CreateEntity();
-			manager.AddComponentData<VertexData>(prefabEntity, new VertexData());
 
-			Vector3[] vertices = mesh.vertices;
-
-			NativeArray<Entity> entities = new NativeArray<Entity>(vertices.Length, Allocator.Temp);
-			manager.Instantiate(prefabEntity, entities);
-			for (int i = 0; i < vertices.Length; i++)
-			{
-				Entity entity = entities[i];
-
-				manager.SetComponentData<VertexData>(entity, new VertexData()
-				{
-					address = new VertexAddress(meshController.meshID, i),
-					globalPosition = transform.localToWorldMatrix.MultiplyPoint(vertices[i])
-				});
-			}
-			entities.Dispose();
-			Debug.Log("Loaded Vertices for " + meshController.meshID);
-		}
+		private static int _nextVertexID = 1;
+		public static int GetNextVertexID() => _nextVertexID++;
 
 		#region Handles
 		#region Vertices

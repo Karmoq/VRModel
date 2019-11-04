@@ -7,23 +7,20 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct TriangleHandleData : IComponentData
 	{
-
-		public int meshID;
-
 		public bool dirty;
 
 		#region Vertex A
-		public int indexA;
+		public int vertexA;
 		public float3 positionA;
 		#endregion
 
 		#region Vertex B
-		public int indexB;
+		public int vertexB;
 		public float3 positionB;
 		#endregion
 
 		#region Vertex C
-		public int indexC;
+		public int vertexC;
 		public float3 positionC;
 		#endregion
 

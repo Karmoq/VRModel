@@ -14,19 +14,25 @@ namespace KAR.VRModel.Core.Meshes
 
 		private void UpdateTranslationToPosition()
 		{
-			Entities.WithAll<VertexData>().ForEach((Entity entity, ref VertexData vertexData) =>
+			Entities.WithAll<VertexData, VertexAddressBufferElement>().ForEach((Entity entity, ref VertexData vertexData) =>
 			{
 				if (vertexData.dirty)
 				{
-					MeshController meshController = MeshController.GetMeshController(vertexData.address.meshID);
+					MeshController meshController = MeshController.GetMeshController(vertexData.meshID);
 					if (meshController == null)
 					{
-						Debug.LogError("Mesh Controller not found at " + vertexData.address.meshID);
+						Debug.LogError("Mesh Controller not found at " + vertexData.meshID);
 					}
-
-					meshController.SetVertex(vertexData.address.vertexIndex, vertexData.globalPosition);
-					vertexData.dirty = false;
-					EntityManager.SetComponentData(entity, vertexData);
+					else
+					{
+						var buffer = EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+						foreach (var vertexIndex in buffer)
+						{
+							meshController.SetVertex(vertexIndex.address.vertexIndex, vertexData.globalPosition);
+						}
+						vertexData.dirty = false;
+						EntityManager.SetComponentData(entity, vertexData);
+					}
 				}
 			});
 		}

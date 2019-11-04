@@ -9,7 +9,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct VertexHandleData : IComponentData
 	{
-		public VertexAddress address;
+		/// <summary> The vertex ID of this handle </summary>
+		public int vertexID;
 
 		/// <summary> The global position of the vertex </summary>
 		public float3 globalPosition;

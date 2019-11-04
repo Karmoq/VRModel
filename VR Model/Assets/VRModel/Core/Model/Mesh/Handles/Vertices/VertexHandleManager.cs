@@ -26,43 +26,44 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		protected override void Load(Mesh mesh)
 		{
 			GameObject vertexPrefab = Resources.Load<GameObject>("VertexHandle");
-			if (vertexPrefab != null)
+
+			if (vertexPrefab == null) return;
+			var manager = World.Active.EntityManager;
+			EntityQuery loadQuery = manager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement));
+
+			Vector3[] vertices = mesh.vertices;
+			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexPrefab, World.Active);
+
+			NativeArray<Entity> handleEntities = new NativeArray<Entity>(loadQuery.CalculateEntityCount(), Allocator.Temp);
+			manager.Instantiate(prefabEntity, handleEntities);
+
+			NativeArray<VertexData> vertexDataArray = loadQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
+			for (int i = 0; i < vertexDataArray.Length; i++)
 			{
-				Vector3[] vertices = mesh.vertices;
-				Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexPrefab, World.Active);
-				NativeArray<Entity> entities = new NativeArray<Entity>(vertices.Length, Allocator.Temp);
+				VertexData vertexData = vertexDataArray[i];
 
-				manager.Instantiate(prefabEntity, entities);
-
-				for (int i = 0; i < vertices.Length; i++)
+				manager.SetComponentData(handleEntities[i], new VertexHandleData
 				{
-					Entity entity = entities[i];
+					vertexID = vertexData.vertexID,
+					globalPosition = vertexData.globalPosition,
+					dirty = true
+				});
 
-					float3 position = transform.localToWorldMatrix.MultiplyPoint(vertices[i]);
+				manager.SetComponentData(handleEntities[i], new Translation
+				{
+					Value = vertexData.globalPosition
+				});
 
-					manager.SetComponentData(entity, new VertexHandleData()
-					{
-						address = new VertexAddress(meshController.meshID, i),
-						globalPosition = position,
-						dirty = true,
-					});
-
-					manager.SetComponentData(entity, new Translation()
-					{
-						Value = position
-					});
-
-					// NonUniformScale scale = manager.GetComponentData<NonUniformScale>(entities[i]);
-					// scale.Value = VRModelConfig.singleton.vertexControllerSize;
-					// manager.SetComponentData(entities[i], scale);
-
-					manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
-					manager.SetName(entity, "VertexHandle " + i);
-				}
-
-				entities.Dispose();
-				manager.DestroyEntity(prefabEntity);
+				manager.AddComponentData<NonUniformScale>(handleEntities[i], new NonUniformScale());
+				manager.SetName(handleEntities[i], "Vertex Handle " + vertexData.vertexID);
 			}
+
+			vertexDataArray.Dispose();
+
+			handleEntities.Dispose();
+
+			manager.DestroyEntity(prefabEntity);
+			loaded = true;
 		}
 
 

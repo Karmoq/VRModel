@@ -2,10 +2,8 @@
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
-using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Physics;
 using UnityEngine;
@@ -48,14 +46,14 @@ namespace KAR.VRModel.Tools
 		private void UpdatePosition()
 		{
 			float3 delta = (Unity.Mathematics.float3)(transform.position - positionLastFrame);
-			List<MeshVertexPosition> positions = new List<MeshVertexPosition>();
+			List<VertexIDPosition> positions = new List<VertexIDPosition>();
 
 			if (Handles.mode == HandleMode.Vertices)
 			{
 				foreach (var entity in selectedEntities)
 				{
 					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
-					positions.Add(new MeshVertexPosition(data.address, data.globalPosition + delta));
+					positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = data.globalPosition + delta });
 				}
 			}
 			else if (Handles.mode == HandleMode.Edges)
@@ -64,11 +62,8 @@ namespace KAR.VRModel.Tools
 				{
 					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
 
-					VertexAddress addressA = new VertexAddress(data.meshID, data.indexA);
-					positions.Add(new MeshVertexPosition(addressA, data.positionA + delta));
-
-					VertexAddress addressB = new VertexAddress(data.meshID, data.indexB);
-					positions.Add(new MeshVertexPosition(addressB, data.positionB + delta));
+					positions.Add(new VertexIDPosition { vertexID = data.vertexA, globalPosition = data.positionA + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexB, globalPosition = data.positionB + delta });
 				}
 			}
 			else if (Handles.mode == HandleMode.Triangles)
@@ -76,14 +71,9 @@ namespace KAR.VRModel.Tools
 				foreach (var entity in selectedEntities)
 				{
 					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-					VertexAddress addressA = new VertexAddress(data.meshID, data.indexA);
-					positions.Add(new MeshVertexPosition(addressA, data.positionA + delta));
-
-					VertexAddress addressB = new VertexAddress(data.meshID, data.indexB);
-					positions.Add(new MeshVertexPosition(addressB, data.positionB + delta));
-
-					VertexAddress addressC = new VertexAddress(data.meshID, data.indexC);
-					positions.Add(new MeshVertexPosition(addressC, data.positionC + delta));
+					positions.Add(new VertexIDPosition { vertexID = data.vertexA, globalPosition = data.positionA + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexB, globalPosition = data.positionB + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexC, globalPosition = data.positionC + delta });
 				}
 			}
 
@@ -149,50 +139,50 @@ namespace KAR.VRModel.Tools
 			#region Add Prepositions
 			foreach (var entity in selectedEntities)
 			{
-				if (Handles.mode == HandleMode.Vertices)
+				// if (Handles.mode == HandleMode.Vertices)
+				// {
+				// 	VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
+				// 	Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
+				// 	// currentAction.AddPrePosition(vertexData.address, localPosition);
+
+				// 	if (!manager.HasComponent<SelectableData>(entity))
+				// 	{
+				// 		manager.AddComponentData(entity, new SelectableData());
+				// 	}
+				// }
+				// else if (Handles.mode == HandleMode.Edges)
+				// {
+				// 	EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
+
+				// 	Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
+				// 	Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
+
+				// 	currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.vertexA), localPositionA);
+				// 	currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.vertexB), localPositionB);
+
+
+				// 	if (!manager.HasComponent<SelectableData>(entity))
+				// 	{
+				// 		manager.AddComponentData(entity, new SelectableData());
+				// 	}
+				// }
+				// else if (Handles.mode == HandleMode.Triangles)
+				// {
+				// 	TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
+
+				// 	Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
+				// 	Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
+				// 	Vector3 localPositionC = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionC);
+
+				// 	currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.vertexA), localPositionA);
+				// 	currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.vertexB), localPositionB);
+				// 	currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.vertexC), localPositionC);
+
+
+				// }
+				if (!manager.HasComponent<SelectableData>(entity))
 				{
-					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
-					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
-					currentAction.AddPrePosition(vertexData.address, localPosition);
-
-					if (!manager.HasComponent<SelectableData>(entity))
-					{
-						manager.AddComponentData(entity, new SelectableData());
-					}
-				}
-				else if (Handles.mode == HandleMode.Edges)
-				{
-					EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
-
-					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
-					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
-
-					currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.indexA), localPositionA);
-					currentAction.AddPrePosition(new VertexAddress(edgeData.meshID, edgeData.indexB), localPositionB);
-
-
-					if (!manager.HasComponent<SelectableData>(entity))
-					{
-						manager.AddComponentData(entity, new SelectableData());
-					}
-				}
-				else if (Handles.mode == HandleMode.Triangles)
-				{
-					TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
-
-					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
-					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
-					Vector3 localPositionC = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionC);
-
-					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexA), localPositionA);
-					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexB), localPositionB);
-					currentAction.AddPrePosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
-
-
-					if (!manager.HasComponent<SelectableData>(entity))
-					{
-						manager.AddComponentData(entity, new SelectableData());
-					}
+					manager.AddComponentData(entity, new SelectableData());
 				}
 			}
 			#endregion
@@ -204,34 +194,36 @@ namespace KAR.VRModel.Tools
 			#region Add Postpositions
 			foreach (var entity in selectedEntities)
 			{
-				if (Handles.mode == HandleMode.Vertices)
-				{
-					VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
-					Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
-					currentAction.AddPostPosition(vertexData.address, localPosition);
-				}
-				else if (Handles.mode == HandleMode.Edges)
-				{
-					EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
+				// TODO: Reimplement history tracking
 
-					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
-					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
+				// if (Handles.mode == HandleMode.Vertices)
+				// {
+				// 	VertexHandleData vertexData = manager.GetComponentData<VertexHandleData>(entity);
+				// 	Vector3 localPosition = MeshController.GetLocalPositionOfVertex(vertexData);
+				// 	currentAction.AddPostPosition(vertexData.address, localPosition);
+				// }
+				// else if (Handles.mode == HandleMode.Edges)
+				// {
+				// 	EdgeHandleData edgeData = manager.GetComponentData<EdgeHandleData>(entity);
 
-					currentAction.AddPostPosition(new VertexAddress(edgeData.meshID, edgeData.indexA), localPositionA);
-					currentAction.AddPostPosition(new VertexAddress(edgeData.meshID, edgeData.indexB), localPositionB);
-				}
-				else if (Handles.mode == HandleMode.Triangles)
-				{
-					TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
+				// 	Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionA);
+				// 	Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(edgeData.meshID, edgeData.positionB);
 
-					Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
-					Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
-					Vector3 localPositionC = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionC);
+				// 	currentAction.AddPostPosition(new VertexAddress(edgeData.meshID, edgeData.vertexA), localPositionA);
+				// 	currentAction.AddPostPosition(new VertexAddress(edgeData.meshID, edgeData.vertexB), localPositionB);
+				// }
+				// else if (Handles.mode == HandleMode.Triangles)
+				// {
+				// 	TriangleHandleData triangleData = manager.GetComponentData<TriangleHandleData>(entity);
 
-					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexA), localPositionA);
-					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexB), localPositionB);
-					currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.indexC), localPositionC);
-				}
+				// 	Vector3 localPositionA = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionA);
+				// 	Vector3 localPositionB = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionB);
+				// 	Vector3 localPositionC = MeshController.GetLocalPositionOfVertex(triangleData.meshID, triangleData.positionC);
+
+				// 	currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.vertexA), localPositionA);
+				// 	currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.vertexB), localPositionB);
+				// 	currentAction.AddPostPosition(new VertexAddress(triangleData.meshID, triangleData.vertexC), localPositionC);
+				// }
 
 				// Cleanup selected Entitities
 				manager.SetComponentData(entity, new SelectableData()
@@ -296,7 +288,6 @@ namespace KAR.VRModel.Tools
 				}
 			}
 
-			Debug.Log(hitInfos.Length);
 
 			hitInfos.Dispose();
 			return result;
@@ -338,7 +329,6 @@ namespace KAR.VRModel.Tools
 				CollidesWith = (uint)collisionMask,
 				GroupIndex = 0
 			};
-			Debug.Log((uint)collisionMask);
 
 			if (collider is UnityEngine.MeshCollider)
 			{

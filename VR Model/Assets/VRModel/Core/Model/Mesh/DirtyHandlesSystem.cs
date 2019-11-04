@@ -28,16 +28,16 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<VertexAddress> dirtyAddresses;
+			public NativeArray<int> dirtyVertexIDs;
 
 			public void Execute(ref VertexHandleData vertexHandle)
 			{
 				if (!vertexHandle.dirty)
 				{
-					for (int i = 0; i < dirtyAddresses.Length; i++)
+					for (int i = 0; i < dirtyVertexIDs.Length; i++)
 					{
-						var address = dirtyAddresses[i];
-						if (address == vertexHandle.address)
+						var dirtyVertexID = dirtyVertexIDs[i];
+						if (dirtyVertexID == vertexHandle.vertexID)
 						{
 							vertexHandle.dirty = true;
 							return;
@@ -52,23 +52,21 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<VertexAddress> dirtyAdresses;
+			public NativeArray<int> dirtyVertexIDs;
 
 			public void Execute(ref EdgeHandleData edgeHandle)
 			{
 				if (!edgeHandle.dirty)
 				{
-					for (int i = 0; i < dirtyAdresses.Length; i++)
+					for (int i = 0; i < dirtyVertexIDs.Length; i++)
 					{
-						var address = dirtyAdresses[i];
-						if (address.meshID == edgeHandle.meshID)
+						var dirtyVertexID = dirtyVertexIDs[i];
+
+						if (dirtyVertexID == edgeHandle.vertexA
+						|| dirtyVertexID == edgeHandle.vertexB)
 						{
-							if (address.vertexIndex == edgeHandle.indexA
-							|| address.vertexIndex == edgeHandle.indexB)
-							{
-								edgeHandle.dirty = true;
-								return;
-							}
+							edgeHandle.dirty = true;
+							return;
 						}
 					}
 				}
@@ -80,60 +78,57 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<VertexAddress> dirtyIndices;
+			public NativeArray<int> dirtyVertexIDs;
 			public void Execute(ref TriangleHandleData triangleHandle)
 			{
 				if (!triangleHandle.dirty)
 				{
-					for (int i = 0; i < dirtyIndices.Length; i++)
+					for (int i = 0; i < dirtyVertexIDs.Length; i++)
 					{
-						var address = dirtyIndices[i];
-						if (address.meshID == triangleHandle.meshID)
+						var dirtyVertexID = dirtyVertexIDs[i];
+
+						if (dirtyVertexID == triangleHandle.vertexA
+						|| dirtyVertexID == triangleHandle.vertexB
+						|| dirtyVertexID == triangleHandle.vertexC)
 						{
-							if (address.vertexIndex == triangleHandle.indexA
-							|| address.vertexIndex == triangleHandle.indexB
-							|| address.vertexIndex == triangleHandle.indexC)
-							{
-								triangleHandle.dirty = true;
-								return;
-							}
+							triangleHandle.dirty = true;
+							return;
 						}
 					}
-					triangleHandle.dirty = false;
 				}
 			}
 		}
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			var dirtyAddresses = vertexUpdateSystem?.GetDirtyAddresses();
-			if (dirtyAddresses == null || dirtyAddresses.Count == 0) return inputDeps;
+			var dirtyVertexIDs = vertexUpdateSystem?.GetDirtyVertexIDs();
+			if (dirtyVertexIDs == null || dirtyVertexIDs.Count == 0) return inputDeps;
 
 			#region Vertices
-			NativeArray<VertexAddress> dirtyAddressArrayVert = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<int> dirtyVertexIDArrayVert = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyVertexHandlesJob = new DirtyVertexHandlesJob()
 			{
-				dirtyAddresses = dirtyAddressArrayVert
+				dirtyVertexIDs = dirtyVertexIDArrayVert
 			};
 			inputDeps = dirtyVertexHandlesJob.Schedule(this, inputDeps);
 			#endregion
 
 
 			#region Edges
-			NativeArray<VertexAddress> dirtyAddressArrayEdge = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<int> dirtyVertexIDArrayEdge = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyEdgeHandlesJob = new DirtyEdgeHandlesJob()
 			{
-				dirtyAdresses = dirtyAddressArrayEdge
+				dirtyVertexIDs = dirtyVertexIDArrayEdge
 			};
 			inputDeps = dirtyEdgeHandlesJob.Schedule(this, inputDeps);
 			#endregion
 
 
 			#region Triangles
-			NativeArray<VertexAddress> dirtyAddressArrayTri = new NativeArray<VertexAddress>(dirtyAddresses.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<int> dirtyVertexIDArrayTri = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyTriangleHandlesJob = new DirtyTriangleHandlesJob()
 			{
-				dirtyIndices = dirtyAddressArrayTri
+				dirtyVertexIDs = dirtyVertexIDArrayTri
 			};
 			inputDeps = dirtyTriangleHandlesJob.Schedule(this, inputDeps);
 			#endregion

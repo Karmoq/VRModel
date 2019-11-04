@@ -25,7 +25,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<MeshVertexPosition> dirtyPositions;
+			public NativeArray<VertexIDPosition> dirtyPositions;
 			public bool forceUpdate;
 
 			public void Execute(ref TriangleHandleData triangleData)
@@ -40,31 +40,28 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					for (int i = 0; i < dirtyPositions.Length; i++)
 					{
-						var vertexPosition = dirtyPositions[i];
+						var vertex = dirtyPositions[i];
 
-						if (vertexPosition.address.meshID == triangleData.meshID)
+						if (triangleData.vertexA == vertex.vertexID)
 						{
-							if (triangleData.indexA == vertexPosition.address.vertexIndex)
-							{
-								triangleData.positionA = vertexPosition.globalPosition;
-								updatedA = true;
-							}
-							else if (triangleData.indexB == vertexPosition.address.vertexIndex)
-							{
-								triangleData.positionB = vertexPosition.globalPosition;
-								updatedB = true;
-							}
-							else if (triangleData.indexC == vertexPosition.address.vertexIndex)
-							{
-								triangleData.positionC = vertexPosition.globalPosition;
-								updatedC = true;
-							}
+							triangleData.positionA = vertex.globalPosition;
+							updatedA = true;
+						}
+						else if (triangleData.vertexB == vertex.vertexID)
+						{
+							triangleData.positionB = vertex.globalPosition;
+							updatedB = true;
+						}
+						else if (triangleData.vertexC == vertex.vertexID)
+						{
+							triangleData.positionC = vertex.globalPosition;
+							updatedC = true;
+						}
 
-							// Check for early exit
-							if (updatedA && updatedB && updatedC)
-							{
-								return;
-							}
+						// Check for early exit
+						if (updatedA && updatedB && updatedC)
+						{
+							return;
 						}
 					}
 				}
@@ -143,21 +140,21 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			// if (Handles.mode != HandleMode.Triangles) return inputDeps;
 
 			#region Update Positions
-			MeshVertexPosition[] meshVertexPositions;
+			VertexIDPosition[] meshVertexPositions;
 			if (refreshAll)
 			{
-				meshVertexPositions = MeshController.GetMeshVertexPositions().ToArray();
+				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
 			}
 			else
 			{
-				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertices().ToArray();
+				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
 			}
 
-			NativeArray<MeshVertexPosition> meshVertexPositionArray = new NativeArray<MeshVertexPosition>(meshVertexPositions, Allocator.TempJob);
+			NativeArray<VertexIDPosition> vertexIDPositionArray = new NativeArray<VertexIDPosition>(meshVertexPositions, Allocator.TempJob);
 			UpdatePositionsJob positionsJob = new UpdatePositionsJob()
 			{
 				forceUpdate = refreshAll,
-				dirtyPositions = meshVertexPositionArray
+				dirtyPositions = vertexIDPositionArray
 			};
 			inputDeps = positionsJob.Schedule(this, inputDeps);
 			#endregion

@@ -2,28 +2,27 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
-
+using UnityEngine;
 
 namespace KAR.VRModel.Core.Meshes
 {
 	public class VertexUpdateSystem : JobComponentSystem
 	{
-
 		#region DOTS
 		public struct UpdatePositionJob : IJobForEach<VertexData>
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<MeshVertexPosition> dirtyPositions;
+			public NativeArray<VertexIDPosition> dirtyIDPositions;
 			public void Execute(ref VertexData vertexData)
 			{
-				for (int i = 0; i < dirtyPositions.Length; i++)
+				for (int i = 0; i < dirtyIDPositions.Length; i++)
 				{
-					MeshVertexPosition position = dirtyPositions[i];
+					var dirtyIDPosition = dirtyIDPositions[i];
 
-					if (position.address == vertexData.address)
+					if (dirtyIDPosition.vertexID == vertexData.vertexID)
 					{
-						vertexData.globalPosition = position.globalPosition;
+						vertexData.globalPosition = dirtyIDPosition.globalPosition;
 						vertexData.dirty = true;
 						return; // We can exit here because the address was already found and there should be no duplicates
 					}
@@ -31,13 +30,12 @@ namespace KAR.VRModel.Core.Meshes
 			}
 		}
 
-
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			NativeArray<MeshVertexPosition> positions = new NativeArray<MeshVertexPosition>(positionCache.ToArray(), Allocator.TempJob);
+			NativeArray<VertexIDPosition> positions = new NativeArray<VertexIDPosition>(dirtyPositionCache.ToArray(), Allocator.TempJob);
 			UpdatePositionJob positionJob = new UpdatePositionJob()
 			{
-				dirtyPositions = positions
+				dirtyIDPositions = positions
 			};
 			var positionJobHandle = positionJob.Schedule(this, inputDeps);
 			return positionJobHandle;
@@ -45,44 +43,216 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 
+		#region Utility Functions
+		public static VertexData GetVertexDataFromVertexAddress(VertexAddress address)
+		{
+			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement));
+			if (entityQuery == null) return VertexData.Null;
+
+			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexData> vertexDataArray = entityQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
+			for (int i = 0; i < entityArray.Length; i++)
+			{
+				Entity entity = entityArray[i];
+				VertexData vertexData = vertexDataArray[i];
+				if (vertexData.meshID == address.meshID)
+				{
+					var addressBuffer = World.Active.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+					foreach (var entry in addressBuffer)
+					{
+						if (entry.address == address)
+						{
+							entityArray.Dispose(); // Dispose here because we want to exit early
+							vertexDataArray.Dispose();
+							return vertexData;
+						}
+					}
+				}
+			}
+
+			entityArray.Dispose();
+			vertexDataArray.Dispose();
+			return VertexData.Null;
+		}
+
+		// TODO: Convert into a job to profit from Burst
+		public static int GetVertexIDFromVertexAddress(VertexAddress address)
+		{
+			var vertexData = GetVertexDataFromVertexAddress(address);
+			if (vertexData != VertexData.Null)
+			{
+				return vertexData.vertexID;
+			}
+			return -1;
+		}
+
+		public static Vector3 GetVertexPositionFromVertexAddress(VertexAddress address)
+		{
+			var vertexData = GetVertexDataFromVertexAddress(address);
+			if (vertexData != VertexData.Null)
+			{
+				return vertexData.globalPosition;
+			}
+			return Vector3.zero;
+		}
+
+		public static VertexData GetVertexDataFromVertexID(int vertexID)
+		{
+			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement));
+			if (entityQuery == null) return VertexData.Null;
+
+			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexData> vertexDataArray = entityQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
+			for (int i = 0; i < entityArray.Length; i++)
+			{
+				Entity entity = entityArray[i];
+				VertexData vertexData = vertexDataArray[i];
+				if (vertexData.vertexID == vertexID)
+				{
+					entityArray.Dispose();
+					vertexDataArray.Dispose();
+					return vertexData;
+				}
+			}
+			entityArray.Dispose();
+			vertexDataArray.Dispose();
+			return VertexData.Null;
+		}
+
+		public static Vector3 GetVertexPositionFromVertexID(int vertexID)
+		{
+			var vertexData = GetVertexDataFromVertexID(vertexID);
+			if (vertexData != VertexData.Null)
+			{
+				return vertexData.globalPosition;
+			}
+			return Vector3.zero;
+		}
+		#endregion
+
 		#region Position Caches
-		/// <summary> The cache of all the dirty vertices (Gets cleared in MeshUpdateSystem) </summary>
-		private List<MeshVertexPosition> positionCache = new List<MeshVertexPosition>();
+		/// <summary> The cache of all the dirty vertex positions (Gets cleared in MeshUpdateSystem) </summary>
+		private List<VertexIDPosition> dirtyPositionCache = new List<VertexIDPosition>();
 
 		/// <summary> The cache of all addresses of dirty vertices (Gets cleared in MeshUpdateSystem) </summary>
-		private List<VertexAddress> addressCache = new List<VertexAddress>();
+		private List<int> dirtyIDCache = new List<int>();
 
 		/// <summary> Adds a position to the positionCache and the addresscache </summary>
-		public void SetVertexPositions(params MeshVertexPosition[] meshVertexPositions)
+		public void SetVertexPositions(params VertexIDPosition[] changedVertexPositions)
 		{
-			foreach (var position in meshVertexPositions)
+			foreach (var changedVertexPosition in changedVertexPositions)
 			{
-				if (!addressCache.Contains(position.address)) // Check so there are no duplicates to prevent jittering
+				if (!dirtyIDCache.Contains(changedVertexPosition.vertexID)) // Check so there are no duplicates to prevent jittering
 				{
-					addressCache.Add(position.address);
-					positionCache.Add(position);
+					dirtyIDCache.Add(changedVertexPosition.vertexID);
+					dirtyPositionCache.Add(changedVertexPosition);
 				}
 			}
 		}
 
 		/// <summary> Returns the addresses of all dirty Vertices </summary>
-		public List<VertexAddress> GetDirtyAddresses()
+		public List<int> GetDirtyVertexIDs()
 		{
-			return addressCache;
+			return dirtyIDCache;
 		}
 
-		/// <summary> Returns all dirty MeshVertexPositions </summary>
-		public List<MeshVertexPosition> GetDirtyVertices()
+		/// <summary> Returns all dirty vertex positions </summary>
+		public List<VertexIDPosition> GetDirtyVertexPositions()
 		{
-			return positionCache;
+			return dirtyPositionCache;
 		}
 
-		/// <summary> Clears the positionCache and the addressCache </summary>
+		/// <summary> Returns all vertex positions </summary>
+		public List<VertexIDPosition> GetAllVertexPositions()
+		{
+			List<VertexIDPosition> result = new List<VertexIDPosition>();
+			var vertexDataArray = EntityManager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement)).ToComponentDataArray<VertexData>(Allocator.TempJob);
+			foreach (var vertexData in vertexDataArray)
+			{
+				result.Add(new VertexIDPosition()
+				{
+					vertexID = vertexData.vertexID,
+					globalPosition = vertexData.globalPosition
+				});
+			}
+			vertexDataArray.Dispose();
+			return result;
+		}
+
+		/// <summary> Clears the position cache the dirtyIDCache </summary>
 		public void ClearCache()
 		{
-			positionCache.Clear();
-			addressCache.Clear();
+			dirtyPositionCache.Clear();
+			dirtyIDCache.Clear();
 		}
 		#endregion
+
+
+		#region Load
+		private static int nextVertexID = 1;
+		public static int GetNextVertexID() => nextVertexID++;
+		public static void LoadVertices(MeshController meshController)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Vector3[] vertices = meshController.GetMesh().vertices;
+
+			// The vertices sorted in position groups
+			Dictionary<Vector3, List<int>> vertexGroups = new Dictionary<Vector3, List<int>>();
+
+			#region Pregrouping
+			for (int i = 0; i < vertices.Length; i++)
+			{
+				Vector3 position = meshController.transform.localToWorldMatrix.MultiplyPoint(vertices[i]);
+				if (vertexGroups.ContainsKey(position))
+				{
+					vertexGroups[position].Add(i);
+				}
+				else
+				{
+					vertexGroups.Add(position, new List<int> { i });
+				}
+			}
+			#endregion
+
+
+			#region Prefab Entity
+			Entity prefabEntity = manager.CreateEntity();
+			manager.AddComponentData<VertexData>(prefabEntity, new VertexData());
+			manager.AddBuffer<VertexAddressBufferElement>(prefabEntity);
+			#endregion
+
+
+			NativeArray<Entity> entities = new NativeArray<Entity>(vertexGroups.Count, Allocator.Temp);
+			manager.Instantiate(prefabEntity, entities);
+
+			int e = 0;
+			foreach (var group in vertexGroups)
+			{
+				Entity entity = entities[e];
+
+				manager.SetComponentData<VertexData>(entity, new VertexData()
+				{
+					vertexID = GetNextVertexID(),
+					meshID = meshController.meshID,
+					globalPosition = group.Key
+				});
+
+				var indexBuffer = manager.GetBuffer<VertexAddressBufferElement>(entity);
+				foreach (int index in group.Value)
+				{
+					indexBuffer.Add(new VertexAddress(meshController.meshID, index));
+				}
+
+				manager.SetName(entity, "VertexData [" + e + "]");
+				e++;
+			}
+			entities.Dispose();
+
+			manager.DestroyEntity(prefabEntity);
+			Debug.Log("Loaded " + vertexGroups.Count + " VertexGroups for Mesh " + meshController.meshID);
+		}
+		#endregion
+
 	}
 }

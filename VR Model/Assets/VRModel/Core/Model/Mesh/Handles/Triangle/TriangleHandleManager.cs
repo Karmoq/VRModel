@@ -23,6 +23,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override void Load(Mesh mesh)
 		{
+			var manager = World.Active.EntityManager;
+
 			GameObject trianglePrefab = Resources.Load<GameObject>("TriangleHandle");
 			if (trianglePrefab == null) return;
 
@@ -31,6 +33,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			Vector3[] vertices = mesh.vertices;
 			int[] triangles = mesh.triangles;
 
+			#region Entity Creation
 			NativeArray<Entity> entities = new NativeArray<Entity>((int)(triangles.Length / 3), Allocator.Temp);
 			manager.Instantiate(prefabEntity, entities);
 
@@ -39,32 +42,30 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				int entityIndex = (int)(i / 3);
 				Entity entity = entities[entityIndex];
 
-				int indA = triangles[i];
-				int indB = triangles[i + 1];
-				int indC = triangles[i + 2];
+				VertexAddress addressA = new VertexAddress(meshController.meshID, triangles[i]);
+				VertexAddress addressB = new VertexAddress(meshController.meshID, triangles[i + 1]);
+				VertexAddress addressC = new VertexAddress(meshController.meshID, triangles[i + 2]);
 
-				float3 posA = transform.localToWorldMatrix.MultiplyPoint(vertices[indA]);
-				float3 posB = transform.localToWorldMatrix.MultiplyPoint(vertices[indB]);
-				float3 posC = transform.localToWorldMatrix.MultiplyPoint(vertices[indC]);
+				int vertexA = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressA);
+				int vertexB = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressB);
+				int vertexC = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressC);
 
 				manager.SetComponentData(entity, new TriangleHandleData()
 				{
 					dirty = true,
-					meshID = meshController.meshID,
-					indexA = indA,
-					positionA = posA,
-					indexB = indB,
-					positionB = posB,
-					indexC = indC,
-					positionC = posC
+					vertexA = vertexA,
+					vertexB = vertexB,
+					vertexC = vertexC,
 				});
 
-				manager.SetName(entity, "TriangleHandle " + indA + "," + indB + "," + indC);
+				manager.SetName(entity, "TriangleHandle " + vertexA + "," + vertexB + "," + vertexC);
 			}
 
 			entities.Dispose();
-
 			manager.DestroyEntity(prefabEntity);
+			#endregion
+
+			TriangleHandleUpdateSystem.RefreshAll();
 			loaded = true;
 		}
 	}

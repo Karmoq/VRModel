@@ -3,6 +3,7 @@ using Unity.Entities;
 using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Transforms;
+using System.Collections.Generic;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
@@ -22,74 +23,100 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected override void Load(Mesh mesh)
 		{
-
 			GameObject edgePrefab = Resources.Load<GameObject>("EdgeHandle");
-			if (edgePrefab != null)
+			if (edgePrefab == null) return;
+
+			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgePrefab, World.Active);
+
+			Vector3[] vertices = mesh.vertices;
+			int[] triangles = mesh.triangles;
+
+			List<Edge> edges = new List<Edge>();
+			#region Preparation
+			for (int i = 0; i < triangles.Length; i += 3)
 			{
-				Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgePrefab, World.Active);
+				VertexAddress addressA = new VertexAddress(meshController.meshID, triangles[i]);
+				VertexAddress addressB = new VertexAddress(meshController.meshID, triangles[i + 1]);
+				VertexAddress addressC = new VertexAddress(meshController.meshID, triangles[i + 2]);
 
-				Vector3[] vertices = mesh.vertices;
-				int[] triangles = mesh.triangles;
+				int vertexA = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressA);
+				int vertexB = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressB);
+				int vertexC = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressC);
 
-				NativeArray<Entity> entities = new NativeArray<Entity>(triangles.Length, Allocator.Temp);
-				manager.Instantiate(prefabEntity, entities);
+				Edge edgeA = new Edge(vertexA, vertexB);
+				Edge edgeB = new Edge(vertexB, vertexC);
+				Edge edgeC = new Edge(vertexC, vertexA);
 
-				for (int i = 0; i < triangles.Length; i += 3)
+				bool createEdgeA = true;
+				bool createEdgeB = true;
+				bool createEdgeC = true;
+
+				// Check for duplicates
+				foreach (var edge in edges)
 				{
-					int indA = triangles[i];
-					int indB = triangles[i + 1];
-					int indC = triangles[i + 2];
-
-					float3 posA = vertices[indA] + transform.position;
-					float3 posB = vertices[indB] + transform.position;
-					float3 posC = vertices[indC] + transform.position;
-
-					Entity entityAB = entities[i];
-					Entity entityBC = entities[i + 1];
-					Entity entityCA = entities[i + 2];
-
-					manager.SetComponentData(entityAB, new EdgeHandleData()
+					if (edge.Equals(edgeA)) createEdgeA = false;
+					if (edge.Equals(edgeB)) createEdgeB = false;
+					if (edge.Equals(edgeC)) createEdgeC = false;
+					if (!createEdgeA && !createEdgeB && !createEdgeC)
 					{
-						dirty = true,
-						meshID = meshController.meshID,
-						indexA = indA,
-						positionA = posA,
-						indexB = indB,
-						positionB = posB
-					});
-
-					manager.SetComponentData(entityBC, new EdgeHandleData()
-					{
-						dirty = true,
-						meshID = meshController.meshID,
-						indexA = indB,
-						positionA = posB,
-						indexB = indC,
-						positionB = posC
-					});
-
-					manager.SetComponentData(entityCA, new EdgeHandleData()
-					{
-						dirty = true,
-						meshID = meshController.meshID,
-						indexA = indC,
-						positionA = posC,
-						indexB = indA,
-						positionB = posA
-					});
-
-					manager.AddComponentData<NonUniformScale>(entityAB, new NonUniformScale());
-					manager.AddComponentData<NonUniformScale>(entityBC, new NonUniformScale());
-					manager.AddComponentData<NonUniformScale>(entityCA, new NonUniformScale());
-
-					manager.SetName(entityAB, "EdgeHandle " + indA + "," + indB);
-					manager.SetName(entityBC, "EdgeHandle " + indB + "," + indC);
-					manager.SetName(entityCA, "EdgeHandle " + indC + "," + indA);
+						break;
+					}
 				}
-				entities.Dispose();
 
-				manager.DestroyEntity(prefabEntity);
-				loaded = true;
+				if (createEdgeA) edges.Add(edgeA);
+				if (createEdgeB) edges.Add(edgeB);
+				if (createEdgeC) edges.Add(edgeC);
+
+			}
+			#endregion
+
+			Debug.Log(edges.Count + " Edges that should be created after the duplicate check");
+
+			#region Entity Creation
+			NativeArray<Entity> entities = new NativeArray<Entity>(edges.Count, Allocator.Temp);
+			manager.Instantiate(prefabEntity, entities);
+
+			for (int i = 0; i < edges.Count; i++)
+			{
+				Entity entity = entities[i];
+				Edge edge = edges[i];
+
+
+				manager.SetComponentData(entity, new EdgeHandleData()
+				{
+					dirty = true,
+					vertexA = edge.vertexA,
+					vertexB = edge.vertexB,
+				});
+
+				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
+
+				manager.SetName(entity, "EdgeHandle [" + edge.vertexA + "," + edge.vertexB + "]");
+			}
+			entities.Dispose();
+
+			manager.DestroyEntity(prefabEntity);
+			#endregion
+
+			EdgeHandleUpdateSystem.RefreshAll();
+			loaded = true;
+		}
+
+		private struct Edge
+		{
+			public int vertexA;
+			public int vertexB;
+
+			public Edge(int vertexA, int vertexB)
+			{
+				this.vertexA = vertexA;
+				this.vertexB = vertexB;
+			}
+
+			public bool Equals(Edge other)
+			{
+				return (vertexA == other.vertexA && vertexB == other.vertexB)
+				|| (vertexA == other.vertexB && vertexB == other.vertexA);
 			}
 		}
 	}
