@@ -16,11 +16,18 @@ namespace KAR.VRModel.Core.Meshes
 	{
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
+		private static bool verticesDirty = false;
+		public static void SetVerticesDirty() => verticesDirty = true;
+		private static bool trianglesDirty = false;
+		public static void SetTrianglesDirty() => trianglesDirty = true;
+
 		private NativeMultiHashMap<int, VertexPosition> vertexMap;
 		private NativeHashMap<int, int> dirtyMeshesVertices;
 
 		private NativeMultiHashMap<int, Triangle> triangleMap;
 		private NativeHashMap<int, int> dirtyMeshesTriangles;
+
+
 		protected override void OnCreate()
 		{
 			vertexMap = new NativeMultiHashMap<int, VertexPosition>(10 * 8128, Allocator.Persistent);
@@ -92,45 +99,55 @@ namespace KAR.VRModel.Core.Meshes
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			vertexMap.Clear();
-			dirtyMeshesVertices.Clear();
-
-			triangleMap.Clear();
-			dirtyMeshesTriangles.Clear();
-
 			#region Update Vertices
-			JobHandle vertexJob = new UpdateVertexJob()
+			if (verticesDirty)
 			{
-				results = vertexMap.AsParallelWriter(),
-				dirtyMeshes = dirtyMeshesVertices.AsParallelWriter(),
-				indexBufferFromEntity = GetBufferFromEntity<VertexAddressBufferElement>()
-			}.Schedule(this, inputDeps);
+				JobHandle vertexJob = new UpdateVertexJob()
+				{
+					results = vertexMap.AsParallelWriter(),
+					dirtyMeshes = dirtyMeshesVertices.AsParallelWriter(),
+					indexBufferFromEntity = GetBufferFromEntity<VertexAddressBufferElement>()
+				}.Schedule(this, inputDeps);
+				vertexJob.Complete();
 
-			JobHandle triangleJob = new UpdateTriangleJob()
-			{
-				results = triangleMap.AsParallelWriter(),
-				dirtyMeshes = dirtyMeshesTriangles.AsParallelWriter()
-			}.Schedule(this, inputDeps);
+				UpdateVertices();
 
+				dirtyMeshesVertices.Clear();
+				vertexMap.Clear();
 
-			vertexJob.Complete();
-			triangleJob.Complete();
+				inputDeps = vertexJob;
+			}
 			#endregion
 
-			UpdateVertices();
-			UpdateTriangles();
+			#region Update Triangles
+			if (trianglesDirty)
+			{
+				JobHandle triangleJob = new UpdateTriangleJob()
+				{
+					results = triangleMap.AsParallelWriter(),
+					dirtyMeshes = dirtyMeshesTriangles.AsParallelWriter()
+				}.Schedule(this, inputDeps);
+				triangleJob.Complete();
+				UpdateTriangles();
+
+				dirtyMeshesTriangles.Clear();
+				triangleMap.Clear();
+
+				inputDeps = triangleJob;
+			}
+			#endregion
+
+
 
 			vertexUpdateSystem.ClearCache();
-			return JobHandle.CombineDependencies(vertexJob, triangleJob);
+			return inputDeps;
 		}
-
-
 
 		#region Vertices
 		private void UpdateVertices()
 		{
 			var dirtyMeshIDs = dirtyMeshesVertices.GetKeyArray(Allocator.TempJob);
-
+			Debug.Log(dirtyMeshIDs.Length);
 			foreach (var key in dirtyMeshIDs)
 			{
 				int meshID = key;
@@ -154,8 +171,7 @@ namespace KAR.VRModel.Core.Meshes
 			}
 			dirtyMeshIDs.Dispose();
 
-			dirtyMeshesVertices.Clear();
-			vertexMap.Clear();
+			verticesDirty = false;
 		}
 
 		public struct VertexPosition
@@ -194,6 +210,8 @@ namespace KAR.VRModel.Core.Meshes
 			}
 
 			dirtyMeshIDs.Dispose();
+
+			trianglesDirty = false;
 		}
 
 		public struct Triangle

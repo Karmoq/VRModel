@@ -178,6 +178,8 @@ namespace KAR.VRModel.Core.Meshes
 					dirtyPositionCache.Add(changedVertexPosition);
 				}
 			}
+
+			MeshUpdateSystem.SetVerticesDirty();
 		}
 
 		/// <summary> Returns the addresses of all dirty Vertices </summary>
