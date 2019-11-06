@@ -2,26 +2,19 @@
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
-using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using Unity.Physics;
 using UnityEngine;
 
-namespace KAR.VRModel.Tools
+namespace KAR.VRModel.Tools.Meshes
 {
 
 	/// <summary> Moves handles in a zone, depending on the mode </summary>
 	public class MoveTool : MeshTool
 	{
 		public MoveAction currentAction;
-		public new UnityEngine.Collider collider;
-		public EntityManager manager => World.Active.EntityManager;
 
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
-
-		/// <summary> Depending on the HandleMode, this list contains all handles that are in the zone. It gets only updated while the tool is inactive, as the list should not change while the tool is active. </summary>
-		public List<Entity> selectedEntities = new List<Entity>();
 
 		private Vector3 positionLastFrame; // The position of the tool last frame
 
@@ -71,51 +64,15 @@ namespace KAR.VRModel.Tools
 				foreach (var entity in selectedEntities)
 				{
 					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexA, globalPosition = data.positionA + delta });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexB, globalPosition = data.positionB + delta });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexC, globalPosition = data.positionC + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = data.positionA + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = data.positionB + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = data.positionC + delta });
 				}
 			}
 
 			vertexUpdateSystem?.SetVertexPositions(positions.ToArray());
 		}
 
-		private void UpdateHovered()
-		{
-			// This is using two lists that are compared to each other to prevent a huge amount of data accessing on the entities (only changing entities get updated)
-			// TODO: Check if this is actually more performant
-
-			var lastFrameEntities = new List<Entity>(selectedEntities); // all entities that were in the collider last frame
-			selectedEntities = GetEntitiesInCollider(); // Update the entities that are hovered this frame
-
-			// Step 1: Find the common entities
-			foreach (var entity in selectedEntities)
-			{
-				if (lastFrameEntities.Contains(entity))
-				{
-					lastFrameEntities.Remove(entity); // Remove the entity from the lastFrameEntities so they are not iterated in the next step and the data does not need to be accessed
-				}
-				else
-				{
-					// If the entity was not selected last frame, we need to update the state to hovered (since it is probably None or Selected)
-					manager.SetComponentData(entity, new SelectableData()
-					{
-						state = SelectState.Hovered
-					});
-				}
-			}
-
-			// Step 2: Clean up and reset the state on the uncommon entities between the lists
-			foreach (var entity in lastFrameEntities)
-			{
-				// Reset the entity to be not hovered anymore
-				manager.SetComponentData(entity, new SelectableData()
-				{
-					state = SelectState.None
-				});
-			}
-
-		}
 		#region Action
 		protected override void OnBeginAction()
 		{
@@ -240,140 +197,6 @@ namespace KAR.VRModel.Tools
 
 			selectedEntities.Clear(); // Clear selectedEntities so that they get refreshed next frame
 		}
-		#endregion
-
-		#region Physics
-		#region Collider Cast (ECS)
-		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
-		public float maxRange = 1; // The maximum range for the distance measuring
-		public unsafe List<Entity> GetEntitiesInCollider()
-		{
-
-			List<Entity> result = new List<Entity>();
-
-			var physicsWorldSystem = World.Active.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
-			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
-
-			ecsCollider = CreateCollider();
-
-			ColliderDistanceInput input = new ColliderDistanceInput()
-			{
-				Collider = (Unity.Physics.Collider*)ecsCollider.GetUnsafePtr(),
-				MaxDistance = maxRange,
-				Transform = new RigidTransform(transform.rotation, transform.position)
-			};
-
-			NativeList<DistanceHit> hitInfos = new NativeList<DistanceHit>(Allocator.Temp);
-
-			physicsWorldSystem.PhysicsWorld.CalculateDistance(input, ref hitInfos);
-
-			foreach (var hitInfo in hitInfos.ToArray())
-			{
-				if (hitInfo.Distance <= 0)
-				{
-					Entity entity = physicsWorldSystem.PhysicsWorld.Bodies[hitInfo.RigidBodyIndex].Entity;
-
-					if (Handles.mode == HandleMode.Vertices && manager.HasComponent<VertexHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Edges && manager.HasComponent<EdgeHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Triangles && manager.HasComponent<TriangleHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-				}
-			}
-
-
-			hitInfos.Dispose();
-			return result;
-		}
-
-		[System.Flags]
-		private enum CollisionMask
-		{
-			Vertices = 1, // 0000 0001
-			Edges = 2, // 0000 0010
-			Triangles = 4, // 0000 0100
-			Quads = 8 // 0000 1000
-		}
-
-		private BlobAssetReference<Unity.Physics.Collider> CreateCollider()
-		{
-			BlobAssetReference<Unity.Physics.Collider> result;
-
-			CollisionMask collisionMask;
-			switch (Handles.mode)
-			{
-				case HandleMode.Vertices:
-					collisionMask = CollisionMask.Vertices;
-					break;
-				case HandleMode.Edges:
-					collisionMask = CollisionMask.Edges;
-					break;
-				case HandleMode.Triangles:
-					collisionMask = CollisionMask.Triangles;
-					break;
-				default:
-					collisionMask = CollisionMask.Vertices;
-					break;
-			}
-
-			CollisionFilter filter = new CollisionFilter()
-			{
-				BelongsTo = 64u,
-				CollidesWith = (uint)collisionMask,
-				GroupIndex = 0
-			};
-
-			if (collider is UnityEngine.MeshCollider)
-			{
-				var meshCollider = collider as UnityEngine.MeshCollider;
-				var vertices = meshCollider.sharedMesh.vertices;
-				var triangles = meshCollider.sharedMesh.triangles;
-
-				NativeArray<float3> vertexArray = new NativeArray<float3>(vertices.Length, Allocator.Temp);
-				for (int i = 0; i < meshCollider.sharedMesh.vertices.Length; i++)
-				{
-					Vector3 vertex = (Vector3)meshCollider.sharedMesh.vertices[i];
-					vertexArray[i] = vertex;
-				}
-
-				NativeArray<int> triangleArray = new NativeArray<int>(triangles, Allocator.Temp);
-
-				result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
-
-				vertexArray.Dispose();
-				triangleArray.Dispose();
-
-				float3 extents = result.Value.CalculateAabb().Extents;
-				maxRange = Mathf.Max(extents.x, extents.y, extents.z);
-			}
-			else if (collider is UnityEngine.SphereCollider)
-			{
-				var sphereCollider = collider as UnityEngine.SphereCollider;
-
-				SphereGeometry sphereGeometry = new SphereGeometry()
-				{
-					Center = sphereCollider.center,
-					Radius = sphereCollider.radius * transform.localScale.y
-				};
-				result = Unity.Physics.SphereCollider.Create(sphereGeometry, filter);
-				maxRange = sphereGeometry.Radius * 1.05f;
-			}
-			else
-			{
-				Debug.LogError("Collider type not designated");
-			}
-
-			return result;
-		}
-		#endregion
-
 		#endregion
 	}
 }

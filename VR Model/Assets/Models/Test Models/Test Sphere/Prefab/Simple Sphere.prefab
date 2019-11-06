@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &2732784374720651872
+--- !u!1001 &2216854093616267846
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -20,12 +20,12 @@ PrefabInstance:
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.35
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9139984148119263112, guid: 2da02368a6f21844184746aabf920c02,
         type: 3}
@@ -71,6 +71,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: e4c552029f6c05d42ac2afb07fec7254, type: 2}
+      objectReference: {fileID: 4300000, guid: 19ea912cc253b4f4a92f8b1cc3c6393c, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2da02368a6f21844184746aabf920c02, type: 3}

@@ -1,46 +1,214 @@
-﻿using KAR.VRModel.Core.Meshes.Handles;
+﻿using System.Collections.Generic;
+using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
+using Unity.Jobs;
+using Unity.Collections;
 using UnityEngine;
-
+using Unity.Burst;
+using System.Linq;
 
 namespace KAR.VRModel.Core.Meshes
 {
 	/// Sends the new positions of the vertices to the meshcontroller of the mesh
 	/// Synchronizes the translation component position with the vertexData position
 	[UpdateAfter(typeof(HandleUpdateGroup))]
-	public class MeshUpdateSystem : ComponentSystem
+	public class MeshUpdateSystem : JobComponentSystem
 	{
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
-		private void UpdateTranslationToPosition()
+		private NativeMultiHashMap<int, VertexPosition> vertexMap;
+		private NativeHashMap<int, int> dirtyMeshesVertices;
+
+		private NativeMultiHashMap<int, Triangle> triangleMap;
+		private NativeHashMap<int, int> dirtyMeshesTriangles;
+		protected override void OnCreate()
 		{
-			Entities.WithAll<VertexData, VertexAddressBufferElement>().ForEach((Entity entity, ref VertexData vertexData) =>
+			vertexMap = new NativeMultiHashMap<int, VertexPosition>(10 * 8128, Allocator.Persistent);
+			dirtyMeshesVertices = new NativeHashMap<int, int>(10, Allocator.Persistent);
+
+			triangleMap = new NativeMultiHashMap<int, Triangle>(10 * 8128, Allocator.Persistent);
+			dirtyMeshesTriangles = new NativeHashMap<int, int>(10, Allocator.Persistent);
+		}
+
+		protected override void OnDestroy()
+		{
+			if (vertexMap.IsCreated) vertexMap.Dispose();
+			if (dirtyMeshesVertices.IsCreated) dirtyMeshesVertices.Dispose();
+
+			if (triangleMap.IsCreated) triangleMap.Dispose();
+			if (dirtyMeshesTriangles.IsCreated) dirtyMeshesTriangles.Dispose();
+		}
+
+		[BurstCompile]
+		public struct UpdateVertexJob : IJobForEachWithEntity<VertexData>
+		{
+			[ReadOnly]
+			public BufferFromEntity<VertexAddressBufferElement> indexBufferFromEntity;
+
+			public NativeHashMap<int, int>.ParallelWriter dirtyMeshes; // this is only a hashmap because we need the parallel writing, i have not found any other way to allow parallel writing
+			public NativeMultiHashMap<int, VertexPosition>.ParallelWriter results; // meshID - vertexIDs
+
+			// public NativeMultiHashMap<int, VertexPosition> results; // meshID - vertexIDs
+			public void Execute(Entity entity, int index, ref VertexData vertexData)
 			{
 				if (vertexData.dirty)
 				{
-					MeshController meshController = MeshController.GetMeshController(vertexData.meshID);
-					if (meshController == null)
-					{
-						Debug.LogError("Mesh Controller not found at " + vertexData.meshID);
-					}
-					else
-					{
-						var buffer = EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
-						foreach (var vertexIndex in buffer)
-						{
-							meshController.SetVertex(vertexIndex.address.vertexIndex, vertexData.globalPosition);
-						}
-						vertexData.dirty = false;
-						EntityManager.SetComponentData(entity, vertexData);
-					}
+					dirtyMeshes.TryAdd(vertexData.meshID, 0);
 				}
-			});
+
+				DynamicBuffer<VertexAddressBufferElement> indexBuffer = indexBufferFromEntity[entity];
+				for (int i = 0; i < indexBuffer.Length; i++)
+				{
+					results.Add(vertexData.meshID,
+					new VertexPosition(
+						indexBuffer[i].address.vertexIndex,
+						vertexData.globalPosition
+					));
+				}
+				vertexData.dirty = false;
+			}
 		}
 
-		protected override void OnUpdate()
+		[BurstCompile]
+		public struct UpdateTriangleJob : IJobForEachWithEntity<TriangleHandleData>
 		{
-			UpdateTranslationToPosition();
-			vertexUpdateSystem.ClearCache();
+			public NativeHashMap<int, int>.ParallelWriter dirtyMeshes; // look at updatevertexjob to see why a hashmap im too lazy to copy paste
+			public NativeMultiHashMap<int, Triangle>.ParallelWriter results; // meshID - Triangle
+			public void Execute(Entity entity, int index, ref TriangleHandleData triangleData)
+			{
+				if (triangleData.indicesDirty)
+				{
+					dirtyMeshes.TryAdd(triangleData.meshID, 0);
+				}
+
+				results.Add(triangleData.meshID, new Triangle(
+					triangleData.vertexIndexA,
+					triangleData.vertexIndexB,
+					triangleData.vertexIndexC
+				));
+			}
 		}
+
+
+		protected override JobHandle OnUpdate(JobHandle inputDeps)
+		{
+			vertexMap.Clear();
+			dirtyMeshesVertices.Clear();
+
+			triangleMap.Clear();
+			dirtyMeshesTriangles.Clear();
+
+			#region Update Vertices
+			JobHandle vertexJob = new UpdateVertexJob()
+			{
+				results = vertexMap.AsParallelWriter(),
+				dirtyMeshes = dirtyMeshesVertices.AsParallelWriter(),
+				indexBufferFromEntity = GetBufferFromEntity<VertexAddressBufferElement>()
+			}.Schedule(this, inputDeps);
+
+			JobHandle triangleJob = new UpdateTriangleJob()
+			{
+				results = triangleMap.AsParallelWriter(),
+				dirtyMeshes = dirtyMeshesTriangles.AsParallelWriter()
+			}.Schedule(this, inputDeps);
+
+
+			vertexJob.Complete();
+			triangleJob.Complete();
+			#endregion
+
+			UpdateVertices();
+			UpdateTriangles();
+
+			vertexUpdateSystem.ClearCache();
+			return JobHandle.CombineDependencies(vertexJob, triangleJob);
+		}
+
+
+
+		#region Vertices
+		private void UpdateVertices()
+		{
+			var dirtyMeshIDs = dirtyMeshesVertices.GetKeyArray(Allocator.TempJob);
+
+			foreach (var key in dirtyMeshIDs)
+			{
+				int meshID = key;
+				MeshController meshController = MeshController.GetMeshController(meshID);
+
+				List<VertexPosition> vertexPositions = new List<VertexPosition>();
+
+				foreach (var position in vertexMap.GetValuesForKey(meshID))
+				{
+					vertexPositions.Add(position);
+				}
+
+
+				var sortedVertices = vertexPositions.OrderBy(x => x.index); // Sort the vertices after their indices
+
+				Mesh mesh = meshController.GetMesh(); // Get the mesh of the meshController
+
+				mesh.vertices = sortedVertices.Select(
+					x => meshController.transform.worldToLocalMatrix.MultiplyPoint(x.globalPosition)).ToArray();
+				// Convert the list of sorted VertexPositions to Vector3 and multply every item by the transform matrix
+			}
+			dirtyMeshIDs.Dispose();
+
+			dirtyMeshesVertices.Clear();
+			vertexMap.Clear();
+		}
+
+		public struct VertexPosition
+		{
+			public int index;
+			public Vector3 globalPosition;
+
+			public VertexPosition(int index, Vector3 globalPosition)
+			{
+				this.index = index;
+				this.globalPosition = globalPosition;
+			}
+		}
+		#endregion
+
+		#region Triangles
+		private void UpdateTriangles()
+		{
+			var dirtyMeshIDs = dirtyMeshesTriangles.GetKeyArray(Allocator.TempJob);
+
+			foreach (var key in dirtyMeshIDs)
+			{
+				int meshID = key;
+				MeshController meshController = MeshController.GetMeshController(meshID);
+
+				List<int> tris = new List<int>();
+				foreach (var triangle in triangleMap.GetValuesForKey(meshID))
+				{
+					tris.Add(triangle.indexA);
+					tris.Add(triangle.indexB);
+					tris.Add(triangle.indexC);
+				}
+
+				Mesh mesh = meshController.GetMesh();
+				mesh.triangles = tris.ToArray();
+			}
+
+			dirtyMeshIDs.Dispose();
+		}
+
+		public struct Triangle
+		{
+			public int indexA;
+			public int indexB;
+			public int indexC;
+
+			public Triangle(int indexA, int indexB, int indexC)
+			{
+				this.indexA = indexA;
+				this.indexB = indexB;
+				this.indexC = indexC;
+			}
+		}
+		#endregion
 	}
 }

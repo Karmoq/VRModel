@@ -22,7 +22,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public abstract void Enable();
 		public abstract void Disable();
 
-		protected abstract void Load(Mesh mesh);
+		protected abstract void Load(MeshController meshController);
 
 
 	}

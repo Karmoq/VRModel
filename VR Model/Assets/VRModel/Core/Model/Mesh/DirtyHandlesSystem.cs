@@ -81,17 +81,17 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			public NativeArray<int> dirtyVertexIDs;
 			public void Execute(ref TriangleHandleData triangleHandle)
 			{
-				if (!triangleHandle.dirty)
+				if (!triangleHandle.positionsDirty)
 				{
 					for (int i = 0; i < dirtyVertexIDs.Length; i++)
 					{
 						var dirtyVertexID = dirtyVertexIDs[i];
 
-						if (dirtyVertexID == triangleHandle.vertexA
-						|| dirtyVertexID == triangleHandle.vertexB
-						|| dirtyVertexID == triangleHandle.vertexC)
+						if (dirtyVertexID == triangleHandle.vertexIDA
+						|| dirtyVertexID == triangleHandle.vertexIDB
+						|| dirtyVertexID == triangleHandle.vertexIDC)
 						{
-							triangleHandle.dirty = true;
+							triangleHandle.positionsDirty = true;
 							return;
 						}
 					}

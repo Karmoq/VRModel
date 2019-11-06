@@ -119,6 +119,36 @@ namespace KAR.VRModel.Core.Meshes
 			return VertexData.Null;
 		}
 
+		public static List<VertexData> GetVertexDataFromVertexID(params int[] vertexIDs)
+		{
+			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement));
+			if (entityQuery == null) return null;
+
+			List<VertexData> result = new List<VertexData>();
+
+
+			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexData> vertexDataArray = entityQuery.ToComponentDataArray<VertexData>(Allocator.TempJob);
+			for (int i = 0; i < entityArray.Length; i++)
+			{
+				Entity entity = entityArray[i];
+				VertexData vertexData = vertexDataArray[i];
+
+				for (int j = 0; j < vertexIDs.Length; j++)
+				{
+					if (vertexData.vertexID == vertexIDs[j])
+					{
+						result.Add(vertexData);
+						continue;
+					}
+				}
+			}
+			entityArray.Dispose();
+			vertexDataArray.Dispose();
+
+			return result;
+		}
+
 		public static Vector3 GetVertexPositionFromVertexID(int vertexID)
 		{
 			var vertexData = GetVertexDataFromVertexID(vertexID);
@@ -252,6 +282,62 @@ namespace KAR.VRModel.Core.Meshes
 			manager.DestroyEntity(prefabEntity);
 			Debug.Log("Loaded " + vertexGroups.Count + " VertexGroups for Mesh " + meshController.meshID);
 		}
+		#endregion
+
+		#region Create
+		public VertexDataPair DuplicateVertexData(Entity originalEntity)
+		{
+			VertexData originalVertexData = EntityManager.GetComponentData<VertexData>(originalEntity);
+
+			Entity newVertexEntity = EntityManager.CreateEntity();
+
+			#region VertexData
+			VertexData newVertexData = new VertexData()
+			{
+				vertexID = GetNextVertexID(),
+				globalPosition = originalVertexData.globalPosition,
+				meshID = originalVertexData.meshID
+			};
+
+			EntityManager.AddComponentData<VertexData>(newVertexEntity, newVertexData);
+			#endregion
+
+			#region Address Buffer
+			MeshController meshController = MeshController.GetMeshController(originalVertexData.meshID);
+
+			var newBuffer = EntityManager.AddBuffer<VertexAddressBufferElement>(newVertexEntity);
+			var originalBuffer = EntityManager.GetBuffer<VertexAddressBufferElement>(originalEntity);
+
+			VertexDataPair result = new VertexDataPair(originalVertexData, newVertexData);
+
+			foreach (var element in originalBuffer)
+			{
+				int newIndex = 0;
+				newBuffer.Add(new VertexAddress(meshController.meshID, newIndex));
+
+				result.indicesA.Add(element.address);
+				result.indicesB.Add(new VertexAddress(meshController.meshID, newIndex));
+			}
+			#endregion
+			return result;
+		}
+
+		public struct VertexDataPair
+		{
+			public VertexData vertexDataA;
+			public VertexData vertexDataB;
+			public List<VertexAddress> indicesA;
+			public List<VertexAddress> indicesB;
+
+			public VertexDataPair(VertexData vertexDataA, VertexData vertexDataB)
+			{
+				this.vertexDataA = vertexDataA;
+				this.vertexDataB = vertexDataB;
+				this.indicesA = new List<VertexAddress>();
+				this.indicesB = new List<VertexAddress>();
+			}
+		}
+
 		#endregion
 
 	}

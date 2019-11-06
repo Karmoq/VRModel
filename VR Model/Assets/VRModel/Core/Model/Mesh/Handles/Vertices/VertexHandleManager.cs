@@ -15,7 +15,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(subModelController.mesh);
+				Load(subModelController.meshController);
 			}
 		}
 
@@ -23,8 +23,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		protected override void Load(Mesh mesh)
+		protected override void Load(MeshController meshController)
 		{
+			Mesh mesh = meshController.GetMesh();
 			GameObject vertexPrefab = Resources.Load<GameObject>("VertexHandle");
 
 			if (vertexPrefab == null) return;

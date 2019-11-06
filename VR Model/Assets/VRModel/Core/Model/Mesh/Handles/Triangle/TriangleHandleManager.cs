@@ -3,7 +3,7 @@ using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
-
+using static KAR.VRModel.Core.Meshes.MeshController;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
@@ -13,7 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(subModelController.mesh);
+				Load(subModelController.meshController);
 			}
 		}
 
@@ -21,8 +21,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		protected override void Load(Mesh mesh)
+		protected override void Load(MeshController meshController)
 		{
+			Mesh mesh = meshController.GetMesh();
 			var manager = World.Active.EntityManager;
 
 			GameObject trianglePrefab = Resources.Load<GameObject>("TriangleHandle");
@@ -52,10 +53,15 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 				manager.SetComponentData(entity, new TriangleHandleData()
 				{
-					dirty = true,
-					vertexA = vertexA,
-					vertexB = vertexB,
-					vertexC = vertexC,
+					positionsDirty = true,
+					indicesDirty = true,
+					meshID = meshController.meshID,
+					vertexIDA = vertexA,
+					vertexIndexA = addressA.vertexIndex,
+					vertexIDB = vertexB,
+					vertexIndexB = addressB.vertexIndex,
+					vertexIDC = vertexC,
+					vertexIndexC = addressC.vertexIndex
 				});
 
 				manager.SetName(entity, "TriangleHandle " + vertexA + "," + vertexB + "," + vertexC);

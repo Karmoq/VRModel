@@ -13,7 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(subModelController.mesh);
+				Load(subModelController.meshController);
 			}
 		}
 
@@ -21,8 +21,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		protected override void Load(Mesh mesh)
+		protected override void Load(MeshController meshController)
 		{
+			Mesh mesh = meshController.GetMesh();
+
 			GameObject edgePrefab = Resources.Load<GameObject>("EdgeHandle");
 			if (edgePrefab == null) return;
 
@@ -69,8 +71,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			}
 			#endregion
-
-			Debug.Log(edges.Count + " Edges that should be created after the duplicate check");
 
 			#region Entity Creation
 			NativeArray<Entity> entities = new NativeArray<Entity>(edges.Count, Allocator.Temp);

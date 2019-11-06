@@ -35,24 +35,24 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				bool updatedB = false;
 				bool updatedC = false;
 
-				if (forceUpdate) triangleData.dirty = true; // Dirty it so that all triangles get updated
-				if (triangleData.dirty)
+				if (forceUpdate) triangleData.positionsDirty = true; // Dirty it so that all triangles get updated
+				if (triangleData.positionsDirty)
 				{
 					for (int i = 0; i < dirtyPositions.Length; i++)
 					{
 						var vertex = dirtyPositions[i];
 
-						if (triangleData.vertexA == vertex.vertexID)
+						if (triangleData.vertexIDA == vertex.vertexID)
 						{
 							triangleData.positionA = vertex.globalPosition;
 							updatedA = true;
 						}
-						else if (triangleData.vertexB == vertex.vertexID)
+						else if (triangleData.vertexIDB == vertex.vertexID)
 						{
 							triangleData.positionB = vertex.globalPosition;
 							updatedB = true;
 						}
-						else if (triangleData.vertexC == vertex.vertexID)
+						else if (triangleData.vertexIDC == vertex.vertexID)
 						{
 							triangleData.positionC = vertex.globalPosition;
 							updatedC = true;
@@ -73,7 +73,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			public void Execute(ref TriangleHandleData triangleData, ref Translation translation, ref Rotation rotation)
 			{
-				if (triangleData.dirty)
+				if (triangleData.positionsDirty)
 				{
 					#region Position
 					float3 posA = triangleData.positionA;
@@ -101,7 +101,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			public bool forceUpdate;
 			public unsafe void Execute([ReadOnly] ref TriangleHandleData triangleData, ref PhysicsCollider colliderData, [ReadOnly] ref LocalToWorld localToWorld)
 			{
-				if (triangleData.dirty || forceUpdate)
+				if (triangleData.positionsDirty || forceUpdate)
 				{
 					BlobAssetReference<Unity.Physics.Collider> collider;
 					CollisionFilter filter = colliderData.Value.Value.Filter;
@@ -130,7 +130,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			public void Execute([WriteOnly] ref TriangleHandleData triangleData)
 			{
-				triangleData.dirty = false;
+				triangleData.positionsDirty = false;
 			}
 		}
 

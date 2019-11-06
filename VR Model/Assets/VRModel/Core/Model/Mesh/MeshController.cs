@@ -2,6 +2,7 @@
 using UnityEngine;
 using Unity.Entities;
 using KAR.VRModel.Core.Meshes.Handles;
+using System.Linq;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,6 +15,17 @@ namespace KAR.VRModel.Core.Meshes
 
 		private Mesh mesh => subModelController?.mesh;
 
+		public void LateUpdate()
+		{
+		}
+
+		public void OnDestroy()
+		{
+			indexedControllers.Remove(meshID);
+		}
+
+
+
 		#region Indexed SubmodelController List
 		public int meshID;
 		public Mesh GetMesh()
@@ -21,34 +33,6 @@ namespace KAR.VRModel.Core.Meshes
 			return subModelController.mesh;
 		}
 		#endregion
-
-		#region Static
-		private static List<VertexAddress> dirtyIndices = new List<VertexAddress>();
-		private static List<MeshVertexPosition> dirtyGlobalVertexPositions = new List<MeshVertexPosition>();
-
-		public static List<VertexAddress> GetDirtyIndices() => dirtyIndices;
-
-		/// <summary> Returns all vertex positions of all meshcontrollers in the scene </summary>
-		public static List<MeshVertexPosition> GetMeshVertexPositions()
-		{
-			List<MeshVertexPosition> result = new List<MeshVertexPosition>();
-			foreach (var meshController in indexedControllers.Values)
-			{
-				Vector3[] vertices = meshController.GetMesh().vertices;
-				for (int i = 0; i < vertices.Length; i++)
-				{
-					var address = new VertexAddress(meshController.meshID, i);
-					result.Add(new MeshVertexPosition(address, vertices[i] + meshController.transform.position));
-				}
-			}
-			return result;
-		}
-
-		/// <summary> Returns all dirty vertex positions of all meshcontrollers in the scene </summary>
-		public static List<MeshVertexPosition> GetDirtyMeshVertexPositions()
-		{
-			return dirtyGlobalVertexPositions;
-		}
 
 		#region MeshControllers
 		private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
@@ -77,53 +61,8 @@ namespace KAR.VRModel.Core.Meshes
 			return null;
 		}
 		#endregion
-		#endregion
-
-		private DirtyHandlesSystem dirtySystem => World.Active.GetExistingSystem<DirtyHandlesSystem>();
-		private Dictionary<int, Vector3> positionCache = new Dictionary<int, Vector3>(); // Used for updating the mesh itself
-
-		public bool dirty = false;
 
 
-
-		/// <summary> Adds the global position of the vertex with index i</summary>
-		public void SetVertex(int i, Vector3 globalPosition)
-		{
-			dirty = true;
-			positionCache.Add(i, globalPosition);
-
-			VertexAddress vertexAddress = new VertexAddress(meshID, i);
-			dirtyIndices.Add(vertexAddress);
-			dirtyGlobalVertexPositions.Add(new MeshVertexPosition(vertexAddress, globalPosition));
-		}
-
-		public void LateUpdate()
-		{
-			UpdateMesh();
-
-			dirtyIndices.Clear();
-			dirtyGlobalVertexPositions.Clear();
-		}
-		private void UpdateMesh()
-		{
-			// Update the Mesh itself
-			if (dirty)
-			{
-				Vector3[] vertices = mesh.vertices;
-				foreach (var entry in positionCache)
-				{
-					vertices[entry.Key] = entry.Value - transform.position; // we have to subtract the position of the mesh controller as the vertex position in the mesh is local space and not global space
-				}
-
-				mesh.vertices = vertices;
-				positionCache.Clear();
-			}
-		}
-
-		public void OnDestroy()
-		{
-			indexedControllers.Remove(meshID);
-		}
 
 		#region Editor
 #if UNITY_EDITOR

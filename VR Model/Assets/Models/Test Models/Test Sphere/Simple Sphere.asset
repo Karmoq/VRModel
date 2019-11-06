@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   m_Name: Simple Sphere
   m_EditorClassIdentifier: 
-  prefab: {fileID: 6573975353301136868, guid: 4d641f1932e904c4a97b7df98a6cc38c, type: 3}
+  prefab: {fileID: 6923270839253587394, guid: 4d641f1932e904c4a97b7df98a6cc38c, type: 3}
   history: {fileID: 11400000, guid: 09fd97e5a4af9bb46a3907c829126d6d, type: 2}
   meshes:
-  - {fileID: 4300000, guid: e4c552029f6c05d42ac2afb07fec7254, type: 2}
+  - {fileID: 4300000, guid: 19ea912cc253b4f4a92f8b1cc3c6393c, type: 2}
   modelController: {fileID: 0}
   instance: {fileID: 0}

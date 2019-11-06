@@ -29,6 +29,7 @@ namespace KAR.VRModel.Core.Meshes
 			return a.vertexID != b.vertexID;
 		}
 
+		public static implicit operator int(VertexData vertexData) { return vertexData.vertexID; }
 	}
 
 	public class Vertex : MonoBehaviour, IConvertGameObjectToEntity

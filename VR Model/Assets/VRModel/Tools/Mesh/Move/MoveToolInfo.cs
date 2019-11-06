@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 
 
-namespace KAR.VRModel.Tools
+namespace KAR.VRModel.Tools.Meshes
 {
 	public class MoveToolInfo : ToolInfo
 	{
