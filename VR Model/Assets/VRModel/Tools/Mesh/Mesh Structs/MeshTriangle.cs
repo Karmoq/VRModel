@@ -23,32 +23,47 @@ namespace KAR.VRModel.Tools.Meshes
 
 		#region Checks
 		#region Contains Edge
-		/// <summary> Checks if the triangle contains the given edge. If it does, it returns the index of the edge, else it returns -1 </summary>
-		public TriangleSide ContainsEdge(MeshEdge edge)
+		/// <summary> Checks if the triangleHandleData contains the given edge. If it does, it returns the exact edge direction </summary>
+		public TriangleSide GetSide(MeshEdge edge)
 		{
-			return ContainsEdge(this, edge);
+			return GetSide(this, edge);
 		}
 
-		/// <summary> Checks if the triangle contains the given edge. If it does, it returns the index of the edge, else it returns -1 </summary>
-		public static TriangleSide ContainsEdge(MeshTriangle triangle, MeshEdge edge)
+		/// <summary> Checks if the triangleHandleData contains the given edge. If it does, it returns the exact edge direction </summary>
+		public static TriangleSide GetSide(MeshTriangle triangle, MeshEdge edge)
 		{
-			return ContainsEdge(triangle.triangleHandle, edge);
+			return GetSide(triangle.triangleHandle, edge);
 		}
 
-		/// <summary> Checks if the triangleHandleData contains the given edge. If it does, it returns the index of the edge, else it returns -1 </summary>
-		public static TriangleSide ContainsEdge(TriangleHandleData triangleHandleData, MeshEdge edge)
+		/// <summary> Checks if the triangleHandleData contains the given edge. If it does, it returns the exact edge direction </summary>
+		public static TriangleSide GetSide(TriangleHandleData triangleHandleData, MeshEdge edge)
 		{
 			// AB
-			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDA && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDB
-			|| edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDA && edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDB) return TriangleSide.AB;
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDA
+			 && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDB)
+				return TriangleSide.AB;
+			// BA
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDB
+			 && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDA)
+				return TriangleSide.BA;
 
 			// BC
-			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDB && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDC
-			|| edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDB && edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDC) return TriangleSide.BC;
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDB
+			 && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDC)
+				return TriangleSide.BC;
+			// CB
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDC
+			 && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDB)
+				return TriangleSide.CB;
 
 			// CA
-			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDC && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDA
-			|| edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDC && edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDA) return TriangleSide.CA;
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDC
+			&& edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDA)
+				return TriangleSide.CA;
+			// AC
+			if (edge.edgeHandle.vertexIDA == triangleHandleData.vertexIDA
+			 && edge.edgeHandle.vertexIDB == triangleHandleData.vertexIDC)
+				return TriangleSide.AC;
 
 			return TriangleSide.None;
 		}

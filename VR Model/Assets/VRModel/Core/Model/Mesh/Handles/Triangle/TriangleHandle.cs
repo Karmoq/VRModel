@@ -50,8 +50,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	{
 		None,
 		AB,
+		AC,
 		BC,
-		CA
+		BA,
+		CA,
+		CB
 	}
 
 	public class TriangleHandle : MonoBehaviour, IConvertGameObjectToEntity

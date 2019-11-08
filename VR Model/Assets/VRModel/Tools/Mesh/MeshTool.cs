@@ -415,21 +415,21 @@ namespace KAR.VRModel.Tools.Meshes
 
 				foreach (var edge in edges)
 				{
-					TriangleSide triangleSide = MeshTriangle.ContainsEdge(triangleHandle, edge);
+					TriangleSide triangleSide = MeshTriangle.GetSide(triangleHandle, edge);
 					// Check if we can break early when we only need one side
 					if (triangleSide != TriangleSide.None && enclosingType == TriangleEnclosingType.Part)
 					{
 						AB = BC = CA = true;
 					}
-					else if (triangleSide == TriangleSide.AB)
+					else if (triangleSide == TriangleSide.AB || triangleSide == TriangleSide.BA)
 					{
 						AB = true;
 					}
-					else if (triangleSide == TriangleSide.BC)
+					else if (triangleSide == TriangleSide.BC || triangleSide == TriangleSide.CB)
 					{
 						BC = true;
 					}
-					else if (triangleSide == TriangleSide.CA)
+					else if (triangleSide == TriangleSide.CA || triangleSide == TriangleSide.AC)
 					{
 						CA = true;
 					}

@@ -74,11 +74,45 @@ namespace KAR.VRModel.Tools.Meshes
 			return result;
 		}
 
+		#region Get Triangles
+		/// <summary> Get all triangles that have one of their edges covered by edges </summary>
+		public List<MeshTriangle> GetTrianglesFromEdgesPart(params MeshEdge[] edges)
+		{
+			List<MeshTriangle> result = new List<MeshTriangle>();
+			foreach (var triangle in triangles)
+			{
+				foreach (var edge in edges)
+				{
+					if (triangle.GetSide(edge) != TriangleSide.None)
+					{
+						result.Add(triangle);
+						break;
+					}
+				}
+			}
+			return result;
+		}
+
+		/// <summary> Returns the first triangle found where one of its edges is edge </summary>
+		public MeshTriangle GetTriangleFromEdge(MeshEdge edge)
+		{
+			foreach (var triangle in triangles)
+			{
+				if (triangle.GetSide(edge) != TriangleSide.None)
+				{
+					return triangle;
+				}
+			}
+			return null;
+		}
+		#endregion
+
+
 		/// <summary> Returns a MeshPart with all vertices and edges on the borders </summary>
 		public MeshPart GetBorder()
 		{
 			MeshPart result = new MeshPart();
-			Dictionary<int, MeshVertex> edgeVertices = new Dictionary<int, MeshVertex>();
+			Dictionary<int, MeshVertex> borderVertices = new Dictionary<int, MeshVertex>();
 			List<MeshEdge> borderEdges = new List<MeshEdge>();
 
 			#region Gathering
@@ -88,7 +122,7 @@ namespace KAR.VRModel.Tools.Meshes
 				int counter = 0;
 				foreach (var triangle in triangles)
 				{
-					if (triangle.ContainsEdge(edge) != TriangleSide.None)
+					if (triangle.GetSide(edge) != TriangleSide.None)
 					{
 						counter++;
 					}
@@ -103,81 +137,118 @@ namespace KAR.VRModel.Tools.Meshes
 
 					foreach (var vertex in GetVertices(edge))
 					{
-						if (!edgeVertices.ContainsKey(vertex.vertexID))
+						if (!borderVertices.ContainsKey(vertex.vertexID))
 						{
-							edgeVertices.Add(vertex.vertexID, vertex);
+							borderVertices.Add(vertex.vertexID, vertex);
 						}
 					}
 				}
 			}
 			#endregion
 
-			if (edgeVertices.Count == 0) return result;
+
+			// Debug.Log("Edges: " + borderEdges.Count);
+			// Debug.Log("Vertices: " + borderVertices.Count);
+
+			if (borderEdges.Count == 0) return result;
 			#region Sorting
 			// Sort the edges into one consistent line
 			// This is achieved by "wandering" along the edges. 
 			// We start at one vertex, find an edge that has that vertex on one of its ends.
 			// We add the vertex and the edge to the result.
 			// We jump to the other side of the edge and remove the edge to prevent the algorithm from turning around
+
 			List<MeshVertex> resultVertices = new List<MeshVertex>();
-			int currentVertexID = edgeVertices.Keys.Min(); // The starting point of the loop
-			resultVertices.Add(edgeVertices[currentVertexID]); // Add the first vertex to the result
+			List<MeshEdge> resultEdges = new List<MeshEdge>();
+
+
+			#region Initialze the first Edge
+			MeshEdge firstEdge = borderEdges[0];
+			MeshTriangle triangleOfEdge = GetTrianglesFromEdgesPart(firstEdge)[0];
+
+			// Get the exact side of the triangle to check for the edge direction
+			TriangleSide side = triangleOfEdge.GetSide(firstEdge);
+			// Gets used to determine the search direction of the while loop
+			bool clockWise = (side == TriangleSide.AB || side == TriangleSide.BC || side == TriangleSide.CA);
+
+			// Get the very first vertexID to add the first vertex to the results
+			int currentVertexID = clockWise ? firstEdge.edgeHandle.vertexIDA : firstEdge.edgeHandle.vertexIDB;
+			resultVertices.Add(borderVertices[currentVertexID]);
+			borderVertices.Remove(currentVertexID);
+
+			// Add the first edge
+			resultEdges.Add(firstEdge);
+			borderEdges.Remove(firstEdge);
+
+			// Update currentVertexID to the other vertexID of the edge and add that second vertex to the rsults
+			currentVertexID = !clockWise ? firstEdge.edgeHandle.vertexIDA : firstEdge.edgeHandle.vertexIDB; // The starting point of the loop. This should be the second point of the edge since we add the first edge manually
+			resultVertices.Add(borderVertices[currentVertexID]);
+			borderVertices.Remove(currentVertexID);
+			#endregion
+
 
 			int timeOut = 0;
-			// As long as there are vertices not yet analyzed, continue on
-
-			while (edgeVertices.Count > 0 && timeOut < 10000)
+			while (borderEdges.Count > 0 && timeOut < 5000)
 			{
-				timeOut++;
-				bool found = false;
-				for (int i = 0; i < borderEdges.Count; i++)
+				timeOut++; // Just a safety measure to prevent complete crashing if I made a mistake
+				bool found = false; // If we found an edge that has the currentVertexID. Also means that the currentVertexID gets updated to the other side of that edge
+				foreach (var edge in borderEdges)
 				{
-					MeshEdge edge = borderEdges[i];
-
-					if (edge.edgeHandle.vertexIDA == currentVertexID)
+					if (currentVertexID == edge.edgeHandle.vertexIDA)
 					{
-						result.edges.Add(edge); // Add the edge to the result
-						borderEdges.RemoveAt(i); // Remove the edge to prevent turning around
-
-						// change the current VertexID to the opposite ID of the edge
-						currentVertexID = edge.edgeHandle.vertexIDB;
-
-						resultVertices.Add(edgeVertices[currentVertexID]);
-						edgeVertices.Remove(currentVertexID);
+						currentVertexID = edge.edgeHandle.vertexIDB; // Update the currentVertexID
+						resultEdges.Add(edge); // Add the edge to the results
+						borderEdges.Remove(edge); // Remove the edge from the loop. We can do this since we are breaking out of the loop anyways
 						found = true;
-						break;
+						break; // break out of the edge loop
 					}
-					else if (edge.edgeHandle.vertexIDB == currentVertexID)
+					else if (currentVertexID == edge.edgeHandle.vertexIDB)
 					{
-						result.edges.Add(edge); // Add the edge to the result
-						borderEdges.RemoveAt(i); // Remove the edge to prevent turning around
-
-						// change the current VertexID to the opposite ID of the edge
-						currentVertexID = edge.edgeHandle.vertexIDA;
-
-						resultVertices.Add(edgeVertices[currentVertexID]);
-						edgeVertices.Remove(currentVertexID);
+						currentVertexID = edge.edgeHandle.vertexIDA; // Update the currentVertexID
+						resultEdges.Add(edge); // Add the edge to the results
+						borderEdges.Remove(edge); // Remove the edge from the loop. We can do this since we are breaking out of the loop anyways
 						found = true;
-						break;
+						break; // break out of the edge loop
 					}
 				}
 
-				// if we did not find an edge, we add the current vertex, and "hop" to the next vertex
-				// This can happen when the ring is not continuous and the algorithm cant find an edge
-				if (!found)
+				if (found) // if we found an edge, that means we updated the currentVertexID
 				{
-					resultVertices.Add(edgeVertices[currentVertexID]);
-					edgeVertices.Remove(currentVertexID);
-					if (edgeVertices.Count != 0) currentVertexID = edgeVertices.Keys.First();
+					if (borderVertices.ContainsKey(currentVertexID))
+					{
+						resultVertices.Add(borderVertices[currentVertexID]); // Add the vertex with the new currentVertexID
+						borderVertices.Remove(currentVertexID); // Remove the vertex from the borderVertices
+					}
+				}
+				else // If we did not find an edge and did not update the currentVertexID, find a new first edge and initialize it
+				{
+					#region Initialze a new first Edge
+					MeshEdge newEdge = borderEdges[0];
+					MeshTriangle triangleOfNewEdge = GetTrianglesFromEdgesPart(newEdge)[0];
+
+					// Get the exact side of the triangle to check for the edge direction
+					TriangleSide newEdgeSide = triangleOfNewEdge.GetSide(newEdge);
+					// Gets used to determine the search direction of the while loop
+					clockWise = (newEdgeSide == TriangleSide.AB || newEdgeSide == TriangleSide.BC || newEdgeSide == TriangleSide.CA);
+
+					// Get the very first vertexID to add the first vertex to the results
+					currentVertexID = clockWise ? newEdge.edgeHandle.vertexIDA : newEdge.edgeHandle.vertexIDB;
+					resultVertices.Add(borderVertices[currentVertexID]);
+					borderVertices.Remove(currentVertexID);
+
+					// Add the first edge
+					resultEdges.Add(newEdge);
+					borderEdges.Remove(newEdge);
+
+					// Update currentVertexID to the other vertexID of the edge and add that second vertex to the rsults
+					currentVertexID = !clockWise ? newEdge.edgeHandle.vertexIDA : newEdge.edgeHandle.vertexIDB; // The starting point of the loop. This should be the second point of the edge since we add the first edge manually
+					resultVertices.Add(borderVertices[currentVertexID]);
+					borderVertices.Remove(currentVertexID);
+					#endregion
 				}
 			}
 
-			if (resultVertices[0].vertexID == resultVertices[resultVertices.Count - 1].vertexID)
-			{
-				resultVertices.RemoveAt(resultVertices.Count - 1); // Remove last item as it should be the first;
-				Debug.Log("Removed double");
-			}
-
+			result.edges = resultEdges;
 			result.vertices = resultVertices;
 			#endregion
 			return result;
@@ -281,14 +352,10 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			MeshPart result = new MeshPart();
 
-			Debug.Log(vertexPairs.Count);
-
 			for (int i = 0; i < vertexPairs.Count; i++)
 			{
 				VertexPair thisVertexPair = vertexPairs[i];
 				VertexPair nextVertexPair = (i == vertexPairs.Count - 1) ? vertexPairs[0] : vertexPairs[i + 1];
-
-				Debug.Log(thisVertexPair.vertexA.vertexID + " - " + nextVertexPair.vertexA.vertexID);
 
 				#region Edges
 				EdgeHandleData straightEdgeHandle = EdgeHandleManager.Create(
@@ -322,11 +389,12 @@ namespace KAR.VRModel.Tools.Meshes
 				#endregion
 			}
 
-			Debug.Log("Bridge Part: " + result.ToString());
+			// Debug.Log("Bridge Part: " + result.ToString());
 			return result;
 		}
 		#endregion
 
+		public bool debugApply = false;
 		public void ApplyChanges(EntityManager manager)
 		{
 			int changedVertices = 0;
@@ -347,10 +415,13 @@ namespace KAR.VRModel.Tools.Meshes
 				if (triangle.ApplyChanges(manager)) changedTriangles++;
 			};
 
-			Debug.Log("Applied changes for "
-			+ changedVertices + " Vertices, "
-			+ changedEdges + " Edges and "
-			+ changedTriangles + " Triangles");
+			if (debugApply)
+			{
+				Debug.Log("Applied changes for "
+				+ changedVertices + " Vertices, "
+				+ changedEdges + " Edges and "
+				+ changedTriangles + " Triangles");
+			}
 		}
 
 
