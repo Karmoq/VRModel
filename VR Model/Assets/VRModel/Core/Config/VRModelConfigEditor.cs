@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Unity.Entities;
 using KAR.VRModel.Core.Meshes.Handles;
+using KAR.VRModel.Core.Meshes;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -24,7 +25,16 @@ namespace KAR.VRModel
 			EditorGUILayout.LabelField("VR Model Config");
 			DrawPrefabScene();
 
-			DrawHandleSettings();
+			using (var check = new EditorGUI.ChangeCheckScope())
+			{
+				DrawMeshSettings();
+				DrawHandleSettings();
+
+				if (check.changed)
+				{
+					EditorUtility.SetDirty(config);
+				}
+			}
 		}
 
 		void OnDestroy()
@@ -32,20 +42,29 @@ namespace KAR.VRModel
 			AssetDatabase.SaveAssets();
 		}
 
+
+		private void DrawMeshSettings()
+		{
+			EditorGUILayout.LabelField("Mesh Settings");
+			using (new EditorGUI.IndentLevelScope())
+			{
+				bool disableMeshes = EditorGUILayout.Toggle("Disable Mesh Rendering", config.disableMeshRenderers);
+				if (disableMeshes != config.disableMeshRenderers)
+				{
+					MeshController.EnableRenderers(!disableMeshes);
+					config.disableMeshRenderers = disableMeshes;
+				}
+			}
+		}
+
 		#region Handles
 		private void DrawHandleSettings()
 		{
-			using (var check = new EditorGUI.ChangeCheckScope())
-			{
-				DrawHandleColors();
-				DrawVertexHandleSettings();
-				GUILayout.Space(5);
-				DrawEdgeHandleSettings();
-				if (check.changed)
-				{
-					EditorUtility.SetDirty(config);
-				}
-			}
+			DrawHandleColors();
+			DrawVertexHandleSettings();
+			GUILayout.Space(5);
+			DrawEdgeHandleSettings();
+
 		}
 		private void DrawHandleColors()
 		{
@@ -67,7 +86,7 @@ namespace KAR.VRModel
 			{
 				using (new EditorGUI.IndentLevelScope())
 				{
-					config.vertexHandleSize = EditorGUILayout.Slider("Vertex Handle Size", config.vertexHandleSize, 0.01f, 0.1f);
+					config.vertexHandleSize = EditorGUILayout.Slider("Vertex Handle Size", config.vertexHandleSize, 0.001f, 0.1f);
 				}
 				if (check.changed)
 				{
@@ -85,7 +104,7 @@ namespace KAR.VRModel
 			{
 				using (new EditorGUI.IndentLevelScope())
 				{
-					config.edgeHandleSize = EditorGUILayout.Slider("Edge Handle Size", config.edgeHandleSize, 0.01f, 0.1f);
+					config.edgeHandleSize = EditorGUILayout.Slider("Edge Handle Size", config.edgeHandleSize, 0.001f, 0.1f);
 				}
 				if (check.changed)
 				{
@@ -96,8 +115,6 @@ namespace KAR.VRModel
 		}
 		#endregion
 		#endregion
-
-
 
 
 

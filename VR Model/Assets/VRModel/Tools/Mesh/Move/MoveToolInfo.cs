@@ -1,4 +1,5 @@
-﻿using KAR.VRModel.Core.Meshes.Handles;
+﻿using System.Text;
+using KAR.VRModel.Core.Meshes.Handles;
 using TMPro;
 using UnityEngine;
 
@@ -12,14 +13,10 @@ namespace KAR.VRModel.Tools.Meshes
 		public MoveTool tool;
 
 
-		private void Awake()
-		{
-			canvas.worldCamera = Camera.main;
-		}
-
-		public void Update()
+		protected override void Update()
 		{
 			string modeText = Handles.mode.ToString();
+
 			text.text = modeText + ": " + tool.selectedEntities.Count;
 		}
 	}

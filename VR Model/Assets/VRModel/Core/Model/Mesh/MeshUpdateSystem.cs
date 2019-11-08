@@ -47,7 +47,7 @@ namespace KAR.VRModel.Core.Meshes
 		}
 
 		[BurstCompile]
-		public struct UpdateVertexJob : IJobForEachWithEntity<VertexData>
+		public struct UpdateVertexJob : IJobForEachWithEntity<VertexHandleData>
 		{
 			[ReadOnly]
 			public BufferFromEntity<VertexAddressBufferElement> indexBufferFromEntity;
@@ -56,23 +56,20 @@ namespace KAR.VRModel.Core.Meshes
 			public NativeMultiHashMap<int, VertexPosition>.ParallelWriter results; // meshID - vertexIDs
 
 			// public NativeMultiHashMap<int, VertexPosition> results; // meshID - vertexIDs
-			public void Execute(Entity entity, int index, ref VertexData vertexData)
+			public void Execute(Entity entity, int index, ref VertexHandleData vertexHandleData)
 			{
-				if (vertexData.dirty)
-				{
-					dirtyMeshes.TryAdd(vertexData.meshID, 0);
-				}
+				dirtyMeshes.TryAdd(vertexHandleData.meshID, 0);
 
 				DynamicBuffer<VertexAddressBufferElement> indexBuffer = indexBufferFromEntity[entity];
 				for (int i = 0; i < indexBuffer.Length; i++)
 				{
-					results.Add(vertexData.meshID,
+					results.Add(vertexHandleData.meshID,
 					new VertexPosition(
 						indexBuffer[i].address.vertexIndex,
-						vertexData.globalPosition
+						vertexHandleData.globalPosition
 					));
 				}
-				vertexData.dirty = false;
+				vertexHandleData.dirty = false;
 			}
 		}
 
@@ -83,10 +80,7 @@ namespace KAR.VRModel.Core.Meshes
 			public NativeMultiHashMap<int, Triangle>.ParallelWriter results; // meshID - Triangle
 			public void Execute(Entity entity, int index, ref TriangleHandleData triangleData)
 			{
-				if (triangleData.indicesDirty)
-				{
-					dirtyMeshes.TryAdd(triangleData.meshID, 0);
-				}
+				dirtyMeshes.TryAdd(triangleData.meshID, 0);
 
 				results.Add(triangleData.meshID, new Triangle(
 					triangleData.vertexIndexA,
@@ -137,8 +131,6 @@ namespace KAR.VRModel.Core.Meshes
 			}
 			#endregion
 
-
-
 			vertexUpdateSystem.ClearCache();
 			return inputDeps;
 		}
@@ -147,12 +139,11 @@ namespace KAR.VRModel.Core.Meshes
 		private void UpdateVertices()
 		{
 			var dirtyMeshIDs = dirtyMeshesVertices.GetKeyArray(Allocator.TempJob);
-			Debug.Log(dirtyMeshIDs.Length);
+
 			foreach (var key in dirtyMeshIDs)
 			{
 				int meshID = key;
 				MeshController meshController = MeshController.GetMeshController(meshID);
-
 				List<VertexPosition> vertexPositions = new List<VertexPosition>();
 
 				foreach (var position in vertexMap.GetValuesForKey(meshID))
@@ -160,14 +151,14 @@ namespace KAR.VRModel.Core.Meshes
 					vertexPositions.Add(position);
 				}
 
-
 				var sortedVertices = vertexPositions.OrderBy(x => x.index); // Sort the vertices after their indices
 
 				Mesh mesh = meshController.GetMesh(); // Get the mesh of the meshController
 
-				mesh.vertices = sortedVertices.Select(
-					x => meshController.transform.worldToLocalMatrix.MultiplyPoint(x.globalPosition)).ToArray();
+				mesh.SetVertices(sortedVertices.Select(
+					x => meshController.transform.worldToLocalMatrix.MultiplyPoint(x.globalPosition)).ToArray());
 				// Convert the list of sorted VertexPositions to Vector3 and multply every item by the transform matrix
+
 			}
 			dirtyMeshIDs.Dispose();
 
@@ -198,6 +189,7 @@ namespace KAR.VRModel.Core.Meshes
 				MeshController meshController = MeshController.GetMeshController(meshID);
 
 				List<int> tris = new List<int>();
+
 				foreach (var triangle in triangleMap.GetValuesForKey(meshID))
 				{
 					tris.Add(triangle.indexA);
@@ -206,7 +198,9 @@ namespace KAR.VRModel.Core.Meshes
 				}
 
 				Mesh mesh = meshController.GetMesh();
-				mesh.triangles = tris.ToArray();
+
+				mesh.SetTriangles(tris.ToArray(), 0);
+				mesh.RecalculateNormals();
 			}
 
 			dirtyMeshIDs.Dispose();

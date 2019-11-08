@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Collections;
@@ -20,12 +22,19 @@ namespace KAR.VRModel.Tools.Meshes
 
 		public new UnityEngine.Collider collider;
 
+		protected Vector3 positionLastFrame; // The position of the tool last frame
+
 		#region ECS
 		public static EntityManager manager => World.Active.EntityManager;
 		/// <summary> Depending on the HandleMode, this list contains all handles that are in the zone. It gets only updated while the tool is inactive, as the list should not change while the tool is active. </summary>
 		public List<Entity> selectedEntities = new List<Entity>();
 		#endregion
 
+		protected void Awake()
+		{
+			CreateQueries();
+			if (collider == null) collider = GetComponent<UnityEngine.Collider>();
+		}
 		protected override void OnEnable()
 		{
 			base.OnEnable();
@@ -72,13 +81,56 @@ namespace KAR.VRModel.Tools.Meshes
 		#endregion
 
 
+		#region Selected Entities
+		protected void UpdateSelectionPositions()
+		{
+			float3 delta = (Unity.Mathematics.float3)(transform.position - positionLastFrame);
+			List<VertexIDPosition> positions = new List<VertexIDPosition>();
+
+			if (Handles.mode == HandleMode.Vertices)
+			{
+				foreach (var entity in selectedEntities)
+				{
+					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
+					positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = data.globalPosition + delta });
+				}
+			}
+			else if (Handles.mode == HandleMode.Edges)
+			{
+				foreach (var entity in selectedEntities)
+				{
+					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
+
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = data.positionA + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = data.positionB + delta });
+				}
+			}
+			else if (Handles.mode == HandleMode.Triangles)
+			{
+				foreach (var entity in selectedEntities)
+				{
+					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = data.positionA + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = data.positionB + delta });
+					positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = data.positionC + delta });
+				}
+			}
+
+			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
+
+			MeshUpdateSystem.SetVerticesDirty();
+		}
+
+
+		#endregion
+
+
 		#region Physics
 		#region Collider Cast (ECS)
 		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
 		public float maxRange = 1; // The maximum range for the distance measuring
 		public unsafe List<Entity> GetEntitiesInCollider()
 		{
-
 			List<Entity> result = new List<Entity>();
 
 			var physicsWorldSystem = World.Active.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
@@ -247,96 +299,155 @@ namespace KAR.VRModel.Tools.Meshes
 
 
 		#region Utility
+		#region Queries
+		protected EntityQuery vertexQuery;
+		protected EntityQuery vertexHandleQuery;
+		protected EntityQuery edgeQuery;
+		protected EntityQuery triangleQuery;
 
-		#region Get Vertex IDs
-		public static List<int> GetVertexIDs(params EdgeHandleData[] edges)
+		protected void CreateQueries()
 		{
-			List<int> result = new List<int>();
-
-			foreach (var edge in edges)
-			{
-				result.Add(edge.vertexA);
-				result.Add(edge.vertexB);
-			}
-			return result;
+			vertexQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData));
+			edgeQuery = World.Active.EntityManager.CreateEntityQuery(typeof(EdgeHandleData));
+			triangleQuery = World.Active.EntityManager.CreateEntityQuery(typeof(TriangleHandleData));
 		}
 		#endregion
 
-
-		// TODO: Jobify this
-		#region Get EdgeHandles
-		public static List<EdgeHandleData> GetEdgesFromVertices(List<Core.Meshes.VertexData> vertices)
+		#region Vertices
+		/// <summary> Convertes a list of vertexIDs to a list of vertex structs </summary>
+		protected List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)
 		{
-			List<int> vertexIDs = new List<int>();
-			foreach (var vertexData in vertices) vertexIDs.Add(vertexData.vertexID);
+			List<MeshVertex> result = new List<MeshVertex>();
 
-			return GetEdgesFromVertexIDs(vertexIDs);
+			NativeArray<Entity> entityArray = vertexQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexHandleData> vertexHandleDataArray = vertexQuery.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+
+			foreach (var ID in vertexIDs.Distinct())
+			{
+				for (int i = 0; i < entityArray.Length; i++)
+				{
+					Entity vertexHandleEntity = entityArray[i];
+					VertexHandleData vertexHandleData = vertexHandleDataArray[i];
+
+					if (vertexHandleData.vertexID == ID)
+					{
+						// Get the vertex addresses
+						List<VertexAddress> vertexAddresses = new List<VertexAddress>();
+
+						var indexBuffer = manager.GetBuffer<VertexAddressBufferElement>(vertexHandleEntity);
+						foreach (var index in indexBuffer)
+						{
+							vertexAddresses.Add(index);
+						}
+
+						// Create the new struct
+						MeshVertex newMeshVertex = new MeshVertex(
+							vertexHandleEntity,
+							vertexHandleData,
+							vertexAddresses
+						);
+
+						result.Add(newMeshVertex);
+						break; // break as we already found our ID and can proceed to the next VertexID
+					}
+
+				}
+			}
+			entityArray.Dispose();
+			vertexHandleDataArray.Dispose();
+
+			return result;
 		}
 
-		public static List<EdgeHandleData> GetEdgesFromVertexIDs(List<int> vertexIDs)
-		{
-			List<EdgeHandleData> result = new List<EdgeHandleData>();
+		#endregion
 
-			EntityQuery edgeQuery = manager.CreateEntityQuery(typeof(EdgeHandleData));
+		#region Edges
+		protected List<MeshEdge> GetEdgesFromVertexIDs(List<int> vertexIDs)
+		{
+			List<MeshEdge> result = new List<MeshEdge>();
 
 			NativeArray<Entity> entityArray = edgeQuery.ToEntityArray(Allocator.TempJob);
 			NativeArray<EdgeHandleData> edgeHandleArray = edgeQuery.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
+
 			for (int i = 0; i < entityArray.Length; i++)
 			{
 				Entity entity = entityArray[i];
 				EdgeHandleData edgeHandle = edgeHandleArray[i];
 
-				if (vertexIDs.Contains(edgeHandle.vertexA) && vertexIDs.Contains(edgeHandle.vertexB))
+				if (vertexIDs.Contains(edgeHandle.vertexIDA)
+				&& vertexIDs.Contains(edgeHandle.vertexIDB))
 				{
-					result.Add(edgeHandle);
+					result.Add(new MeshEdge(entity, edgeHandle));
 				}
 			}
 			entityArray.Dispose();
 			edgeHandleArray.Dispose();
-
 			return result;
 		}
 		#endregion
 
-
-		// TODO: Jobify this
-		#region Get TriangleHandles
-		public static List<TriangleHandleData> GetTrianglesFromVertices(List<Core.Meshes.VertexData> vertices)
+		#region Triangles
+		public enum TriangleEnclosingType
 		{
-			List<int> vertexIDs = new List<int>();
-			foreach (var vertexData in vertices) vertexIDs.Add(vertexData.vertexID);
-
-			return GetTrianglesFromVertexIDs(vertexIDs);
+			Full, // Only triangles that are fully enclosed the given edges
+			Part // Triangles that share one of the given edges
 		}
-
-		public static List<TriangleHandleData> GetTrianglesFromVertexIDs(List<int> vertexIDs)
+		/// <summary>
+		/// Gets a list of triangles that are in correleation with a list of edges
+		/// The parameter enclosing type allows for detailed filtering: FUll means the list of edges has to have all three edges of a triangle, while Part means the triangle only has to have one edge in the list of edges
+		/// </summary>
+		protected List<MeshTriangle> GetTrianglesFromEdges(List<MeshEdge> edges, TriangleEnclosingType enclosingType = TriangleEnclosingType.Full)
 		{
-			List<TriangleHandleData> result = new List<TriangleHandleData>();
-
-			EntityQuery triangleQuery = manager.CreateEntityQuery(typeof(TriangleHandleData));
+			List<MeshTriangle> result = new List<MeshTriangle>();
 
 			NativeArray<Entity> entityArray = triangleQuery.ToEntityArray(Allocator.TempJob);
 			NativeArray<TriangleHandleData> triangleHandleArray = triangleQuery.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
+
 			for (int i = 0; i < entityArray.Length; i++)
 			{
 				Entity entity = entityArray[i];
 				TriangleHandleData triangleHandle = triangleHandleArray[i];
 
-				if (vertexIDs.Contains(triangleHandle.vertexIDA)
-				&& vertexIDs.Contains(triangleHandle.vertexIDB)
-				&& vertexIDs.Contains(triangleHandle.vertexIDC)
-				)
+				// Bools to check if these sides were included
+				bool AB = false;
+				bool BC = false;
+				bool CA = false;
+
+				foreach (var edge in edges)
 				{
-					result.Add(triangleHandle);
+					TriangleSide triangleSide = MeshTriangle.ContainsEdge(triangleHandle, edge);
+					// Check if we can break early when we only need one side
+					if (triangleSide != TriangleSide.None && enclosingType == TriangleEnclosingType.Part)
+					{
+						AB = BC = CA = true;
+					}
+					else if (triangleSide == TriangleSide.AB)
+					{
+						AB = true;
+					}
+					else if (triangleSide == TriangleSide.BC)
+					{
+						BC = true;
+					}
+					else if (triangleSide == TriangleSide.CA)
+					{
+						CA = true;
+					}
+
+					if (AB && BC && CA)
+					{
+						result.Add(new MeshTriangle(entity, triangleHandle));
+						break; // 
+					}
 				}
 			}
 			entityArray.Dispose();
 			triangleHandleArray.Dispose();
-
 			return result;
 		}
-		#endregion
 
 		#endregion
+		#endregion
+
 	}
 }

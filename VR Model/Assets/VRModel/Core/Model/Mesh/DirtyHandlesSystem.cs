@@ -62,8 +62,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					{
 						var dirtyVertexID = dirtyVertexIDs[i];
 
-						if (dirtyVertexID == edgeHandle.vertexA
-						|| dirtyVertexID == edgeHandle.vertexB)
+						if (dirtyVertexID == edgeHandle.vertexIDA
+						|| dirtyVertexID == edgeHandle.vertexIDB)
 						{
 							edgeHandle.dirty = true;
 							return;

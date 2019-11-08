@@ -38,12 +38,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					{
 						var dirtyVertex = dirtyVertices[i];
 						// Compare the two vertex indices of the edge with the vertex index of the address
-						if (edgeData.vertexA == dirtyVertex.vertexID)
+						if (edgeData.vertexIDA == dirtyVertex.vertexID)
 						{
 							edgeData.positionA = dirtyVertex.globalPosition;
 							updatedA = true;
 						}
-						else if (edgeData.vertexB == dirtyVertex.vertexID)
+						else if (edgeData.vertexIDB == dirtyVertex.vertexID)
 						{
 							edgeData.positionB = dirtyVertex.globalPosition;
 							updatedB = true;

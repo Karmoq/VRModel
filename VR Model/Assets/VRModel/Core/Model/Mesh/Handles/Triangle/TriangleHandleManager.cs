@@ -13,7 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(subModelController.meshController);
+				LoadHandles(meshController);
 			}
 		}
 
@@ -21,7 +21,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		protected override void Load(MeshController meshController)
+		#region Load
+		protected override void LoadHandles(MeshController meshController)
 		{
 			Mesh mesh = meshController.GetMesh();
 			var manager = World.Active.EntityManager;
@@ -74,5 +75,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			TriangleHandleUpdateSystem.RefreshAll();
 			loaded = true;
 		}
+		#endregion
 	}
 }

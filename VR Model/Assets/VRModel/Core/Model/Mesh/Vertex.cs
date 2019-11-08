@@ -1,44 +1,8 @@
-﻿using Unity.Entities;
-using Unity.Mathematics;
-using UnityEngine;
+﻿using UnityEngine;
 
 
 namespace KAR.VRModel.Core.Meshes
 {
-	[System.Serializable]
-	public struct VertexData : IComponentData
-	{
-		public int vertexID; // The ID of this vertexData. Not to be confused with the vertexIndex, which is in the address!
-		public int meshID; // The meshID of the vertexData
-
-		public float3 globalPosition; // The global position of the vertices
-		public bool dirty;
-
-		/// <summary> Returns a vertexData with vertexID -1 and meshID -1 </summary>
-		public static VertexData Null
-		{
-			get { return new VertexData() { vertexID = -1, meshID = -1 }; }
-		}
-
-		public static bool operator ==(VertexData a, VertexData b)
-		{
-			return a.vertexID == b.vertexID;
-		}
-		public static bool operator !=(VertexData a, VertexData b)
-		{
-			return a.vertexID != b.vertexID;
-		}
-
-		public static implicit operator int(VertexData vertexData) { return vertexData.vertexID; }
-	}
-
-	public class Vertex : MonoBehaviour, IConvertGameObjectToEntity
-	{
-		public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
-		{
-			dstManager.AddComponentData<VertexData>(entity, new VertexData());
-		}
-	}
 
 	/// <summary> A combination of a meshIndex and a vertex Index </summary>
 	public struct VertexAddress
@@ -75,41 +39,5 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			return a.meshID != b.meshID || a.vertexIndex != b.vertexIndex;
 		}
-
-	}
-
-	/// <summary> A representation of a vertexAddress and a globalPosition </summary>
-	public struct MeshVertexPosition
-	{
-		[Unity.Collections.ReadOnly] public VertexAddress address;
-		[Unity.Collections.ReadOnly] public Unity.Mathematics.float3 globalPosition;
-
-		public MeshVertexPosition(VertexAddress address, float3 globalPosition)
-		{
-			this.address = address;
-			this.globalPosition = globalPosition;
-		}
-
-		public MeshVertexPosition(int meshIndex, int vertexIndex, float3 globalPosition)
-		{
-			this.address = new VertexAddress(meshIndex, vertexIndex);
-			this.globalPosition = globalPosition;
-		}
-	}
-
-	public struct VertexAddressBufferElement : IBufferElementData
-	{
-		public static implicit operator VertexAddress(VertexAddressBufferElement e) { return e.address; }
-		public static implicit operator VertexAddressBufferElement(VertexAddress e)
-		{
-			return new VertexAddressBufferElement { address = e };
-		}
-		public VertexAddress address;
-	}
-
-	public struct VertexIDPosition
-	{
-		public int vertexID;
-		public Vector3 globalPosition;
 	}
 }

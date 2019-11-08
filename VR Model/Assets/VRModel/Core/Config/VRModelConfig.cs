@@ -22,6 +22,12 @@ namespace KAR.VRModel
 		public bool keepOriginalPrefab = true;
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
 
+
+		#region Meshes
+		public bool disableMeshRenderers;
+
+		#endregion
+
 		#region Handles
 		public Color defaultHandleColor;
 		public Color hoveredHandleColor;

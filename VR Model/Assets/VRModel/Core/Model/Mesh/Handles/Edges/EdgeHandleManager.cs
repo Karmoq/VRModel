@@ -13,7 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(subModelController.meshController);
+				LoadHandles(meshController);
 			}
 		}
 
@@ -21,7 +21,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		protected override void Load(MeshController meshController)
+		#region Load
+		protected override void LoadHandles(MeshController meshController)
 		{
 			Mesh mesh = meshController.GetMesh();
 
@@ -85,8 +86,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				manager.SetComponentData(entity, new EdgeHandleData()
 				{
 					dirty = true,
-					vertexA = edge.vertexA,
-					vertexB = edge.vertexB,
+					entity = entity,
+					vertexIDA = edge.vertexA,
+					vertexIDB = edge.vertexB,
 				});
 
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
@@ -101,6 +103,32 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EdgeHandleUpdateSystem.RefreshAll();
 			loaded = true;
 		}
+		#endregion
+
+		#region
+		/// <summary> Creates a new entity with a copy of the original component </summary>
+		public static EdgeHandleData CreateCopy(EdgeHandleData original)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = manager.Instantiate(original.entity);
+
+			EdgeHandleData result = new EdgeHandleData()
+			{
+				entity = newEntity,
+				positionA = original.positionA,
+				positionB = original.positionB,
+				vertexIDA = original.vertexIDA,
+				vertexIDB = original.vertexIDB,
+				center = original.center,
+				dirty = true
+			};
+
+			manager.SetComponentData(newEntity, result);
+			return result;
+		}
+
+		#endregion
 
 		private struct Edge
 		{

@@ -12,10 +12,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	{
 		/// <summary> The dirty state of this edge </summary>
 		public bool dirty;
+		public Entity entity;
 
 		#region Vertex A
 		/// <summary> The index of the first vertex </summary>
-		public int vertexA;
+		public int vertexIDA;
 
 		/// <summary> The intended global position of the first vertex </summary>
 		public float3 positionA;
@@ -23,7 +24,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		#region VertexB
 		/// <summary> The index of the second vertex </summary>
-		public int vertexB;
+		public int vertexIDB;
 
 		/// <summary> The intended global position of the second vertex </summary>
 		public float3 positionB;

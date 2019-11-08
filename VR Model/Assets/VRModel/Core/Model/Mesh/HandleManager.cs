@@ -5,25 +5,22 @@ namespace KAR.VRModel.Core.Meshes.Handles
 {
 	public abstract class HandleManager : MonoBehaviour
 	{
-		public SubModelController subModelController;
-		public MeshController meshController => subModelController?.meshController;
+		public MeshController meshController;
 
 		protected EntityManager manager => World.Active.EntityManager;
 
 		[Sirenix.OdinInspector.ReadOnly] protected bool loaded = false;
 
-		public static T Create<T>(SubModelController _submodelController) where T : HandleManager
+		public static T Create<T>(MeshController _meshController) where T : HandleManager
 		{
-			T result = _submodelController.gameObject.AddComponent<T>();
-			result.subModelController = _submodelController;
+			T result = _meshController.gameObject.AddComponent<T>();
+			result.meshController = _meshController;
 			return result;
 		}
 
 		public abstract void Enable();
 		public abstract void Disable();
 
-		protected abstract void Load(MeshController meshController);
-
-
+		protected abstract void LoadHandles(MeshController meshController);
 	}
 }

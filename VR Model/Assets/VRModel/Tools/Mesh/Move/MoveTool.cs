@@ -16,18 +16,12 @@ namespace KAR.VRModel.Tools.Meshes
 
 		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
 
-		private Vector3 positionLastFrame; // The position of the tool last frame
-
-		private void Awake()
-		{
-			collider = GetComponent<UnityEngine.Collider>();
-		}
 
 		private void Update()
 		{
 			if (active)
 			{
-				UpdatePosition();
+				UpdateSelectionPositions();
 			}
 			else
 			{
@@ -36,42 +30,6 @@ namespace KAR.VRModel.Tools.Meshes
 			positionLastFrame = transform.position;
 		}
 
-		private void UpdatePosition()
-		{
-			float3 delta = (Unity.Mathematics.float3)(transform.position - positionLastFrame);
-			List<VertexIDPosition> positions = new List<VertexIDPosition>();
-
-			if (Handles.mode == HandleMode.Vertices)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = data.globalPosition + delta });
-				}
-			}
-			else if (Handles.mode == HandleMode.Edges)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
-
-					positions.Add(new VertexIDPosition { vertexID = data.vertexA, globalPosition = data.positionA + delta });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexB, globalPosition = data.positionB + delta });
-				}
-			}
-			else if (Handles.mode == HandleMode.Triangles)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = data.positionA + delta });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = data.positionB + delta });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = data.positionC + delta });
-				}
-			}
-
-			vertexUpdateSystem?.SetVertexPositions(positions.ToArray());
-		}
 
 		#region Action
 		protected override void OnBeginAction()

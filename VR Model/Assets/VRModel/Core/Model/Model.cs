@@ -2,6 +2,7 @@
 using UnityEditor;
 using KAR.VRModel.HistorySystem;
 #if UNITY_EDITOR
+using UnityEditor.Callbacks;
 using UnityEngine;
 #endif
 
@@ -24,6 +25,18 @@ namespace KAR.VRModel.Core
 				if (index == 0) throw new System.Exception("Path is not a valid folder path (no '/' found)");
 				return path.Substring(0, index + 1);
 			}
+		}
+
+		[OnOpenAssetAttribute(1)]
+		public static bool OpenModel(int instanceID, int line)
+		{
+			Model model = EditorUtility.InstanceIDToObject(instanceID) as Model;
+			if (model != null)
+			{
+				VRMController.singleton.LaunchPrefabMode(model);
+				return true;
+			}
+			return false;
 		}
 
 		public static Model CreateModel(GameObject originalPrefab, bool createNewPrefab = true)

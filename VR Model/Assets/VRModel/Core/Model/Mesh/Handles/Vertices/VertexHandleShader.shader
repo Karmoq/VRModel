@@ -6,10 +6,9 @@
 	}
 	SubShader
 	{
-		Tags {"RenderType"="Transparent" "Queue" = "Transparent"}
-		Blend SrcAlpha OneMinusSrcAlpha
+		Tags {"RenderType"="Opaque"}
 		LOD 100
-		ZWrite Off
+		ZWrite On
 		Pass
 		{
 			CGPROGRAM
