@@ -30,7 +30,6 @@ namespace KAR.VRModel.Tools.Meshes
 			Extrude();
 		}
 
-
 		protected override void OnCompleteAction()
 		{
 		}
@@ -44,25 +43,21 @@ namespace KAR.VRModel.Tools.Meshes
 			List<MeshEdge> edges = GetEdgesFromVertexIDs(vertexIDs); // All Edges that are present in the selection
 			List<MeshTriangle> triangles = GetTrianglesFromEdges(edges, TriangleEnclosingType.Full); // Get all triangles that are fully enclosed by the edges
 
-			Debug.Log("Time to gather meshPart: " + watch.ElapsedMilliseconds);
+			// Debug.Log("Time to gather meshPart: " + watch.ElapsedMilliseconds);
 
 			MeshPart meshToSeparate = new MeshPart(vertices, edges, triangles);
-			Debug.Log("Seperate " + meshToSeparate.ToString());
 
 			MeshPart border = meshToSeparate.GetBorder(); // The ring of edges and vertices around the meshToSeparate
-			Debug.Log("Border " + border.ToString());
 
-			debugEdges = edges;
-			debugVertices = vertices;
+			debugEdges = border.edges;
+			debugVertices = border.vertices;
 
-			meshToSeparate.Separate(border);
-			Debug.Log("After Seperation " + meshToSeparate.ToString());
+			meshToSeparate.Extrude(border);
 
 			meshToSeparate.ApplyChanges(manager);
 
 			selectedEntities = meshToSeparate.GetEntities(Handles.mode);
 
-			// TODO: Create the connecting faces
 
 			MeshUpdateSystem.SetTrianglesDirty();
 			MeshUpdateSystem.SetVerticesDirty();
@@ -105,16 +100,32 @@ namespace KAR.VRModel.Tools.Meshes
 
 		private void OnDrawGizmos()
 		{
-			Gizmos.color = Color.red;
-			foreach (var edge in debugEdges)
+			float hueStep;
+			float hue;
+
+			if (debugEdges.Count > 0)
 			{
-				Gizmos.DrawLine(edge.edgeHandle.positionA, edge.edgeHandle.positionB);
+				hueStep = 0.5f / (float)debugEdges.Count;
+				hue = 0;
+				foreach (var edge in debugEdges)
+				{
+					Gizmos.color = Color.HSVToRGB(hue, 1, 1);
+					hue += hueStep;
+					Gizmos.DrawLine(edge.edgeHandle.positionA, edge.edgeHandle.positionB);
+				}
 			}
 
-			Gizmos.color = Color.yellow;
-			foreach (var vertex in debugVertices)
+
+			if (debugVertices.Count > 0)
 			{
-				Gizmos.DrawSphere(vertex.vertexData.globalPosition, 0.01f);
+				hueStep = 0.5f / (float)debugVertices.Count;
+				hue = 0;
+				foreach (var vertex in debugVertices)
+				{
+					Gizmos.color = Color.HSVToRGB(hue, 1, 1);
+					hue += hueStep;
+					Gizmos.DrawSphere(vertex.vertexHandleData.globalPosition, 0.01f);
+				}
 			}
 		}
 		#endregion

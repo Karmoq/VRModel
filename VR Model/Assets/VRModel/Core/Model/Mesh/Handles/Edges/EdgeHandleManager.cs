@@ -9,6 +9,16 @@ namespace KAR.VRModel.Core.Meshes.Handles
 {
 	public class EdgeHandleManager : HandleManager
 	{
+
+		private static GameObject _edgeHandlePrefab;
+		public static GameObject edgeHandlePrefab
+		{
+			get
+			{
+				if (_edgeHandlePrefab == null) _edgeHandlePrefab = Resources.Load<GameObject>("EdgeHandle");
+				return _edgeHandlePrefab;
+			}
+		}
 		public override void Enable()
 		{
 			if (!loaded)
@@ -26,10 +36,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			Mesh mesh = meshController.GetMesh();
 
-			GameObject edgePrefab = Resources.Load<GameObject>("EdgeHandle");
-			if (edgePrefab == null) return;
+			if (mesh == null) return;
+			if (edgeHandlePrefab == null) return;
 
-			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgePrefab, World.Active);
+			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgeHandlePrefab, World.Active);
 
 			Vector3[] vertices = mesh.vertices;
 			int[] triangles = mesh.triangles;
@@ -106,6 +116,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 		#region
+
+		#region Create
 		/// <summary> Creates a new entity with a copy of the original component </summary>
 		public static EdgeHandleData CreateCopy(EdgeHandleData original)
 		{
@@ -128,6 +140,29 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
+		public static EdgeHandleData Create(VertexHandleData vertexHandleA, VertexHandleData vertexHandleB)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgeHandlePrefab, World.Active);
+
+			EdgeHandleData edgeHandleData = new EdgeHandleData()
+			{
+				entity = newEntity,
+				positionA = vertexHandleA.globalPosition,
+				positionB = vertexHandleB.globalPosition,
+				vertexIDA = vertexHandleA.vertexID,
+				vertexIDB = vertexHandleB.vertexID,
+				dirty = true
+			};
+			manager.SetComponentData(newEntity, edgeHandleData);
+
+			manager.AddComponent<NonUniformScale>(newEntity);
+			manager.RemoveComponent<Prefab>(newEntity);
+			manager.SetName(newEntity, "New Edge Handle [" + edgeHandleData.vertexIDA + ", " + edgeHandleData.vertexIDB + "]");
+			return edgeHandleData;
+		}
+		#endregion
 		#endregion
 
 		private struct Edge

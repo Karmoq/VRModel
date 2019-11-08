@@ -39,14 +39,14 @@ namespace KAR.VRModel.Tools.Meshes
 				MeshVertex oldVertex = vertexPair.vertexA;
 				MeshVertex newVertex = vertexPair.vertexB;
 
-				if (edgeHandle.vertexIDA == oldVertex.vertexData.vertexID)
+				if (edgeHandle.vertexIDA == oldVertex.vertexHandleData.vertexID)
 				{
-					edgeHandle.vertexIDA = newVertex.vertexData.vertexID;
+					edgeHandle.vertexIDA = newVertex.vertexHandleData.vertexID;
 					dirty = true;
 				}
-				else if (edgeHandle.vertexIDB == oldVertex.vertexData.vertexID)
+				else if (edgeHandle.vertexIDB == oldVertex.vertexHandleData.vertexID)
 				{
-					edgeHandle.vertexIDB = newVertex.vertexData.vertexID;
+					edgeHandle.vertexIDB = newVertex.vertexHandleData.vertexID;
 					dirty = true;
 				}
 			}

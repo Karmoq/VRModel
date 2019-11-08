@@ -11,7 +11,6 @@ namespace KAR.VRModel.Tools.Meshes
 	{
 		public Entity entity;
 		public TriangleHandleData triangleHandle;
-		public int id => triangleHandle.triangleID;
 		public bool dirty = false;
 
 		public MeshTriangle(Entity entity, TriangleHandleData handle, bool dirty = false)
@@ -64,10 +63,10 @@ namespace KAR.VRModel.Tools.Meshes
 				MeshVertex oldVertex = vertexPair.vertexA;
 				MeshVertex newVertex = vertexPair.vertexB;
 
-				if (triangleHandle.vertexIDA == oldVertex.vertexData.vertexID)
+				if (triangleHandle.vertexIDA == oldVertex.vertexHandleData.vertexID)
 				{
 					// Refresh the global vertex ID
-					triangleHandle.vertexIDA = newVertex.vertexData.vertexID;
+					triangleHandle.vertexIDA = newVertex.vertexHandleData.vertexID;
 
 					// Since trianglehandle also tracks mesh-relative vertices, we have to update all addresses as well
 					for (int vai = 0; vai < oldVertex.vertexAddresses.Count; vai++)
@@ -79,10 +78,10 @@ namespace KAR.VRModel.Tools.Meshes
 					}
 					dirty = true;
 				}
-				else if (triangleHandle.vertexIDB == oldVertex.vertexData.vertexID)
+				else if (triangleHandle.vertexIDB == oldVertex.vertexHandleData.vertexID)
 				{
 					// Refresh the global vertex ID
-					triangleHandle.vertexIDB = newVertex.vertexData.vertexID;
+					triangleHandle.vertexIDB = newVertex.vertexHandleData.vertexID;
 					// Since trianglehandle also tracks mesh-relative vertices, we have to update all addresses as well
 					for (int vai = 0; vai < oldVertex.vertexAddresses.Count; vai++)
 					{
@@ -93,10 +92,10 @@ namespace KAR.VRModel.Tools.Meshes
 					}
 					dirty = true;
 				}
-				else if (triangleHandle.vertexIDC == oldVertex.vertexData.vertexID)
+				else if (triangleHandle.vertexIDC == oldVertex.vertexHandleData.vertexID)
 				{
 					// Refresh the global vertex ID
-					triangleHandle.vertexIDC = newVertex.vertexData.vertexID;
+					triangleHandle.vertexIDC = newVertex.vertexHandleData.vertexID;
 					// Since trianglehandle also tracks mesh-relative vertices, we have to update all addresses as well
 					for (int vai = 0; vai < oldVertex.vertexAddresses.Count; vai++)
 					{

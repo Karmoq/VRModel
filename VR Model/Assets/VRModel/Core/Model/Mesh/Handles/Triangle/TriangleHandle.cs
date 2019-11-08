@@ -8,10 +8,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct TriangleHandleData : IComponentData
 	{
+		public Entity entity;
 		public bool positionsDirty;
 		public bool indicesDirty;
 
-		public int triangleID; // For use in the meshcontroller to identify the triangle
 		public int meshID;
 
 		#region Vertex A

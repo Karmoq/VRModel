@@ -9,6 +9,15 @@ namespace KAR.VRModel.Core.Meshes.Handles
 {
 	public class TriangleHandleManager : HandleManager
 	{
+		private static GameObject _triangleHandlePrefab;
+		public static GameObject triangleHandlePrefab
+		{
+			get
+			{
+				if (_triangleHandlePrefab == null) _triangleHandlePrefab = Resources.Load<GameObject>("TriangleHandle");
+				return _triangleHandlePrefab;
+			}
+		}
 		public override void Enable()
 		{
 			if (!loaded)
@@ -25,12 +34,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		protected override void LoadHandles(MeshController meshController)
 		{
 			Mesh mesh = meshController.GetMesh();
-			var manager = World.Active.EntityManager;
+			if (mesh == null) return;
+			if (triangleHandlePrefab == null) return;
 
-			GameObject trianglePrefab = Resources.Load<GameObject>("TriangleHandle");
-			if (trianglePrefab == null) return;
-
-			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(trianglePrefab, World.Active);
+			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
 
 			Vector3[] vertices = mesh.vertices;
 			int[] triangles = mesh.triangles;
@@ -54,6 +61,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 				manager.SetComponentData(entity, new TriangleHandleData()
 				{
+					entity = entity,
 					positionsDirty = true,
 					indicesDirty = true,
 					meshID = meshController.meshID,
@@ -75,6 +83,47 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			TriangleHandleUpdateSystem.RefreshAll();
 			loaded = true;
 		}
+		#endregion
+
+
+		#region Create
+		public static TriangleHandleData Create(VertexHandleData vertexDataA, VertexHandleData vertexDataB, VertexHandleData vertexDataC)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
+
+			var bufferA = manager.GetBuffer<VertexAddressBufferElement>(vertexDataA.entity);
+			var bufferB = manager.GetBuffer<VertexAddressBufferElement>(vertexDataB.entity);
+			var bufferC = manager.GetBuffer<VertexAddressBufferElement>(vertexDataC.entity);
+
+			TriangleHandleData result = new TriangleHandleData()
+			{
+				entity = newEntity,
+				positionsDirty = true,
+				indicesDirty = true,
+				meshID = vertexDataA.meshID,
+
+				vertexIDA = vertexDataA.vertexID,
+				vertexIndexA = bufferA[0].address.vertexIndex,
+				positionA = vertexDataA.globalPosition,
+
+				vertexIDB = vertexDataB.vertexID,
+				vertexIndexB = bufferB[0].address.vertexIndex,
+				positionB = vertexDataB.globalPosition,
+
+				vertexIDC = vertexDataC.vertexID,
+				vertexIndexC = bufferC[0].address.vertexIndex,
+				positionC = vertexDataC.globalPosition
+			};
+
+
+			manager.SetComponentData(newEntity, result);
+			manager.RemoveComponent<Prefab>(newEntity);
+			manager.SetName(newEntity, "New TriangleHandleData [" + vertexDataA.vertexID + "," + vertexDataB.vertexID + "," + vertexDataC.vertexID + "]");
+			return result;
+		}
+
 		#endregion
 	}
 }

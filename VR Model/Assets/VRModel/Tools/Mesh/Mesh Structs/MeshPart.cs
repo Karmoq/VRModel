@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
@@ -63,8 +64,8 @@ namespace KAR.VRModel.Tools.Meshes
 			{
 				foreach (var vertex in vertices)
 				{
-					if (edge.edgeHandle.vertexIDA == vertex.vertexData.vertexID
-					|| edge.edgeHandle.vertexIDB == vertex.vertexData.vertexID)
+					if (edge.edgeHandle.vertexIDA == vertex.vertexHandleData.vertexID
+					|| edge.edgeHandle.vertexIDB == vertex.vertexHandleData.vertexID)
 					{
 						result.Add(vertex);
 					}
@@ -78,7 +79,10 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			MeshPart result = new MeshPart();
 			Dictionary<int, MeshVertex> edgeVertices = new Dictionary<int, MeshVertex>();
+			List<MeshEdge> borderEdges = new List<MeshEdge>();
 
+			#region Gathering
+			// Gather all edges and vertices on the border
 			foreach (var edge in edges)
 			{
 				int counter = 0;
@@ -95,7 +99,7 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 				if (counter == 1)
 				{
-					result.edges.Add(edge);
+					borderEdges.Add(edge);
 
 					foreach (var vertex in GetVertices(edge))
 					{
@@ -106,12 +110,88 @@ namespace KAR.VRModel.Tools.Meshes
 					}
 				}
 			}
-			result.vertices.AddRange(edgeVertices.Values);
+			#endregion
+
+			if (edgeVertices.Count == 0) return result;
+			#region Sorting
+			// Sort the edges into one consistent line
+			// This is achieved by "wandering" along the edges. 
+			// We start at one vertex, find an edge that has that vertex on one of its ends.
+			// We add the vertex and the edge to the result.
+			// We jump to the other side of the edge and remove the edge to prevent the algorithm from turning around
+			List<MeshVertex> resultVertices = new List<MeshVertex>();
+			int currentVertexID = edgeVertices.Keys.Min(); // The starting point of the loop
+			resultVertices.Add(edgeVertices[currentVertexID]); // Add the first vertex to the result
+
+			int timeOut = 0;
+			// As long as there are vertices not yet analyzed, continue on
+
+			while (edgeVertices.Count > 0 && timeOut < 10000)
+			{
+				timeOut++;
+				bool found = false;
+				for (int i = 0; i < borderEdges.Count; i++)
+				{
+					MeshEdge edge = borderEdges[i];
+
+					if (edge.edgeHandle.vertexIDA == currentVertexID)
+					{
+						result.edges.Add(edge); // Add the edge to the result
+						borderEdges.RemoveAt(i); // Remove the edge to prevent turning around
+
+						// change the current VertexID to the opposite ID of the edge
+						currentVertexID = edge.edgeHandle.vertexIDB;
+
+						resultVertices.Add(edgeVertices[currentVertexID]);
+						edgeVertices.Remove(currentVertexID);
+						found = true;
+						break;
+					}
+					else if (edge.edgeHandle.vertexIDB == currentVertexID)
+					{
+						result.edges.Add(edge); // Add the edge to the result
+						borderEdges.RemoveAt(i); // Remove the edge to prevent turning around
+
+						// change the current VertexID to the opposite ID of the edge
+						currentVertexID = edge.edgeHandle.vertexIDA;
+
+						resultVertices.Add(edgeVertices[currentVertexID]);
+						edgeVertices.Remove(currentVertexID);
+						found = true;
+						break;
+					}
+				}
+
+				// if we did not find an edge, we add the current vertex, and "hop" to the next vertex
+				// This can happen when the ring is not continuous and the algorithm cant find an edge
+				if (!found)
+				{
+					resultVertices.Add(edgeVertices[currentVertexID]);
+					edgeVertices.Remove(currentVertexID);
+					if (edgeVertices.Count != 0) currentVertexID = edgeVertices.Keys.First();
+				}
+			}
+
+			if (resultVertices[0].vertexID == resultVertices[resultVertices.Count - 1].vertexID)
+			{
+				resultVertices.RemoveAt(resultVertices.Count - 1); // Remove last item as it should be the first;
+				Debug.Log("Removed double");
+			}
+
+			result.vertices = resultVertices;
+			#endregion
 			return result;
 		}
 		#endregion
 
 		#region Actions
+		public void Extrude(MeshPart extrudePart)
+		{
+			List<VertexPair> pairsForBridge = Separate(extrudePart); // Separate the part
+			MeshPart bridge = Bridge(pairsForBridge); // Create bridges between the separated part and the main mesh
+			bridge.ApplyChanges(World.Active.EntityManager); // Apply the bridge entities
+		}
+
 		/// <summary> Separates the meshPart from the mesh at every vertex. Returns list of vertexpairs that represent the old and the new vertices </summary>
 		public List<VertexPair> Separate(MeshPart separationPart)
 		{
@@ -135,7 +215,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			foreach (var vertex in separationPart.vertices)
 			{
-				int meshID = vertex.vertexData.meshID;
+				int meshID = vertex.vertexHandleData.meshID;
 
 				List<VertexAddress> newVertexAddresses = new List<VertexAddress>();
 
@@ -154,7 +234,7 @@ namespace KAR.VRModel.Tools.Meshes
 				#endregion
 
 				// Copy vertexHandle
-				VertexHandleData newVertexHandleData = VertexHandleManager.CreateCopy(vertex.vertexData, newVertexAddresses);
+				VertexHandleData newVertexHandleData = VertexHandleManager.CreateCopy(vertex.vertexHandleData, newVertexAddresses);
 
 				#region New Vertex
 				MeshVertex newVertex = new MeshVertex(
@@ -197,9 +277,53 @@ namespace KAR.VRModel.Tools.Meshes
 
 
 		/// <summary> Creates Bridges between all the vertexPairs </summary>
-		public void Bridge(List<VertexPair> vertexPairs)
+		public MeshPart Bridge(List<VertexPair> vertexPairs)
 		{
+			MeshPart result = new MeshPart();
 
+			Debug.Log(vertexPairs.Count);
+
+			for (int i = 0; i < vertexPairs.Count; i++)
+			{
+				VertexPair thisVertexPair = vertexPairs[i];
+				VertexPair nextVertexPair = (i == vertexPairs.Count - 1) ? vertexPairs[0] : vertexPairs[i + 1];
+
+				Debug.Log(thisVertexPair.vertexA.vertexID + " - " + nextVertexPair.vertexA.vertexID);
+
+				#region Edges
+				EdgeHandleData straightEdgeHandle = EdgeHandleManager.Create(
+					thisVertexPair.vertexA.vertexHandleData,
+					thisVertexPair.vertexB.vertexHandleData
+				);
+				result.edges.Add(new MeshEdge(straightEdgeHandle.entity, straightEdgeHandle, true));
+
+				EdgeHandleData diagonalEdgeHandle = EdgeHandleManager.Create(
+					thisVertexPair.vertexA.vertexHandleData,
+					nextVertexPair.vertexB.vertexHandleData
+				);
+				result.edges.Add(new MeshEdge(diagonalEdgeHandle.entity, diagonalEdgeHandle, true));
+				#endregion
+
+
+				#region Triangles
+				TriangleHandleData firstTriangle = TriangleHandleManager.Create(
+					thisVertexPair.vertexA.vertexHandleData,
+					nextVertexPair.vertexB.vertexHandleData,
+					thisVertexPair.vertexB.vertexHandleData
+				);
+				result.triangles.Add(new MeshTriangle(firstTriangle.entity, firstTriangle, true));
+
+				TriangleHandleData secondTriangle = TriangleHandleManager.Create(
+					thisVertexPair.vertexA.vertexHandleData,
+					nextVertexPair.vertexA.vertexHandleData,
+					nextVertexPair.vertexB.vertexHandleData
+				);
+				result.triangles.Add(new MeshTriangle(secondTriangle.entity, secondTriangle, true));
+				#endregion
+			}
+
+			Debug.Log("Bridge Part: " + result.ToString());
+			return result;
 		}
 		#endregion
 

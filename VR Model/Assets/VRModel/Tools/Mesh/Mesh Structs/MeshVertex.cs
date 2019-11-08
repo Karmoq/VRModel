@@ -10,16 +10,16 @@ namespace KAR.VRModel.Tools.Meshes
 	public class MeshVertex
 	{
 		public Entity entity;
-		public VertexHandleData vertexData;
+		public VertexHandleData vertexHandleData;
 
-		public int vertexID => vertexData.vertexID;
+		public int vertexID => vertexHandleData.vertexID;
 		public List<VertexAddress> vertexAddresses = new List<VertexAddress>();
 		public bool dirty;
 
 		public MeshVertex(Entity entity, VertexHandleData vertexData, List<VertexAddress> vertexAddresses, bool dirty = false)
 		{
 			this.entity = entity;
-			this.vertexData = vertexData;
+			this.vertexHandleData = vertexData;
 			this.vertexAddresses = vertexAddresses;
 			this.dirty = dirty;
 		}
@@ -42,8 +42,8 @@ namespace KAR.VRModel.Tools.Meshes
 			if (dirty)
 			{
 				dirty = false;
-				vertexData.dirty = true;
-				manager.SetComponentData(entity, vertexData);
+				vertexHandleData.dirty = true;
+				manager.SetComponentData(entity, vertexHandleData);
 				var buffer = manager.GetBuffer<VertexAddressBufferElement>(entity);
 				buffer.Clear();
 				foreach (var address in vertexAddresses)
@@ -55,7 +55,7 @@ namespace KAR.VRModel.Tools.Meshes
 			return false;
 		}
 
-		public static implicit operator int(MeshVertex v) { return v.vertexData.vertexID; }
+		public static implicit operator int(MeshVertex v) { return v.vertexHandleData.vertexID; }
 	}
 
 	public struct VertexPair
