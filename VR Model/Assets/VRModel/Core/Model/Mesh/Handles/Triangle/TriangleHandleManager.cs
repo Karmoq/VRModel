@@ -3,12 +3,12 @@ using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
-using static KAR.VRModel.Core.Meshes.MeshController;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
 	public class TriangleHandleManager : HandleManager
 	{
+		#region Prefabs
 		private static GameObject _triangleHandlePrefab;
 		public static GameObject triangleHandlePrefab
 		{
@@ -18,6 +18,26 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				return _triangleHandlePrefab;
 			}
 		}
+
+		private static Entity _triangleHandlePrefabEntity = Entity.Null;
+		public static Entity triangleHandlePrefabEntity
+		{
+			get
+			{
+				if (_triangleHandlePrefabEntity == Entity.Null)
+				{
+					if (triangleHandlePrefab != null)
+					{
+						_triangleHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
+					}
+				}
+				return _triangleHandlePrefabEntity;
+			}
+		}
+		#endregion
+
+
+
 		public override void Enable()
 		{
 			if (!loaded)
@@ -37,14 +57,13 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			if (mesh == null) return;
 			if (triangleHandlePrefab == null) return;
 
-			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
 
 			Vector3[] vertices = mesh.vertices;
 			int[] triangles = mesh.triangles;
 
 			#region Entity Creation
 			NativeArray<Entity> entities = new NativeArray<Entity>((int)(triangles.Length / 3), Allocator.Temp);
-			manager.Instantiate(prefabEntity, entities);
+			manager.Instantiate(triangleHandlePrefabEntity, entities);
 
 			for (int i = 0; i < triangles.Length; i += 3)
 			{
@@ -77,7 +96,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 
 			entities.Dispose();
-			manager.DestroyEntity(prefabEntity);
 			#endregion
 
 			TriangleHandleUpdateSystem.RefreshAll();
@@ -91,7 +109,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			EntityManager manager = World.Active.EntityManager;
 
-			Entity newEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
+			Entity newEntity = manager.Instantiate(triangleHandlePrefabEntity);
 
 			var bufferA = manager.GetBuffer<VertexAddressBufferElement>(vertexDataA.entity);
 			var bufferB = manager.GetBuffer<VertexAddressBufferElement>(vertexDataB.entity);

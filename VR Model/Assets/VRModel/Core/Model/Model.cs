@@ -64,6 +64,13 @@ namespace KAR.VRModel.Core
 			AssetDatabase.SaveAssets();
 			return model;
 		}
+
+
+		public bool IsValid()
+		{
+			if (prefab == null) return false;
+			return true;
+		}
 		#endregion
 
 		#region Runtime only

@@ -258,9 +258,19 @@ namespace KAR.VRModel.Tools.Meshes
 		#region Actions
 		public void Extrude(MeshPart extrudePart)
 		{
+			var watch = new System.Diagnostics.Stopwatch();
+			watch.Start();
 			List<VertexPair> pairsForBridge = Separate(extrudePart); // Separate the part
+																	 // Debug.Log("Separation time: " + watch.ElapsedMilliseconds);
+			watch.Restart();
+
+
 			MeshPart bridge = Bridge(pairsForBridge); // Create bridges between the separated part and the main mesh
+													  // Debug.Log("Bridge time: " + watch.ElapsedMilliseconds);
+
+			watch.Restart();
 			bridge.ApplyChanges(World.Active.EntityManager); // Apply the bridge entities
+															 // Debug.Log("Bridge Application time: " + watch.ElapsedMilliseconds);
 		}
 
 		/// <summary> Separates the meshPart from the mesh at every vertex. Returns list of vertexpairs that represent the old and the new vertices </summary>
@@ -271,10 +281,8 @@ namespace KAR.VRModel.Tools.Meshes
 
 			// Create copies of the edges since they moved with the meshpart and we need some on the main mesh
 			// We have to do this first as the edges will be edited later
-			foreach (var edge in separationPart.edges)
-			{
-				EdgeHandleManager.CreateCopy(edge.edgeHandle);
-			}
+			EdgeHandleManager.CreateCopy(separationPart.edges.Select(e => e.edgeHandle).ToArray());
+
 
 			// Remove the seperation vertices as they will remain on the old mesh
 			foreach (var vertex in separationPart.vertices)
@@ -282,15 +290,17 @@ namespace KAR.VRModel.Tools.Meshes
 				this.vertices.Remove(vertex);
 			}
 
+			#region Create Vertices
 			List<MeshVertex> newVertices = new List<MeshVertex>();
 
+			List<VertexHandleManager.VertexHandleWithAddresses> cache = new List<VertexHandleManager.VertexHandleWithAddresses>();
 			foreach (var vertex in separationPart.vertices)
 			{
 				int meshID = vertex.vertexHandleData.meshID;
 
 				List<VertexAddress> newVertexAddresses = new List<VertexAddress>();
 
-				#region Get New Indices
+				#region Get new Indices
 				// Get new indices from the meshes for the new vertices
 				if (vertexCounts.ContainsKey(meshID))
 				{
@@ -304,25 +314,31 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 				#endregion
 
-				// Copy vertexHandle
-				VertexHandleData newVertexHandleData = VertexHandleManager.CreateCopy(vertex.vertexHandleData, newVertexAddresses);
-
-				#region New Vertex
-				MeshVertex newVertex = new MeshVertex(
-					newVertexHandleData.entity,
-					newVertexHandleData,
-					newVertexAddresses,
-					true
-				);
-
-				newVertices.Add(newVertex); // Cache the new vertices to prevent collection modification while iterating
-				#endregion
-
-				vertexPairs.Add(new VertexPair(vertex, newVertex));
+				cache.Add(new VertexHandleManager.VertexHandleWithAddresses(vertex.vertexHandleData, newVertexAddresses));
 			}
 
 			this.vertices.AddRange(newVertices); // Add the new vertices to this meshPart
 
+			// Create all the new VertexHandles
+			var newVertexHandles = VertexHandleManager.CreateCopy(cache.ToArray());
+			for (int i = 0; i < newVertexHandles.Count; i++)
+			{
+				VertexHandleManager.VertexHandleWithAddresses entry = newVertexHandles[i];
+
+				#region New Vertex
+				MeshVertex newVertex = new MeshVertex(
+					entry.vertexHandleData.entity,
+					entry.vertexHandleData,
+					entry.addresses,
+					true
+				);
+				newVertices.Add(newVertex); // Cache the new vertices to prevent collection modification while iterating
+				#endregion
+
+				// Add a new VertexPair
+				vertexPairs.Add(new VertexPair(separationPart.vertices[i], newVertex));
+			}
+			#endregion
 
 			#region Update handles
 			// Replace Edge Indices
@@ -336,9 +352,6 @@ namespace KAR.VRModel.Tools.Meshes
 			{
 				triangle.ReplaceVertices(vertexPairs);
 			}
-
-
-
 			#endregion
 
 			// Tell the meshupdatesystem that there are dirty triangles and that they need to be reloaded
@@ -351,6 +364,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public MeshPart Bridge(List<VertexPair> vertexPairs)
 		{
 			MeshPart result = new MeshPart();
+
 
 			for (int i = 0; i < vertexPairs.Count; i++)
 			{
@@ -394,6 +408,17 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 		#endregion
 
+
+
+
+		#region Utility
+
+
+		#endregion
+
+
+
+		#region Debug
 		public bool debugApply = false;
 		public void ApplyChanges(EntityManager manager)
 		{
@@ -432,5 +457,6 @@ namespace KAR.VRModel.Tools.Meshes
 			+ edges.Count + " Edges \n"
 			+ triangles.Count + " Triangles \n";
 		}
+		#endregion
 	}
 }

@@ -23,6 +23,22 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 		}
 
+		private static Entity _vertexHandlePrefabEntity = Entity.Null;
+		public static Entity vertexHandlePrefabEntity
+		{
+			get
+			{
+				if (_vertexHandlePrefabEntity == Entity.Null)
+				{
+					if (vertexHandlePrefab != null)
+					{
+						_vertexHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexHandlePrefab, World.Active);
+					}
+				}
+				return _vertexHandlePrefabEntity;
+			}
+		}
+
 		protected void Awake()
 		{
 		}
@@ -75,11 +91,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			#endregion
 
 			// Create a prefab entity for cloning
-			Entity prefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexHandlePrefab, World.Active);
 
 			// Create Entities
 			NativeArray<Entity> vertexHandleEntityArray = new NativeArray<Entity>(vertexGroups.Count, Allocator.Temp);
-			manager.Instantiate(prefabEntity, vertexHandleEntityArray);
+			manager.Instantiate(vertexHandlePrefabEntity, vertexHandleEntityArray);
 
 			int e = 0;
 			foreach (var group in vertexGroups)
@@ -116,26 +131,25 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			vertexHandleEntityArray.Dispose();
 
-			manager.DestroyEntity(prefabEntity);
 			loaded = true;
 
-			Debug.Log("Loaded " + vertexGroups.Count + " VertexHandles");
+			// Debug.Log("Loaded " + vertexGroups.Count + " VertexHandles");
 		}
 		#endregion
 
 		#region Create
 		/// <summary> Creates a new entity with a copy of the original component (except for vertexID and entity). </summary>
-		public static VertexHandleData CreateCopy(VertexHandleData original, List<VertexAddress> vertexAdresses)
+		public static VertexHandleData CreateCopy(VertexHandleWithAddresses original)
 		{
 			EntityManager manager = World.Active.EntityManager;
 
-			Entity newEntity = manager.Instantiate(original.entity);
+			Entity newEntity = manager.Instantiate(original.vertexHandleData.entity);
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
 				GetNextVertexID(),
-				original.meshID,
-				original.globalPosition,
+				original.vertexHandleData.meshID,
+				original.vertexHandleData.globalPosition,
 				true
 			);
 
@@ -143,11 +157,65 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			var buffer = manager.GetBuffer<VertexAddressBufferElement>(newEntity);
 			buffer.Clear();
-			foreach (var address in vertexAdresses)
+			foreach (var address in original.addresses)
 			{
 				buffer.Add(address);
 			}
+
+			manager.AddComponentData<NonUniformScale>(newEntity, new NonUniformScale());
+			manager.SetName(newEntity, "Vertex Handle [" + result.vertexID + "]");
+
 			return result;
+		}
+
+		/// <summary> A vertexHandle with a list of its addresses </summary>
+		public struct VertexHandleWithAddresses
+		{
+			public VertexHandleData vertexHandleData;
+			public List<VertexAddress> addresses;
+
+			public VertexHandleWithAddresses(VertexHandleData vertexHandleData, List<VertexAddress> addresses)
+			{
+				this.vertexHandleData = vertexHandleData;
+				this.addresses = addresses;
+			}
+		}
+		public static List<VertexHandleWithAddresses> CreateCopy(params VertexHandleWithAddresses[] originals)
+		{
+			List<VertexHandleWithAddresses> results = new List<VertexHandleWithAddresses>();
+			EntityManager manager = World.Active.EntityManager;
+
+			NativeArray<Entity> entities = new NativeArray<Entity>(originals.Length, Allocator.Temp); // Create a new Buffer array for the new entities
+			manager.Instantiate(vertexHandlePrefabEntity, entities); // Instantiate / Copy the prefabEntity into every entitiy in entities
+			for (int i = 0; i < entities.Length; i++)
+			{
+				VertexHandleWithAddresses original = originals[i];
+				Entity newEntity = entities[i];
+
+				VertexHandleData newData = new VertexHandleData(
+					newEntity,
+					GetNextVertexID(),
+					original.vertexHandleData.meshID,
+					original.vertexHandleData.globalPosition,
+					true
+				);
+
+				manager.SetComponentData(newEntity, newData);
+
+				var buffer = manager.AddBuffer<VertexAddressBufferElement>(newEntity);
+				foreach (var address in original.addresses)
+				{
+					buffer.Add(address);
+				}
+				manager.AddComponentData<NonUniformScale>(newEntity, new NonUniformScale());
+				manager.SetName(newEntity, "Vertex Handle [" + newData.vertexID + "]");
+
+				results.Add(new VertexHandleWithAddresses(newData, new List<VertexAddress>(original.addresses)));
+			}
+			entities.Dispose();
+
+			// Debug.Log("Created " + results.Count + " new VertexHandles");
+			return results;
 		}
 		#endregion
 

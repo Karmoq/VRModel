@@ -52,9 +52,15 @@ namespace KAR.VRModel.Core
 		#region Prefab Mode
 		public void LaunchPrefabMode(Model model)
 		{
-			VRMPrefabModeController.Launch(model);
-
-			mode = Mode.PrefabMode;
+			if (model.IsValid())
+			{
+				VRMPrefabModeController.Launch(model);
+				mode = Mode.PrefabMode;
+			}
+			else
+			{
+				Debug.LogError("Could not load model " + model + ". Validation failed");
+			}
 		}
 		#endregion
 
