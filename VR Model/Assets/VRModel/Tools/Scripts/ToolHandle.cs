@@ -31,9 +31,12 @@ namespace KAR.VRModel.Tools
 
 		protected virtual void Update()
 		{
-			lastFrameMatrix = transform.localToWorldMatrix;
-
 			UpdateSettings();
+
+		}
+		protected virtual void LateUpdate()
+		{
+			lastFrameMatrix = transform.localToWorldMatrix;
 		}
 
 		protected virtual void UpdateSettings() { }

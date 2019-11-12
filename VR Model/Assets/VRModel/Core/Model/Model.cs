@@ -12,6 +12,7 @@ namespace KAR.VRModel.Core
 	{
 		#region Files
 		public GameObject prefab; // Prefab that can be used in scene
+		public GameObject originalPrefab;
 		public History history; // The current history of this file
 		public List<Mesh> meshes = new List<Mesh>(); // The edited meshes for the models
 
@@ -47,22 +48,37 @@ namespace KAR.VRModel.Core
 			Model model = CreateInstance<Model>(); // Create a new Scriptable Object instance
 			AssetDatabase.CreateAsset(model, savePath); // Create a new Asset out of it
 
-			if (createNewPrefab || PrefabUtility.GetPrefabAssetType(originalPrefab) == PrefabAssetType.Model) // If the prefab is an imported "Model", we have to create a new prefab variant to be able to save the edits
-			{
-				// Validate the folder for the prefab
-				if (!AssetDatabase.IsValidFolder(model.saveFolder + "Prefab/"))
-				{
-					AssetDatabase.CreateFolder(model.saveFolder.TrimEnd('/'), "Prefab");
-				}
+			model.originalPrefab = originalPrefab;
+			model.prefab = CreatePrefab(originalPrefab, model.saveFolder, originalPrefab.name);
 
-				Object prefabInstance = PrefabUtility.InstantiatePrefab(originalPrefab); // Create a temporary instance
-				GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(prefabInstance as GameObject, model.saveFolder + "Prefab/" + model.name + ".prefab"); // Create the new prefab variant
-				DestroyImmediate(prefabInstance); // Cleanup the temporary instance
-				model.prefab = newPrefab; // Save the reference to the prefab variant
-			}
 
 			AssetDatabase.SaveAssets();
 			return model;
+		}
+
+		public static GameObject CreatePrefab(GameObject originalPrefab, string modelSaveFolder, string name)
+		{
+			// Validate the folder for the prefab
+			if (!AssetDatabase.IsValidFolder(modelSaveFolder + "Prefab"))
+			{
+				AssetDatabase.CreateFolder(modelSaveFolder.TrimEnd('/'), "Prefab");
+			}
+
+			Object prefabInstance = PrefabUtility.InstantiatePrefab(originalPrefab); // Create a temporary instance
+			GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(prefabInstance as GameObject, modelSaveFolder + "Prefab/" + name + ".prefab"); // Create the new prefab variant
+			DestroyImmediate(prefabInstance); // Cleanup the temporary instance
+			return newPrefab;
+		}
+
+		public void Recreate()
+		{
+			if (prefab != null) DestroyImmediate(prefab, true);
+			foreach (var mesh in meshes) DestroyImmediate(mesh, true);
+			meshes.Clear();
+
+			if (history != null) DestroyImmediate(history, true);
+
+			prefab = CreatePrefab(originalPrefab, saveFolder, name);
 		}
 
 

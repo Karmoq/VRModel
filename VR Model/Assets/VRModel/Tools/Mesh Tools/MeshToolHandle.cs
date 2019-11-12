@@ -25,7 +25,10 @@ namespace KAR.VRModel.Tools.Meshes
 
 			tool.previousHandleMode.AddOnStateDownListener(OnPreviousHandleMode, inputSource);
 			tool.nextHandleMode.AddOnStateDownListener(OnNextHandleMode, inputSource);
+			tool.scaleZone.AddOnChangeListener(OnColliderScaleChange, inputSource);
 		}
+
+
 
 		protected override void OnDisable()
 		{
@@ -33,6 +36,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			tool.previousHandleMode.RemoveOnStateDownListener(OnPreviousHandleMode, inputSource);
 			tool.nextHandleMode.RemoveOnStateDownListener(OnNextHandleMode, inputSource);
+			tool.scaleZone.RemoveOnChangeListener(OnColliderScaleChange, inputSource);
 		}
 
 		protected override void Update()
@@ -45,7 +49,7 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				MoveSelectedEntities(lastFrameMatrix.GetPosition() - globalMatrix.GetPosition());
+				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
 			}
 		}
 
@@ -76,10 +80,19 @@ namespace KAR.VRModel.Tools.Meshes
 			if (currentHandleMode < 0) currentHandleMode = maxHandleModeIndex;
 			else if (currentHandleMode > maxHandleModeIndex) currentHandleMode = 0;
 			Handles.SetMode((HandleMode)currentHandleMode);
-
 		}
 		#endregion
 
+		#region ColliderScale
+		private void OnColliderScaleChange(SteamVR_Action_Vector2 fromAction, SteamVR_Input_Sources fromSource, Vector2 axis, Vector2 delta)
+		{
+			float scale = this.scale.x;
+			scale += (delta.y * (scale * 0.1f)) * 0.5f;
+			scale = Mathf.Clamp(scale, 0.01f, 1f);
+
+			tool.colliderSetting.GetSetting(inputSource).scale = Vector3.one * scale;
+		}
+		#endregion
 		#endregion
 
 

@@ -13,7 +13,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void EndAction()
 		{
-			
+
 		}
 	}
 }

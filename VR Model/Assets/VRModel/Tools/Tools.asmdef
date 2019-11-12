@@ -10,7 +10,8 @@
         "SteamVR_Actions",
         "Unity.TextMeshPro",
         "ModelHistory",
-        "Unity.Collections"
+        "Unity.Collections",
+        "VRUI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

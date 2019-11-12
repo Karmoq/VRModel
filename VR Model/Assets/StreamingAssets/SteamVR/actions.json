@@ -6,6 +6,11 @@
       "requirement": "suggested"
     },
     {
+      "name": "/actions/VRUI/in/HeadSet",
+      "type": "boolean",
+      "requirement": "mandatory"
+    },
+    {
       "name": "/actions/VRTool_Mesh/in/ScaleZone",
       "type": "vector2"
     },

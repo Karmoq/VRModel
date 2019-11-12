@@ -119,6 +119,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 63664941765337722}
+  - component: {fileID: 8439147264370325425}
   - component: {fileID: 48157478440602144}
   - component: {fileID: 140700129743764046}
   m_Layer: 0
@@ -142,6 +143,18 @@ Transform:
   m_Father: {fileID: 66457852460093024}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8439147264370325425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67438070660486756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2e47210b9ca49344b7b541506fca480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!20 &48157478440602144
 Camera:
   m_ObjectHideFlags: 0

@@ -96,6 +96,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 		}
 
+		[BurstCompile]
 		public struct UpdateColliderJob : IJobForEach<TriangleHandleData, PhysicsCollider, LocalToWorld>
 		{
 			public bool forceUpdate;
@@ -107,15 +108,16 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					CollisionFilter filter = colliderData.Value.Value.Filter;
 					Matrix4x4 ltWMatrix = ((Matrix4x4)localToWorld.Value).inverse;
 
-					NativeArray<float3> points = new NativeArray<float3>(new float3[] {
-						ltWMatrix.MultiplyPoint(triangleData.positionA),
-						ltWMatrix.MultiplyPoint(triangleData.positionB),
-						ltWMatrix.MultiplyPoint(triangleData.positionC)
-					}, Allocator.Temp);
+					NativeArray<float3> points = new NativeArray<float3>(3, Allocator.Temp);
 
-					NativeArray<int> indices = new NativeArray<int>(new int[] {
-						0, 1, 2
-					}, Allocator.Temp);
+					points[0] = ltWMatrix.MultiplyPoint(triangleData.positionA);
+					points[1] = ltWMatrix.MultiplyPoint(triangleData.positionB);
+					points[2] = ltWMatrix.MultiplyPoint(triangleData.positionC);
+
+					NativeArray<int> indices = new NativeArray<int>(3, Allocator.Temp);
+					indices[0] = 0;
+					indices[1] = 1;
+					indices[2] = 2;
 
 					collider = Unity.Physics.MeshCollider.Create(points, indices, filter);
 					colliderData.Value = collider;
@@ -126,6 +128,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 		}
 
+		[BurstCompile]
 		public struct CleanJob : IJobForEach<TriangleHandleData>
 		{
 			public void Execute([WriteOnly] ref TriangleHandleData triangleData)

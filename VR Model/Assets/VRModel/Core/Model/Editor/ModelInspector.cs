@@ -50,6 +50,7 @@ namespace KAR.VRModel.Core
 					}
 				}
 
+
 				if (EditorApplication.isPlaying)
 				{
 					using (new EditorGUILayout.VerticalScope())
@@ -75,6 +76,14 @@ namespace KAR.VRModel.Core
 								}
 							}
 						}
+					}
+				}
+				else
+				{
+					if (GUILayout.Button("Recreate"))
+					{
+						instance.Recreate();
+						AssetDatabase.SaveAssets();
 					}
 				}
 

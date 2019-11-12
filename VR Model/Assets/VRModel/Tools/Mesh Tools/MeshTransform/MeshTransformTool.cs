@@ -7,11 +7,7 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-
-	/// <summary> Moves handles in a zone, depending on the mode </summary>
-	[CreateAssetMenu(menuName = "VRModel/Tools/Transform Tool")]
-	class TransformTool : MeshTool
+	public class MeshTransformTool : MeshTool
 	{
-		public MoveAction currentAction;
 	}
 }
