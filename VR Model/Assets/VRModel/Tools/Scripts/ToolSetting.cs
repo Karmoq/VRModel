@@ -11,26 +11,14 @@ using UnityEditor;
 namespace KAR.VRModel.Tools
 {
 	[System.Serializable]
-	public abstract class ToolSetting
+	public abstract class ToolSetting { }
+
+	[System.Serializable]
+	public abstract class ToolSetting<T> : ToolSetting
 	{
-		public Side side;
+		public T value;
 
-		public ToolSetting()
-		{
-			side = Side.None;
-		}
-		public ToolSetting(Side side)
-		{
-			this.side = side;
-		}
-
-		public enum Side
-		{
-			Left,
-			Right,
-			Both,
-			None
-		}
+		public static implicit operator T(ToolSetting<T> setting) { return setting.value; }
 	}
 
 	[System.Serializable]
@@ -42,10 +30,7 @@ namespace KAR.VRModel.Tools
 		public PerHandleSetting()
 		{
 			leftSetting = new T();
-			leftSetting.side = ToolSetting.Side.Left;
-
 			rightSetting = new T();
-			rightSetting.side = ToolSetting.Side.Right;
 		}
 
 		public T GetSetting(SteamVR_Input_Sources inputSource)
@@ -60,7 +45,17 @@ namespace KAR.VRModel.Tools
 			}
 			return null;
 		}
-
-
 	}
+
+
+	#region Color
+	[System.Serializable]
+	public class ColorSetting : ToolSetting<Color>
+	{
+		public ColorSetting()
+		{
+			value = Color.white;
+		}
+	}
+	#endregion
 }

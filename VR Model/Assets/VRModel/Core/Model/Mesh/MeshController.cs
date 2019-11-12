@@ -213,7 +213,10 @@ namespace KAR.VRModel.Core.Meshes
 
 			if (isExternalMesh) // if the mesh we edited was external, we have to create a new asset for it
 			{
-				AssetDatabase.CreateAsset(mesh, modelFolder + mesh.name + ".mesh");
+				string assetName = modelFolder + mesh.name + ".mesh";
+				assetName = assetName.Replace(':', '_');
+				assetName = assetName.Replace("(Clone)", "");
+				AssetDatabase.CreateAsset(mesh, assetName);
 				model.meshes.Add(mesh);
 				AssetDatabase.SaveAssets();
 			} // otherwise, AssetDatabase.SaveAssets should save the internal mesh

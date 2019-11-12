@@ -27,11 +27,12 @@ namespace KAR.VRModel.Tools.Meshes
 			// Debug.Log("Time to gather meshPart: " + watch.ElapsedMilliseconds);
 
 			MeshPart meshToSeparate = new MeshPart(vertices, edges, triangles);
-			Debug.Log("SeparationMesh: " + meshToSeparate.ToString());
+			// Debug.Log("SeparationMesh: " + meshToSeparate.ToString());
 
 			MeshPart border = meshToSeparate.GetBorder(); // The ring of edges and vertices around the meshToSeparate
 			if (border == null) Debug.LogWarning("No border found");
-			Debug.Log("Border " + border.ToString());
+
+			Debug.Log($"Border {border.ToString()}");
 
 			meshToSeparate.Extrude(border);
 

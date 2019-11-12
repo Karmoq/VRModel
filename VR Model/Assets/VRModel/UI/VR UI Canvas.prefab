@@ -164,11 +164,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1118875501813664766, guid: 364bae431bd41424fb0a608f61d42172,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: aacfcbfe97698fe45a58b3739ed68da7, type: 2}
     - target: {fileID: 5545496232196887906, guid: 364bae431bd41424fb0a608f61d42172,
         type: 3}
       propertyPath: m_Mesh
@@ -261,6 +256,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1118875501813664766, guid: 364bae431bd41424fb0a608f61d42172,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 509a92bbd3a228648a41c8fc916d58da, type: 2}
+    - target: {fileID: 5545496232196887906, guid: 364bae431bd41424fb0a608f61d42172,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7388048439332467058, guid: 364bae431bd41424fb0a608f61d42172,
         type: 3}
       propertyPath: m_textInfo.characterCount
@@ -281,22 +286,12 @@ PrefabInstance:
       propertyPath: m_textInfo.pageCount
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1118875501813664766, guid: 364bae431bd41424fb0a608f61d42172,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 509a92bbd3a228648a41c8fc916d58da, type: 2}
     - target: {fileID: 1852485240720963431, guid: 364bae431bd41424fb0a608f61d42172,
         type: 3}
       propertyPath: tool
       value: 
       objectReference: {fileID: -3092281658870903709, guid: 1f65411fd914db24e9fc822f44173fb1,
         type: 2}
-    - target: {fileID: 5545496232196887906, guid: 364bae431bd41424fb0a608f61d42172,
-        type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 364bae431bd41424fb0a608f61d42172, type: 3}
 --- !u!4 &2676582149670350618 stripped

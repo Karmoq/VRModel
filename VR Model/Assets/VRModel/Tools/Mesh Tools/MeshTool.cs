@@ -185,14 +185,14 @@ namespace KAR.VRModel.Tools.Meshes
 			public Vector3 scale = Vector3.one * 0.3f;
 			public ColliderType colliderType = ColliderType.Sphere;
 			public Mesh colliderMesh;
-
-			public ColliderSetting() : base() { }
-			public ColliderSetting(Side side) : base(side) { }
 		}
 
 		[System.Serializable]
 		public class PerHandleColliderSetting : PerHandleSetting<ColliderSetting> { }
 		#endregion
+
+
+
 		#endregion
 	}
 }

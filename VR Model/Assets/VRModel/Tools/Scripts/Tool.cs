@@ -16,6 +16,7 @@ namespace KAR.VRModel.Tools
 	{
 		#region Settings
 		#region Shared
+		[SerializeField] public ColorSetting color;
 		[SerializeField] protected SteamVR_Action_Boolean uiButton;
 		[SerializeField] public SteamVR_Action_Boolean activateAction;
 		#endregion

@@ -4,6 +4,8 @@
 [Bb]uild/
 [Bb]uilds/
 Assets/AssetStoreTools*
+VR Model/Assets/TestGrounds/Imports*
+!VR Model/Assets/TestGrounds/
 
 # Visual Studio cache directory
 .vs/

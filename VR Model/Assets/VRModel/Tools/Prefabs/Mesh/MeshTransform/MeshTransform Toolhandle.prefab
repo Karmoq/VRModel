@@ -24,7 +24,7 @@ PrefabInstance:
     - target: {fileID: 3200389470288783564, guid: c88b186ecbf36e1418286d7f7855c10f,
         type: 3}
       propertyPath: m_Name
-      value: Mesh Tool Handle Variant
+      value: MeshTransform Toolhandle
       objectReference: {fileID: 0}
     - target: {fileID: 3200389470288783560, guid: c88b186ecbf36e1418286d7f7855c10f,
         type: 3}
@@ -81,6 +81,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1663057311, guid: c88b186ecbf36e1418286d7f7855c10f, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 532a274b99aef7741bbf19a8842eb8c6, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c88b186ecbf36e1418286d7f7855c10f, type: 3}
 --- !u!1 &2345396265844539464 stripped

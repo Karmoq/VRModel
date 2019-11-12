@@ -49,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tool: {fileID: -2888186462993193464, guid: 1f65411fd914db24e9fc822f44173fb1, type: 2}
   nameText: {fileID: 7388048439332467058}
+  meshRenderer: {fileID: 1118875501813664766}
 --- !u!33 &1118875501813664765
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -75,7 +76,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -234,7 +235,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ExtrudeTool
+  m_text: Tool name
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -303,10 +304,10 @@ MonoBehaviour:
   m_margin: {x: 0.05, y: 0, z: 0.05, w: 0}
   m_textInfo:
     textComponent: {fileID: 7388048439332467058}
-    characterCount: 11
+    characterCount: 9
     spriteCount: 0
-    spaceCount: 0
-    wordCount: 1
+    spaceCount: 1
+    wordCount: 2
     linkCount: 0
     lineCount: 1
     pageCount: 1

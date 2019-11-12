@@ -19,6 +19,8 @@ namespace KAR.VRModel.Tools.Meshes
 		protected Mesh colliderMesh => tool.colliderSetting.GetSetting(inputSource).colliderMesh;
 		protected Vector3 scale => tool.colliderSetting.GetSetting(inputSource).scale;
 
+		protected MeshRenderer colliderRenderer;
+
 		protected override void OnEnable()
 		{
 			base.OnEnable();
@@ -26,6 +28,15 @@ namespace KAR.VRModel.Tools.Meshes
 			tool.previousHandleMode.AddOnStateDownListener(OnPreviousHandleMode, inputSource);
 			tool.nextHandleMode.AddOnStateDownListener(OnNextHandleMode, inputSource);
 			tool.scaleZone.AddOnChangeListener(OnColliderScaleChange, inputSource);
+
+			if (colliderRenderer == null) colliderRenderer = GetComponent<MeshRenderer>();
+
+			if (colliderRenderer != null)
+			{
+				Color color = tool.color;
+				color.a = 0.5f;
+				colliderRenderer.material.color = color;
+			}
 		}
 
 
@@ -86,8 +97,8 @@ namespace KAR.VRModel.Tools.Meshes
 		#region ColliderScale
 		private void OnColliderScaleChange(SteamVR_Action_Vector2 fromAction, SteamVR_Input_Sources fromSource, Vector2 axis, Vector2 delta)
 		{
-			float scale = this.scale.x;
-			scale += (delta.y * (scale * 0.1f)) * 0.5f;
+			float scale = tool.colliderSetting.GetSetting(inputSource).scale.x;
+			scale += (axis.y * (scale * 0.1f)) * 0.5f;
 			scale = Mathf.Clamp(scale, 0.01f, 1f);
 
 			tool.colliderSetting.GetSetting(inputSource).scale = Vector3.one * scale;

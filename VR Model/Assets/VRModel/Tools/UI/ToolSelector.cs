@@ -11,9 +11,18 @@ namespace KAR.VRModel.Tools
 		public Tool tool;
 
 
-		#region ToolInfo
+		#region Components
 		public TMPro.TMP_Text nameText;
+		public MeshRenderer meshRenderer;
 		#endregion
+
+		private void Start()
+		{
+			if (meshRenderer != null && tool != null)
+			{
+				meshRenderer.material.color = tool.color.value;
+			}
+		}
 
 		public void Update()
 		{

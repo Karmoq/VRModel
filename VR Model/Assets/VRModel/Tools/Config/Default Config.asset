@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1aa08122ca0e900468c355b904070985, type: 3}
   m_Name: TransformTool
   m_EditorClassIdentifier: 
+  color:
+    value: {r: 1, g: 0, b: 0, a: 1}
   uiButton:
     actionPath: /actions/VRUI/in/UIButton
     needsReinit: 0
@@ -31,13 +33,11 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      side: 0
       scale: {x: 0.3, y: 0.3, z: 0.3}
       colliderType: 1
       colliderMesh: {fileID: 0}
     rightSetting:
-      side: 1
-      scale: {x: 0.3, y: 0.3, z: 0.3}
+      scale: {x: 0.29654762, y: 0.29654762, z: 0.29654762}
       colliderType: 1
       colliderMesh: {fileID: 0}
 --- !u!114 &-2888186462993193464
@@ -52,13 +52,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0d8514d5b1d9a748a74d8e4537b95cc, type: 3}
   m_Name: ExtrudeTool
   m_EditorClassIdentifier: 
+  color:
+    value: {r: 1, g: 0.2509804, b: 0, a: 1}
   uiButton:
     actionPath: /actions/VRUI/in/UIButton
     needsReinit: 0
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
-  toolHandlePrefab: {fileID: 7941140331920145051, guid: eedaa87e6ef64ef4b803dd9738211f29,
+  toolHandlePrefab: {fileID: 8277590459444856042, guid: f13d7f3fdd074ef4aba8b86d7d3658c4,
     type: 3}
   previousHandleMode:
     actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
@@ -71,12 +73,10 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      side: 0
-      scale: {x: 0.2, y: 0.2, z: 0.2}
+      scale: {x: 0.07050195, y: 0.07050195, z: 0.07050195}
       colliderType: 1
       colliderMesh: {fileID: 0}
     rightSetting:
-      side: 1
       scale: {x: 0.3, y: 0.3, z: 0.3}
       colliderType: 1
       colliderMesh: {fileID: 0}
