@@ -1,0 +1,24 @@
+{
+    "name": "Tools",
+    "references": [
+        "Unity.Physics",
+        "Unity.Physics.Hybrid",
+        "Unity.Mathematics",
+        "VRMControl",
+        "Unity.Entities",
+        "SteamVR",
+        "SteamVR_Actions",
+        "Unity.TextMeshPro",
+        "ModelHistory",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

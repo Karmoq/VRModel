@@ -1,0 +1,28 @@
+{
+    "name": "VRMControl",
+    "references": [
+        "ModelHistory",
+        "KARUtility",
+        "Unity.Entities",
+        "Unity.Entities.Editor",
+        "Unity.Mathematics",
+        "Unity.Entities.Hybrid",
+        "Unity.Transforms",
+        "Unity.Physics",
+        "Unity.Collections",
+        "Unity.Rendering.Hybrid",
+        "ECSUtility.Colliders",
+        "Unity.Burst",
+        "SteamVR_Actions",
+        "SteamVR"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

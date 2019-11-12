@@ -12,8 +12,6 @@ namespace KAR.VRModel.UI
 	{
 
 
-
-
 		#region Follow Mode
 		public FollowMode followMode; // The mode this canvas is in
 		public SteamVR_Input_Sources followSource; // The headset in FollowMode.HMD or the tracker in FollowMode.Tracker

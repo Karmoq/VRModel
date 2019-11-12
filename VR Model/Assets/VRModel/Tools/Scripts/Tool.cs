@@ -1,0 +1,50 @@
+﻿using System;
+using UnityEngine;
+using Valve.VR;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+namespace KAR.VRModel.Tools
+{
+
+	/// <summary>
+	/// Responsible for settings and creating toolHandles
+	/// Contains the algorithms needed for the actions
+	/// </summary>
+	public abstract class Tool : ScriptableObject
+	{
+		#region Settings
+		#region Shared
+		[SerializeField] protected SteamVR_Action_Boolean uiButton;
+		[SerializeField] public SteamVR_Action_Boolean activateAction;
+		#endregion
+		#endregion
+
+		public GameObject toolHandlePrefab;
+		public virtual ToolHandle CreateToolHandle(VRToolController toolController)
+		{
+			if (toolHandlePrefab != null)
+			{
+				ToolHandle result = GameObject.Instantiate(toolHandlePrefab).GetComponent<ToolHandle>();
+				result.enabled = false;
+				result.Initialize(toolController);
+				result.enabled = true;
+				return result;
+			}
+			return null;
+		}
+
+
+		#region Editor
+		public virtual void OnInspectorGUI()
+		{
+			DrawHeaderGUI();
+		}
+		protected virtual void DrawHeaderGUI()
+		{
+			EditorGUILayout.LabelField(name);
+		}
+		#endregion
+	}
+}

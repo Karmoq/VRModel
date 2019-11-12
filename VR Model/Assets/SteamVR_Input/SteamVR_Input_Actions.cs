@@ -19,17 +19,17 @@ namespace Valve.VR
         
         private static SteamVR_Action_Boolean p_vRUI_UIButton;
         
-        private static SteamVR_Action_Boolean p_vRTool_Move_Activate;
+        private static SteamVR_Action_Vector2 p_vRTool_Mesh_ScaleZone;
         
-        private static SteamVR_Action_Vector2 p_vRTool_Move_ScaleZone;
+        private static SteamVR_Action_Boolean p_vRTool_Mesh_NextHandleMode;
         
-        private static SteamVR_Action_Boolean p_vRTool_Move_NextHandleMode;
+        private static SteamVR_Action_Boolean p_vRTool_Mesh_PreviousHandleMode;
         
-        private static SteamVR_Action_Boolean p_vRTool_Move_PreviousHandleMode;
+        private static SteamVR_Action_Vibration p_vRTool_Mesh_OnActivate;
         
-        private static SteamVR_Action_Vibration p_vRTool_Move_OnActivate;
+        private static SteamVR_Action_Pose p_vRTools_Controller;
         
-        private static SteamVR_Action_Pose p_main_Controller;
+        private static SteamVR_Action_Boolean p_vRTools_Activate;
         
         public static SteamVR_Action_Boolean vRUI_UIButton
         {
@@ -39,51 +39,51 @@ namespace Valve.VR
             }
         }
         
-        public static SteamVR_Action_Boolean vRTool_Move_Activate
+        public static SteamVR_Action_Vector2 vRTool_Mesh_ScaleZone
         {
             get
             {
-                return SteamVR_Actions.p_vRTool_Move_Activate.GetCopy<SteamVR_Action_Boolean>();
+                return SteamVR_Actions.p_vRTool_Mesh_ScaleZone.GetCopy<SteamVR_Action_Vector2>();
             }
         }
         
-        public static SteamVR_Action_Vector2 vRTool_Move_ScaleZone
+        public static SteamVR_Action_Boolean vRTool_Mesh_NextHandleMode
         {
             get
             {
-                return SteamVR_Actions.p_vRTool_Move_ScaleZone.GetCopy<SteamVR_Action_Vector2>();
+                return SteamVR_Actions.p_vRTool_Mesh_NextHandleMode.GetCopy<SteamVR_Action_Boolean>();
             }
         }
         
-        public static SteamVR_Action_Boolean vRTool_Move_NextHandleMode
+        public static SteamVR_Action_Boolean vRTool_Mesh_PreviousHandleMode
         {
             get
             {
-                return SteamVR_Actions.p_vRTool_Move_NextHandleMode.GetCopy<SteamVR_Action_Boolean>();
+                return SteamVR_Actions.p_vRTool_Mesh_PreviousHandleMode.GetCopy<SteamVR_Action_Boolean>();
             }
         }
         
-        public static SteamVR_Action_Boolean vRTool_Move_PreviousHandleMode
+        public static SteamVR_Action_Vibration vRTool_Mesh_OnActivate
         {
             get
             {
-                return SteamVR_Actions.p_vRTool_Move_PreviousHandleMode.GetCopy<SteamVR_Action_Boolean>();
+                return SteamVR_Actions.p_vRTool_Mesh_OnActivate.GetCopy<SteamVR_Action_Vibration>();
             }
         }
         
-        public static SteamVR_Action_Vibration vRTool_Move_OnActivate
+        public static SteamVR_Action_Pose vRTools_Controller
         {
             get
             {
-                return SteamVR_Actions.p_vRTool_Move_OnActivate.GetCopy<SteamVR_Action_Vibration>();
+                return SteamVR_Actions.p_vRTools_Controller.GetCopy<SteamVR_Action_Pose>();
             }
         }
         
-        public static SteamVR_Action_Pose main_Controller
+        public static SteamVR_Action_Boolean vRTools_Activate
         {
             get
             {
-                return SteamVR_Actions.p_main_Controller.GetCopy<SteamVR_Action_Pose>();
+                return SteamVR_Actions.p_vRTools_Activate.GetCopy<SteamVR_Action_Boolean>();
             }
         }
         
@@ -91,52 +91,52 @@ namespace Valve.VR
         {
             Valve.VR.SteamVR_Input.actions = new Valve.VR.SteamVR_Action[] {
                     SteamVR_Actions.vRUI_UIButton,
-                    SteamVR_Actions.vRTool_Move_Activate,
-                    SteamVR_Actions.vRTool_Move_ScaleZone,
-                    SteamVR_Actions.vRTool_Move_NextHandleMode,
-                    SteamVR_Actions.vRTool_Move_PreviousHandleMode,
-                    SteamVR_Actions.vRTool_Move_OnActivate,
-                    SteamVR_Actions.main_Controller};
+                    SteamVR_Actions.vRTool_Mesh_ScaleZone,
+                    SteamVR_Actions.vRTool_Mesh_NextHandleMode,
+                    SteamVR_Actions.vRTool_Mesh_PreviousHandleMode,
+                    SteamVR_Actions.vRTool_Mesh_OnActivate,
+                    SteamVR_Actions.vRTools_Controller,
+                    SteamVR_Actions.vRTools_Activate};
             Valve.VR.SteamVR_Input.actionsIn = new Valve.VR.ISteamVR_Action_In[] {
                     SteamVR_Actions.vRUI_UIButton,
-                    SteamVR_Actions.vRTool_Move_Activate,
-                    SteamVR_Actions.vRTool_Move_ScaleZone,
-                    SteamVR_Actions.vRTool_Move_NextHandleMode,
-                    SteamVR_Actions.vRTool_Move_PreviousHandleMode,
-                    SteamVR_Actions.main_Controller};
+                    SteamVR_Actions.vRTool_Mesh_ScaleZone,
+                    SteamVR_Actions.vRTool_Mesh_NextHandleMode,
+                    SteamVR_Actions.vRTool_Mesh_PreviousHandleMode,
+                    SteamVR_Actions.vRTools_Controller,
+                    SteamVR_Actions.vRTools_Activate};
             Valve.VR.SteamVR_Input.actionsOut = new Valve.VR.ISteamVR_Action_Out[] {
-                    SteamVR_Actions.vRTool_Move_OnActivate};
+                    SteamVR_Actions.vRTool_Mesh_OnActivate};
             Valve.VR.SteamVR_Input.actionsVibration = new Valve.VR.SteamVR_Action_Vibration[] {
-                    SteamVR_Actions.vRTool_Move_OnActivate};
+                    SteamVR_Actions.vRTool_Mesh_OnActivate};
             Valve.VR.SteamVR_Input.actionsPose = new Valve.VR.SteamVR_Action_Pose[] {
-                    SteamVR_Actions.main_Controller};
+                    SteamVR_Actions.vRTools_Controller};
             Valve.VR.SteamVR_Input.actionsBoolean = new Valve.VR.SteamVR_Action_Boolean[] {
                     SteamVR_Actions.vRUI_UIButton,
-                    SteamVR_Actions.vRTool_Move_Activate,
-                    SteamVR_Actions.vRTool_Move_NextHandleMode,
-                    SteamVR_Actions.vRTool_Move_PreviousHandleMode};
+                    SteamVR_Actions.vRTool_Mesh_NextHandleMode,
+                    SteamVR_Actions.vRTool_Mesh_PreviousHandleMode,
+                    SteamVR_Actions.vRTools_Activate};
             Valve.VR.SteamVR_Input.actionsSingle = new Valve.VR.SteamVR_Action_Single[0];
             Valve.VR.SteamVR_Input.actionsVector2 = new Valve.VR.SteamVR_Action_Vector2[] {
-                    SteamVR_Actions.vRTool_Move_ScaleZone};
+                    SteamVR_Actions.vRTool_Mesh_ScaleZone};
             Valve.VR.SteamVR_Input.actionsVector3 = new Valve.VR.SteamVR_Action_Vector3[0];
             Valve.VR.SteamVR_Input.actionsSkeleton = new Valve.VR.SteamVR_Action_Skeleton[0];
             Valve.VR.SteamVR_Input.actionsNonPoseNonSkeletonIn = new Valve.VR.ISteamVR_Action_In[] {
                     SteamVR_Actions.vRUI_UIButton,
-                    SteamVR_Actions.vRTool_Move_Activate,
-                    SteamVR_Actions.vRTool_Move_ScaleZone,
-                    SteamVR_Actions.vRTool_Move_NextHandleMode,
-                    SteamVR_Actions.vRTool_Move_PreviousHandleMode};
+                    SteamVR_Actions.vRTool_Mesh_ScaleZone,
+                    SteamVR_Actions.vRTool_Mesh_NextHandleMode,
+                    SteamVR_Actions.vRTool_Mesh_PreviousHandleMode,
+                    SteamVR_Actions.vRTools_Activate};
         }
         
         private static void PreInitActions()
         {
             SteamVR_Actions.p_vRUI_UIButton = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRUI/in/UIButton")));
-            SteamVR_Actions.p_vRTool_Move_Activate = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTool_Move/in/Activate")));
-            SteamVR_Actions.p_vRTool_Move_ScaleZone = ((SteamVR_Action_Vector2)(SteamVR_Action.Create<SteamVR_Action_Vector2>("/actions/VRTool_Move/in/ScaleZone")));
-            SteamVR_Actions.p_vRTool_Move_NextHandleMode = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTool_Move/in/NextHandleMode")));
-            SteamVR_Actions.p_vRTool_Move_PreviousHandleMode = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTool_Move/in/PreviousHandleMode")));
-            SteamVR_Actions.p_vRTool_Move_OnActivate = ((SteamVR_Action_Vibration)(SteamVR_Action.Create<SteamVR_Action_Vibration>("/actions/VRTool_Move/out/OnActivate")));
-            SteamVR_Actions.p_main_Controller = ((SteamVR_Action_Pose)(SteamVR_Action.Create<SteamVR_Action_Pose>("/actions/Main/in/Controller")));
+            SteamVR_Actions.p_vRTool_Mesh_ScaleZone = ((SteamVR_Action_Vector2)(SteamVR_Action.Create<SteamVR_Action_Vector2>("/actions/VRTool_Mesh/in/ScaleZone")));
+            SteamVR_Actions.p_vRTool_Mesh_NextHandleMode = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTool_Mesh/in/NextHandleMode")));
+            SteamVR_Actions.p_vRTool_Mesh_PreviousHandleMode = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTool_Mesh/in/PreviousHandleMode")));
+            SteamVR_Actions.p_vRTool_Mesh_OnActivate = ((SteamVR_Action_Vibration)(SteamVR_Action.Create<SteamVR_Action_Vibration>("/actions/VRTool_Mesh/out/OnActivate")));
+            SteamVR_Actions.p_vRTools_Controller = ((SteamVR_Action_Pose)(SteamVR_Action.Create<SteamVR_Action_Pose>("/actions/VRTools/in/Controller")));
+            SteamVR_Actions.p_vRTools_Activate = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/VRTools/in/Activate")));
         }
     }
 }

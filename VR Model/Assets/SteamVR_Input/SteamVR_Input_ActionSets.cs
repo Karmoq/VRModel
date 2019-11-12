@@ -19,9 +19,9 @@ namespace Valve.VR
         
         private static SteamVR_Input_ActionSet_VRUI p_VRUI;
         
-        private static SteamVR_Input_ActionSet_VRTool_Move p_VRTool_Move;
+        private static SteamVR_Input_ActionSet_VRTool_Mesh p_VRTool_Mesh;
         
-        private static SteamVR_Input_ActionSet_Main p_Main;
+        private static SteamVR_Input_ActionSet_VRTools p_VRTools;
         
         public static SteamVR_Input_ActionSet_VRUI VRUI
         {
@@ -31,31 +31,31 @@ namespace Valve.VR
             }
         }
         
-        public static SteamVR_Input_ActionSet_VRTool_Move VRTool_Move
+        public static SteamVR_Input_ActionSet_VRTool_Mesh VRTool_Mesh
         {
             get
             {
-                return SteamVR_Actions.p_VRTool_Move.GetCopy<SteamVR_Input_ActionSet_VRTool_Move>();
+                return SteamVR_Actions.p_VRTool_Mesh.GetCopy<SteamVR_Input_ActionSet_VRTool_Mesh>();
             }
         }
         
-        public static SteamVR_Input_ActionSet_Main Main
+        public static SteamVR_Input_ActionSet_VRTools VRTools
         {
             get
             {
-                return SteamVR_Actions.p_Main.GetCopy<SteamVR_Input_ActionSet_Main>();
+                return SteamVR_Actions.p_VRTools.GetCopy<SteamVR_Input_ActionSet_VRTools>();
             }
         }
         
         private static void StartPreInitActionSets()
         {
             SteamVR_Actions.p_VRUI = ((SteamVR_Input_ActionSet_VRUI)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_VRUI>("/actions/VRUI")));
-            SteamVR_Actions.p_VRTool_Move = ((SteamVR_Input_ActionSet_VRTool_Move)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_VRTool_Move>("/actions/VRTool_Move")));
-            SteamVR_Actions.p_Main = ((SteamVR_Input_ActionSet_Main)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_Main>("/actions/Main")));
+            SteamVR_Actions.p_VRTool_Mesh = ((SteamVR_Input_ActionSet_VRTool_Mesh)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_VRTool_Mesh>("/actions/VRTool_Mesh")));
+            SteamVR_Actions.p_VRTools = ((SteamVR_Input_ActionSet_VRTools)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_VRTools>("/actions/VRTools")));
             Valve.VR.SteamVR_Input.actionSets = new Valve.VR.SteamVR_ActionSet[] {
                     SteamVR_Actions.VRUI,
-                    SteamVR_Actions.VRTool_Move,
-                    SteamVR_Actions.Main};
+                    SteamVR_Actions.VRTool_Mesh,
+                    SteamVR_Actions.VRTools};
         }
     }
 }

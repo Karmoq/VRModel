@@ -1,10 +1,11 @@
 fileFormatVersion: 2
 guid: 27991c206a5e66147bb8ee3ef31c8bac
+timeCreated: 1544852184
+licenseType: Store
 MonoImporter:
-  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
-  executionOrder: 200
+  executionOrder: 0
   icon: {instanceID: 0}
   userData: 
   assetBundleName: 
