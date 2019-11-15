@@ -15,6 +15,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[UpdateInGroup(typeof(PresentationSystemGroup))]
 	[UpdateAfter(typeof(RenderMeshSystemV2))]
 	[AlwaysUpdateSystem]
+	[ExecuteInEditMode]
 	public class HandleRenderSystem : ComponentSystem
 	{
 		public Color defaultColor;

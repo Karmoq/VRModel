@@ -6,11 +6,16 @@
 	}
 	SubShader
 	{
-		Tags {"RenderType"="Opaque"}
 		LOD 100
 		ZWrite On
+
+
+
 		Pass
 		{
+			Tags {"RenderType"="Opaque"}
+			ZTest GEqual
+
 			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
@@ -27,6 +32,60 @@
 			{
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID // necessary only if you want to access instanced properties in __fragment Shader__.
+				UNITY_VERTEX_OUTPUT_STEREO
+			};
+
+			UNITY_INSTANCING_BUFFER_START(Props)
+				UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
+			UNITY_INSTANCING_BUFFER_END(Props)
+		
+			v2f vert(appdata v)
+			{
+				v2f o;
+
+				UNITY_SETUP_INSTANCE_ID(v);
+				UNITY_TRANSFER_INSTANCE_ID(v, o); // necessary only if you want to access instanced properties in the fragment Shader.
+				
+				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+
+				o.vertex = UnityObjectToClipPos(v.vertex);
+				return o;
+			}
+		
+			fixed4 frag(v2f i) : SV_Target
+			{
+				UNITY_SETUP_INSTANCE_ID(i); // necessary only if any instanced properties are going to be accessed in the fragment Shader.
+				float4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
+				col.rgb *= 0.8f;
+				return col;
+			}
+			ENDCG
+		}
+
+		Pass
+		{
+			Tags {"RenderType"="Opaque"}
+			ZTest Less
+
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			#pragma multi_compile_instancing
+			#include "UnityCG.cginc"
+
+			struct appdata
+			{
+				float4 vertex : POSITION;
+				UNITY_VERTEX_INPUT_INSTANCE_ID
+
+			};
+
+			struct v2f
+			{
+				float4 vertex : SV_POSITION;
+				UNITY_VERTEX_INPUT_INSTANCE_ID // necessary only if you want to access instanced properties in __fragment Shader__.
+				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -40,6 +99,9 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o); // necessary only if you want to access instanced properties in the fragment Shader.
 
+				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+
 				o.vertex = UnityObjectToClipPos(v.vertex);
 				return o;
 			}
@@ -52,5 +114,7 @@
 			}
 			ENDCG
 		}
+
+
 	}
 }

@@ -9,15 +9,14 @@
 	}
 	SubShader
 	{
-		Tags {"RenderType"="Transparent" "Queue" = "Transparent"}
+		Tags {"RenderType"="Transparent"}
 		Blend SrcAlpha OneMinusSrcAlpha
 		LOD 100
-		ZWrite Off
 
 		// Back
 		Pass
 		{
-			Tags {"RenderType"="Transparent" "Queue" = "Transparent"}
+			ZWrite Off
 
 			Cull Front
 			CGPROGRAM
@@ -30,16 +29,15 @@
 			struct appdata
 			{
 				float4 vertex : POSITION;
-				float2 uv : TEXCOORD0;
 				uint index : SV_VertexID;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
 			};
 
 			struct v2f
 			{
-				float2 uv : TEXCOORD0;
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
+				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -55,12 +53,16 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o);
 
+				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+
 				if(v.index == 0) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos0);
 				else if (v.index == 1) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos1);
 				else if (v.index == 2) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos2);
 				else o.vertex = float4(0,0,0,0);
+
 				o.vertex = UnityWorldToClipPos(o.vertex);
-				o.uv = v.uv;
+
 				return o;
 			}
 
@@ -69,16 +71,17 @@
 				UNITY_SETUP_INSTANCE_ID(i);
 
 				fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
-				col.a -= 32;
+				col *= 0.8f;
 				return col;
 			}
 			ENDCG
 		}
 
+
 		// Front
 		Pass
 		{
-			Tags {"RenderType"="Transparent" "Queue" = "Transparent+10"}
+			ZWrite On
 
 			Cull Back
 			CGPROGRAM
@@ -91,16 +94,15 @@
 			struct appdata
 			{
 				float4 vertex : POSITION;
-				float2 uv : TEXCOORD0;
 				uint index : SV_VertexID;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
 			};
 
 			struct v2f
 			{
-				float2 uv : TEXCOORD0;
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
+				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -116,12 +118,16 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o);
 
+				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+
 				if(v.index == 0) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos0);
 				else if (v.index == 1) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos1);
 				else if (v.index == 2) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos2);
 				else o.vertex = float4(0,0,0,0);
+
 				o.vertex = UnityWorldToClipPos(o.vertex);
-				o.uv = v.uv;
+
 				return o;
 			}
 
