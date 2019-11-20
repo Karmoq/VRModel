@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	public class ExtrudeToolHandle : MeshToolHandle<ExtrudeTool>
+	public class ExtrudeToolHandle : MeshToolHandle
 	{
 		protected override void BeginAction()
 		{
@@ -14,6 +14,20 @@ namespace KAR.VRModel.Tools.Meshes
 		protected override void EndAction()
 		{
 
+		}
+
+		protected override void Update()
+		{
+			base.Update();
+
+			if (!active)
+			{
+				UpdateHovered();
+			}
+			else
+			{
+				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
+			}
 		}
 	}
 }

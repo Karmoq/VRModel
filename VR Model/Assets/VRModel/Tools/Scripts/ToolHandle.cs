@@ -9,7 +9,7 @@ namespace KAR.VRModel.Tools
 	/// <summary> Controls the runtime values </summary>
 	public abstract class ToolHandle : MonoBehaviour
 	{
-		protected VRToolController toolController;
+		public VRToolController toolController { get; private set; }
 		protected SteamVR_Input_Sources inputSource
 		{
 			get
@@ -32,8 +32,8 @@ namespace KAR.VRModel.Tools
 		protected virtual void Update()
 		{
 			UpdateSettings();
-
 		}
+
 		protected virtual void LateUpdate()
 		{
 			lastFrameMatrix = transform.localToWorldMatrix;
@@ -44,7 +44,7 @@ namespace KAR.VRModel.Tools
 
 	public abstract class ToolHandle<T> : ToolHandle where T : Tool
 	{
-		[SerializeField] protected T tool;
+		[SerializeField] public T tool;
 
 		protected virtual void OnEnable()
 		{

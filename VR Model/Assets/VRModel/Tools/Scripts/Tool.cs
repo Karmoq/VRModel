@@ -27,10 +27,10 @@ namespace KAR.VRModel.Tools
 		{
 			if (toolHandlePrefab != null)
 			{
+				toolHandlePrefab.SetActive(false);
 				ToolHandle result = GameObject.Instantiate(toolHandlePrefab).GetComponent<ToolHandle>();
-				result.enabled = false;
 				result.Initialize(toolController);
-				result.enabled = true;
+				result.gameObject.SetActive(true);
 				return result;
 			}
 			return null;

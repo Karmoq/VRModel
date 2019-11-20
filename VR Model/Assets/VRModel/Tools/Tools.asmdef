@@ -11,7 +11,10 @@
         "Unity.TextMeshPro",
         "ModelHistory",
         "Unity.Collections",
-        "VRUI"
+        "VRUI",
+        "Unity.Burst",
+        "Unity.Entities.Hybrid",
+        "Unity.Transforms"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

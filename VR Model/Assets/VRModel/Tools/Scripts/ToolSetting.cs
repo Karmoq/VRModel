@@ -45,6 +45,18 @@ namespace KAR.VRModel.Tools
 			}
 			return null;
 		}
+
+		public void SetSetting(SteamVR_Input_Sources inputSource, T value, bool both = false)
+		{
+			if (inputSource == SteamVR_Input_Sources.LeftHand || both)
+			{
+				leftSetting = value;
+			}
+			else if (inputSource == SteamVR_Input_Sources.RightHand || both)
+			{
+				rightSetting = value;
+			}
+		}
 	}
 
 

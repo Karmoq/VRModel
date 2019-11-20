@@ -37,7 +37,7 @@
 			{
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
-				UNITY_VERTEX_OUTPUT_STEREO
+				// UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -53,8 +53,8 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o);
 
-				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
-				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+				// UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				// UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
 
 				if(v.index == 0) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos0);
 				else if (v.index == 1) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos1);
@@ -62,7 +62,6 @@
 				else o.vertex = float4(0,0,0,0);
 
 				o.vertex = UnityWorldToClipPos(o.vertex);
-
 				return o;
 			}
 
@@ -102,7 +101,7 @@
 			{
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
-				UNITY_VERTEX_OUTPUT_STEREO
+				// UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -118,8 +117,8 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o);
 
-				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
-				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+				// UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				// UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
 
 				if(v.index == 0) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos0);
 				else if (v.index == 1) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos1);

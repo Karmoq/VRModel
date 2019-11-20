@@ -11,23 +11,21 @@ using Valve.VR;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	public abstract class MeshToolHandle<T> : ToolHandle<MeshTool> where T : MeshTool
+	[RequireComponent(typeof(HandleModeSelector))]
+	[RequireComponent(typeof(ToolScale))]
+	public abstract class MeshToolHandle : ToolHandle<MeshTool>
 	{
+		public MeshTool meshTool => tool as MeshTool;
 		protected EntityManager manager => World.Active.EntityManager;
 		protected List<Entity> selectedEntities = new List<Entity>();
 		protected ColliderType colliderType => tool.colliderSetting.GetSetting(inputSource).colliderType;
 		protected Mesh colliderMesh => tool.colliderSetting.GetSetting(inputSource).colliderMesh;
-		protected Vector3 scale => tool.colliderSetting.GetSetting(inputSource).scale;
-
 		protected MeshRenderer colliderRenderer;
 
 		protected override void OnEnable()
 		{
 			base.OnEnable();
 
-			tool.previousHandleMode.AddOnStateDownListener(OnPreviousHandleMode, inputSource);
-			tool.nextHandleMode.AddOnStateDownListener(OnNextHandleMode, inputSource);
-			tool.scaleZone.AddOnChangeListener(OnColliderScaleChange, inputSource);
 
 			if (colliderRenderer == null) colliderRenderer = GetComponent<MeshRenderer>();
 
@@ -39,70 +37,15 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-
-
 		protected override void OnDisable()
 		{
 			base.OnDisable();
 
-			tool.previousHandleMode.RemoveOnStateDownListener(OnPreviousHandleMode, inputSource);
-			tool.nextHandleMode.RemoveOnStateDownListener(OnNextHandleMode, inputSource);
-			tool.scaleZone.RemoveOnChangeListener(OnColliderScaleChange, inputSource);
-		}
-
-		protected override void Update()
-		{
-			base.Update();
-
-			if (!active)
-			{
-				UpdateHovered();
-			}
-			else
-			{
-				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
-			}
-		}
-
-		protected override void UpdateSettings()
-		{
-			transform.localScale = scale;
 		}
 
 		#region Input
-
-		#region HandleMode
-		private void OnNextHandleMode(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
-		{
-			CycleHandleMode(1);
-		}
-
-		private void OnPreviousHandleMode(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
-		{
-			CycleHandleMode(-1);
-		}
-
-		private static void CycleHandleMode(int delta)
-		{
-			int currentHandleMode = (int)Handles.mode;
-			currentHandleMode += delta;
-
-			int maxHandleModeIndex = Enum.GetValues(typeof(HandleMode)).Length - 1;
-			if (currentHandleMode < 0) currentHandleMode = maxHandleModeIndex;
-			else if (currentHandleMode > maxHandleModeIndex) currentHandleMode = 0;
-			Handles.SetMode((HandleMode)currentHandleMode);
-		}
-		#endregion
-
 		#region ColliderScale
-		private void OnColliderScaleChange(SteamVR_Action_Vector2 fromAction, SteamVR_Input_Sources fromSource, Vector2 axis, Vector2 delta)
-		{
-			float scale = tool.colliderSetting.GetSetting(inputSource).scale.x;
-			scale += (axis.y * (scale * 0.1f)) * 0.5f;
-			scale = Mathf.Clamp(scale, 0.01f, 1f);
 
-			tool.colliderSetting.GetSetting(inputSource).scale = Vector3.one * scale;
-		}
 		#endregion
 		#endregion
 
@@ -231,7 +174,6 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 			}
 
-
 			hitInfos.Dispose();
 			return result;
 		}
@@ -300,7 +242,7 @@ namespace KAR.VRModel.Tools.Meshes
 				SphereGeometry sphereGeometry = new SphereGeometry()
 				{
 					Center = Vector3.zero,
-					Radius = scale.x * 0.5f
+					Radius = transform.lossyScale.x * 0.5f
 				};
 				result = Unity.Physics.SphereCollider.Create(sphereGeometry, filter);
 				maxRange = sphereGeometry.Radius * 1.05f;

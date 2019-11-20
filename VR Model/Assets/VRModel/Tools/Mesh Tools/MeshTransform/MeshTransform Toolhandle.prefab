@@ -1,20 +1,44 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &8270117252794700830
+--- !u!114 &-6284485515375594809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8277590459444856042}
+  m_GameObject: {fileID: 2345396265844539464}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c27b24034c697a43b2f0425c462c7e6, type: 3}
+  m_Script: {fileID: 11500000, guid: 0d0f8efb3b691ee4ba0dd319d4864f0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tool: {fileID: -2888186462993193464, guid: 1f65411fd914db24e9fc822f44173fb1, type: 2}
-  maxRange: 0.1
---- !u!1001 &6824635614641073190
+--- !u!114 &3839858248949115352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2345396265844539464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc6e3098699f03344990d2288485902d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tool: {fileID: -3092281658870903709, guid: 1f65411fd914db24e9fc822f44173fb1, type: 2}
+  maxRange: 1
+--- !u!114 &-8326885953244730233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2345396265844539464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167af4ffff787b84f87e7148c2b50ab2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &929593369192540292
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -24,8 +48,17 @@ PrefabInstance:
     - target: {fileID: 3200389470288783564, guid: c88b186ecbf36e1418286d7f7855c10f,
         type: 3}
       propertyPath: m_Name
-      value: Extrude Tool Handle
+      value: MeshTransform Toolhandle
       objectReference: {fileID: 0}
+    - target: {fileID: 3200389470288783564, guid: c88b186ecbf36e1418286d7f7855c10f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1663057311, guid: c88b186ecbf36e1418286d7f7855c10f, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 532a274b99aef7741bbf19a8842eb8c6, type: 2}
     - target: {fileID: 3200389470288783560, guid: c88b186ecbf36e1418286d7f7855c10f,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -81,15 +114,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1663057311, guid: c88b186ecbf36e1418286d7f7855c10f, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: aacfcbfe97698fe45a58b3739ed68da7, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c88b186ecbf36e1418286d7f7855c10f, type: 3}
---- !u!1 &8277590459444856042 stripped
+--- !u!1 &2345396265844539464 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3200389470288783564, guid: c88b186ecbf36e1418286d7f7855c10f,
     type: 3}
-  m_PrefabInstance: {fileID: 6824635614641073190}
+  m_PrefabInstance: {fileID: 929593369192540292}
   m_PrefabAsset: {fileID: 0}

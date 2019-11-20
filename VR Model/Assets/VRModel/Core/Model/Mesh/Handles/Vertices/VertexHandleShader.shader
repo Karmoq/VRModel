@@ -32,7 +32,7 @@
 			{
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID // necessary only if you want to access instanced properties in __fragment Shader__.
-				UNITY_VERTEX_OUTPUT_STEREO
+				// UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -46,8 +46,8 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o); // necessary only if you want to access instanced properties in the fragment Shader.
 				
-				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
-				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+				// UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				// UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
 
 				o.vertex = UnityObjectToClipPos(v.vertex);
 				return o;
@@ -85,7 +85,7 @@
 			{
 				float4 vertex : SV_POSITION;
 				UNITY_VERTEX_INPUT_INSTANCE_ID // necessary only if you want to access instanced properties in __fragment Shader__.
-				UNITY_VERTEX_OUTPUT_STEREO
+				// UNITY_VERTEX_OUTPUT_STEREO
 			};
 
 			UNITY_INSTANCING_BUFFER_START(Props)
@@ -99,8 +99,8 @@
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_TRANSFER_INSTANCE_ID(v, o); // necessary only if you want to access instanced properties in the fragment Shader.
 
-				UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
-				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
+				// UNITY_INITIALIZE_OUTPUT(v2f, o); //Insert
+				// UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); //Insert
 
 				o.vertex = UnityObjectToClipPos(v.vertex);
 				return o;

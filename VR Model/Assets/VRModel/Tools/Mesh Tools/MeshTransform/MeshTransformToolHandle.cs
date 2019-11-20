@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	public class MeshTransformToolHandle : MeshToolHandle<MeshTransformTool>
+	public class MeshTransformToolHandle : MeshToolHandle
 	{
 		protected override void BeginAction()
 		{
@@ -16,6 +16,20 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			// -> set history end state
 			// -> save history action
+		}
+
+		protected override void Update()
+		{
+			base.Update();
+
+			if (!active)
+			{
+				UpdateHovered();
+			}
+			else
+			{
+				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
+			}
 		}
 	}
 }

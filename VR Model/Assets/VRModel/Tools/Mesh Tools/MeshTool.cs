@@ -27,28 +27,14 @@ namespace KAR.VRModel.Tools.Meshes
 		#region Utility
 		public static EntityManager manager => World.Active.EntityManager;
 
-		#region Queries
-		private static EntityQuery vertexQuery;
-		private static EntityQuery vertexHandleQuery;
-		private static EntityQuery edgeQuery;
-		private static EntityQuery triangleQuery;
-
-		public static void LoadQueries()
-		{
-			vertexQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData));
-			edgeQuery = World.Active.EntityManager.CreateEntityQuery(typeof(EdgeHandleData));
-			triangleQuery = World.Active.EntityManager.CreateEntityQuery(typeof(TriangleHandleData));
-		}
-		#endregion
 
 		#region Vertices
 		/// <summary> Convertes a list of vertexIDs to a list of vertex structs </summary>
 		public static List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)
 		{
-			LoadQueries();
 			List<MeshVertex> result = new List<MeshVertex>();
-			NativeArray<Entity> entityArray = vertexQuery.ToEntityArray(Allocator.TempJob);
-			NativeArray<VertexHandleData> vertexHandleDataArray = vertexQuery.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+			NativeArray<Entity> entityArray = MeshUtility.VertexQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexHandleData> vertexHandleDataArray = MeshUtility.VertexQuery.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
 
 			foreach (var ID in vertexIDs.Distinct())
 			{
@@ -93,8 +79,8 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			List<MeshEdge> result = new List<MeshEdge>();
 
-			NativeArray<Entity> entityArray = edgeQuery.ToEntityArray(Allocator.TempJob);
-			NativeArray<EdgeHandleData> edgeHandleArray = edgeQuery.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
+			NativeArray<Entity> entityArray = MeshUtility.EdgeQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<EdgeHandleData> edgeHandleArray = MeshUtility.EdgeQuery.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
 
 			for (int i = 0; i < entityArray.Length; i++)
 			{
@@ -127,8 +113,8 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			List<MeshTriangle> result = new List<MeshTriangle>();
 
-			NativeArray<Entity> entityArray = triangleQuery.ToEntityArray(Allocator.TempJob);
-			NativeArray<TriangleHandleData> triangleHandleArray = triangleQuery.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
+			NativeArray<Entity> entityArray = MeshUtility.TriangleQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<TriangleHandleData> triangleHandleArray = MeshUtility.TriangleQuery.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
 
 			for (int i = 0; i < entityArray.Length; i++)
 			{
@@ -190,8 +176,6 @@ namespace KAR.VRModel.Tools.Meshes
 		[System.Serializable]
 		public class PerHandleColliderSetting : PerHandleSetting<ColliderSetting> { }
 		#endregion
-
-
 
 		#endregion
 	}

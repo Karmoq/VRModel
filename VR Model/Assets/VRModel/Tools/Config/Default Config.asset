@@ -37,7 +37,7 @@ MonoBehaviour:
       colliderType: 1
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.29654762, y: 0.29654762, z: 0.29654762}
+      scale: {x: 0.3, y: 0.3, z: 0.3}
       colliderType: 1
       colliderMesh: {fileID: 0}
 --- !u!114 &-2888186462993193464
@@ -73,7 +73,7 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      scale: {x: 0.07050195, y: 0.07050195, z: 0.07050195}
+      scale: {x: 0.3, y: 0.3, z: 0.3}
       colliderType: 1
       colliderMesh: {fileID: 0}
     rightSetting:
@@ -95,3 +95,46 @@ MonoBehaviour:
   tools:
   - {fileID: -2888186462993193464}
   - {fileID: -3092281658870903709}
+  - {fileID: 427119369931997474}
+--- !u!114 &427119369931997474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d735fe2b36e368645a5546c7d0d21fc6, type: 3}
+  m_Name: MeshCutTool
+  m_EditorClassIdentifier: 
+  color:
+    value: {r: 0, g: 0.5019608, b: 0.07763934, a: 1}
+  uiButton:
+    actionPath: /actions/VRUI/in/UIButton
+    needsReinit: 0
+  activateAction:
+    actionPath: /actions/VRTools/in/Activate
+    needsReinit: 0
+  toolHandlePrefab: {fileID: 3936987955504524751, guid: 67256c6145fcd5a41ac270447d459185,
+    type: 3}
+  previousHandleMode:
+    actionPath: 
+    needsReinit: 0
+  nextHandleMode:
+    actionPath: 
+    needsReinit: 0
+  scaleZone:
+    actionPath: /actions/VRTool_Mesh/in/ScaleZone
+    needsReinit: 0
+  colliderSetting:
+    leftSetting:
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+      colliderType: 4
+      colliderMesh: {fileID: 0}
+    rightSetting:
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+      colliderType: 4
+      colliderMesh: {fileID: 0}
+  physicsEntityPrefabObject: {fileID: 3663658594135874377, guid: 7c10152747811f342a595a570362f9b1,
+    type: 3}

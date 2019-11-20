@@ -13,7 +13,6 @@ namespace KAR.VRModel.Tools.Meshes
 	[CreateAssetMenu(menuName = "VRModel/Tools/Extrude Tool")]
 	public class ExtrudeTool : MeshTool
 	{
-
 		/// <summary> Returns the mesh part extruded out of the main mesh </summary>
 		public static List<Entity> Extrude(List<Entity> entities)
 		{
