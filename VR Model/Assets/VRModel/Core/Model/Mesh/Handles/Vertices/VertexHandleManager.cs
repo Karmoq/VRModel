@@ -138,6 +138,34 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 		#region Create
+
+		public static VertexHandleData Create(Vector3 globalPosition, int meshID, params int[] vertexIndices)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = manager.Instantiate(vertexHandlePrefabEntity);
+
+			VertexHandleData result = new VertexHandleData(
+				newEntity,
+				GetNextVertexID(),
+				meshID,
+				globalPosition,
+				true
+			);
+
+			manager.SetComponentData(newEntity, result);
+
+			var buffer = manager.AddBuffer<VertexAddressBufferElement>(newEntity);
+			foreach (var index in vertexIndices)
+			{
+				buffer.Add(new VertexAddress(meshID, index));
+			}
+			manager.AddComponentData<NonUniformScale>(newEntity, new NonUniformScale());
+
+			manager.SetName(newEntity, "Vertex Handle " + result.vertexID);
+			return result;
+		}
+
 		/// <summary> Creates a new entity with a copy of the original component (except for vertexID and entity). </summary>
 		public static VertexHandleData CreateCopy(VertexHandleWithAddresses original)
 		{

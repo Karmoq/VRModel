@@ -11,7 +11,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		[Sirenix.OdinInspector.ReadOnly] protected bool loaded = false;
 
-		public static T Create<T>(MeshController _meshController) where T : HandleManager
+		public static T CreateManager<T>(MeshController _meshController) where T : HandleManager
 		{
 			T result = _meshController.gameObject.AddComponent<T>();
 			result.meshController = _meshController;

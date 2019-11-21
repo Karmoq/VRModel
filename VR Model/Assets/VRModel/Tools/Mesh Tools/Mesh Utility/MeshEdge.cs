@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel.Core.Meshes.Handles;
+using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
 
@@ -9,13 +10,12 @@ namespace KAR.VRModel.Tools.Meshes
 {
 	public class MeshEdge
 	{
-		public Entity entity;
+		public Entity entity => edgeHandle.entity;
 		public EdgeHandleData edgeHandle;
 		public bool dirty;
 
-		public MeshEdge(Entity entity, EdgeHandleData handle, bool dirty = false)
+		public MeshEdge(EdgeHandleData handle, bool dirty = false)
 		{
-			this.entity = entity;
 			this.edgeHandle = handle;
 			this.dirty = dirty;
 		}
@@ -25,6 +25,7 @@ namespace KAR.VRModel.Tools.Meshes
 			if (dirty)
 			{
 				dirty = false;
+				edgeHandle.dirty = true;
 				manager.SetComponentData(entity, edgeHandle);
 				return true;
 			}
@@ -39,17 +40,39 @@ namespace KAR.VRModel.Tools.Meshes
 				MeshVertex oldVertex = vertexPair.vertexA;
 				MeshVertex newVertex = vertexPair.vertexB;
 
-				if (edgeHandle.vertexIDA == oldVertex.vertexHandleData.vertexID)
+				if (edgeHandle.vertexIDA == oldVertex.vertexHandle.vertexID)
 				{
-					edgeHandle.vertexIDA = newVertex.vertexHandleData.vertexID;
+					edgeHandle.vertexIDA = newVertex.vertexHandle.vertexID;
 					dirty = true;
 				}
-				else if (edgeHandle.vertexIDB == oldVertex.vertexHandleData.vertexID)
+				else if (edgeHandle.vertexIDB == oldVertex.vertexHandle.vertexID)
 				{
-					edgeHandle.vertexIDB = newVertex.vertexHandleData.vertexID;
+					edgeHandle.vertexIDB = newVertex.vertexHandle.vertexID;
 					dirty = true;
 				}
 			}
 		}
+
+
+		public static List<MeshEdge> GetAll()
+		{
+			List<MeshEdge> result = new List<MeshEdge>();
+			NativeArray<Entity> entityArray = MeshUtility.EdgeQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<EdgeHandleData> edgeHandleDataArray = MeshUtility.EdgeQuery.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
+
+			for (int i = 0; i < entityArray.Length; i++)
+			{
+				Entity entity = entityArray[i];
+				EdgeHandleData edgeHandleData = edgeHandleDataArray[i];
+
+				MeshEdge newMeshVertex = new MeshEdge(edgeHandleData);
+				result.Add(newMeshVertex);
+			}
+
+			entityArray.Dispose();
+			edgeHandleDataArray.Dispose();
+			return result;
+		}
+
 	}
 }

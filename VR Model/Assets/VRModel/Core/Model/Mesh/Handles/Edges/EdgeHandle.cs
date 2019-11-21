@@ -13,6 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> The dirty state of this edge </summary>
 		public bool dirty;
 		public Entity entity;
+		public int meshID;
 
 		#region Vertex A
 		/// <summary> The index of the first vertex </summary>

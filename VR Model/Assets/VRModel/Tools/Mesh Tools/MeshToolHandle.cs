@@ -15,8 +15,18 @@ namespace KAR.VRModel.Tools.Meshes
 	[RequireComponent(typeof(ToolScale))]
 	public abstract class MeshToolHandle : ToolHandle<MeshTool>
 	{
-		public MeshTool meshTool => tool as MeshTool;
-		protected EntityManager manager => World.Active.EntityManager;
+		private MeshTool _meshTool;
+		public MeshTool meshTool
+		{
+			get
+			{
+				if (_meshTool == null) _meshTool = tool as MeshTool;
+				return _meshTool;
+			}
+		}
+
+
+		protected EntityManager manager => World.Active?.EntityManager;
 		protected List<Entity> selectedEntities = new List<Entity>();
 		protected ColliderType colliderType => tool.colliderSetting.GetSetting(inputSource).colliderType;
 		protected Mesh colliderMesh => tool.colliderSetting.GetSetting(inputSource).colliderMesh;
@@ -42,12 +52,6 @@ namespace KAR.VRModel.Tools.Meshes
 			base.OnDisable();
 
 		}
-
-		#region Input
-		#region ColliderScale
-
-		#endregion
-		#endregion
 
 
 		#region Update Entities

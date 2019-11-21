@@ -169,7 +169,7 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			if (vertexHandleManager == null)
 			{
-				vertexHandleManager = HandleManager.Create<VertexHandleManager>(this);
+				vertexHandleManager = HandleManager.CreateManager<VertexHandleManager>(this);
 			}
 			yield return null; // wait for one frame
 			vertexHandleManager.Enable();
@@ -181,7 +181,7 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			if (edgeHandleManager == null)
 			{
-				edgeHandleManager = HandleManager.Create<EdgeHandleManager>(this);
+				edgeHandleManager = HandleManager.CreateManager<EdgeHandleManager>(this);
 			}
 			yield return null;
 			edgeHandleManager.Enable();
@@ -193,7 +193,7 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			if (triangleHandleManager == null)
 			{
-				triangleHandleManager = HandleManager.Create<TriangleHandleManager>(this);
+				triangleHandleManager = HandleManager.CreateManager<TriangleHandleManager>(this);
 			}
 			yield return null;
 			triangleHandleManager.Enable();

@@ -31,7 +31,6 @@ namespace KAR.VRModel.Tools
 
 		protected virtual void Update()
 		{
-			UpdateSettings();
 		}
 
 		protected virtual void LateUpdate()

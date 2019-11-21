@@ -28,6 +28,11 @@ namespace KAR.VRModel.Tools
 			}
 
 			if (UIModeCollider == null) UIModeCollider = GetComponent<Collider>();
+
+			if (activeTool != null)
+			{
+				LoadTool(activeTool);
+			}
 		}
 
 		private void Update()
@@ -78,7 +83,7 @@ namespace KAR.VRModel.Tools
 		{
 			if (activeTool != null || activeToolHandle != null)
 			{
-				Destroy(activeToolHandle.gameObject);
+				Destroy(activeToolHandle?.gameObject);
 			}
 		}
 		#endregion

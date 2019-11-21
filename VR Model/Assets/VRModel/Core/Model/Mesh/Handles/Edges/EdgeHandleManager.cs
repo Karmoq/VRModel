@@ -112,6 +112,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				manager.SetComponentData(entity, new EdgeHandleData()
 				{
 					dirty = true,
+					meshID = meshController.meshID,
 					entity = entity,
 					vertexIDA = edge.vertexA,
 					vertexIDB = edge.vertexB,
@@ -131,6 +132,26 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region
 
 		#region Create
+		/// <summary> Creates a new empty edgehandle entity </summary>
+		public static EdgeHandleData CreateEmpty(int meshID)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = manager.Instantiate(edgeHandlePrefabEntity);
+
+			EdgeHandleData edgeHandleData = new EdgeHandleData()
+			{
+				entity = newEntity,
+				meshID = meshID,
+				dirty = true,
+			};
+			manager.SetComponentData(newEntity, edgeHandleData);
+
+			manager.AddComponent<NonUniformScale>(newEntity);
+			manager.SetName(newEntity, "New Edge Handle [" + edgeHandleData.vertexIDA + ", " + edgeHandleData.vertexIDB + "]");
+			return edgeHandleData;
+		}
+
 		/// <summary> Creates a new EdgeHandle Entity between vertexHandleA and vertexHandleB </summary>
 		public static EdgeHandleData Create(VertexHandleData vertexHandleA, VertexHandleData vertexHandleB)
 		{
@@ -141,11 +162,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EdgeHandleData edgeHandleData = new EdgeHandleData()
 			{
 				entity = newEntity,
+				meshID = vertexHandleA.meshID,
 				positionA = vertexHandleA.globalPosition,
 				positionB = vertexHandleB.globalPosition,
 				vertexIDA = vertexHandleA.vertexID,
 				vertexIDB = vertexHandleB.vertexID,
-				dirty = true
+				dirty = true,
 			};
 			manager.SetComponentData(newEntity, edgeHandleData);
 
@@ -154,29 +176,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return edgeHandleData;
 		}
 
-		// public static List<EdgeHandleData> CreateEmpty(int count)
-		// {
-		// 	List<EdgeHandleData> result = new List<EdgeHandleData>();
-
-		// 	EntityManager manager = World.Active.EntityManager;
-		// 	NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
-		// 	manager.Instantiate(edgeHandlePrefabEntity, entities);
-		// 	for (int i = 0; i < entities.Length; i++)
-		// 	{
-		// 		EdgeHandleData edgeHandleData = new EdgeHandleData()
-		// 		{
-		// 			entity = newEntity,
-		// 			positionA = vertexHandleA.globalPosition,
-		// 			positionB = vertexHandleB.globalPosition,
-		// 			vertexIDA = vertexHandleA.vertexID,
-		// 			vertexIDB = vertexHandleB.vertexID,
-		// 			dirty = true
-		// 		};
-		// 		manager.SetComponentData(newEntity, edgeHandleData);
-		// 	}
-		// 	entities.Dispose();
-		// 	return result;
-		// }
 
 		/// <summary> Creates a new entity with a copy of the original component </summary>
 		public static EdgeHandleData CreateCopy(EdgeHandleData original)
@@ -188,6 +187,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EdgeHandleData result = new EdgeHandleData()
 			{
 				entity = newEntity,
+				meshID = original.meshID,
 				positionA = original.positionA,
 				positionB = original.positionB,
 				vertexIDA = original.vertexIDA,
@@ -219,6 +219,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				EdgeHandleData newData = new EdgeHandleData()
 				{
 					entity = newEntity,
+					meshID = originalData.meshID,
 					positionA = originalData.positionA,
 					positionB = originalData.positionB,
 					vertexIDA = originalData.vertexIDA,

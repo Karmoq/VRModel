@@ -1,4 +1,5 @@
-﻿using KAR.ECS.Colliders;
+﻿using System;
+using KAR.ECS.Colliders;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -135,13 +136,45 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				positionC = vertexDataC.globalPosition
 			};
 
-
 			manager.SetComponentData(newEntity, result);
 			manager.RemoveComponent<Prefab>(newEntity);
 			manager.SetName(newEntity, "New TriangleHandleData [" + vertexDataA.vertexID + "," + vertexDataB.vertexID + "," + vertexDataC.vertexID + "]");
 			return result;
 		}
 
+		public static TriangleHandleData CreateCopy(TriangleHandleData original)
+		{
+			EntityManager manager = World.Active.EntityManager;
+
+			Entity newEntity = manager.Instantiate(original.entity);
+
+			TriangleHandleData result = new TriangleHandleData()
+			{
+				entity = newEntity,
+				positionsDirty = true,
+				indicesDirty = true,
+				meshID = original.meshID,
+
+				vertexIDA = original.vertexIDA,
+				vertexIDB = original.vertexIDB,
+				vertexIDC = original.vertexIDC,
+
+				vertexIndexA = original.vertexIndexA,
+				vertexIndexB = original.vertexIndexB,
+				vertexIndexC = original.vertexIndexC,
+
+				positionA = original.positionA,
+				positionB = original.positionB,
+				positionC = original.positionC,
+
+				center = original.center,
+			};
+
+			manager.SetComponentData(newEntity, result);
+			manager.SetName(newEntity, "New TriangleHandleData [" + result.vertexIDA + "," + result.vertexIDB + "," + result.vertexIDC + "]");
+
+			return result;
+		}
 		#endregion
 	}
 }

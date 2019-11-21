@@ -27,7 +27,6 @@ namespace KAR.VRModel.Tools.Meshes
 		#region Utility
 		public static EntityManager manager => World.Active.EntityManager;
 
-
 		#region Vertices
 		/// <summary> Convertes a list of vertexIDs to a list of vertex structs </summary>
 		public static List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)
@@ -56,7 +55,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 						// Create the new struct
 						MeshVertex newMeshVertex = new MeshVertex(
-							vertexHandleEntity,
 							vertexHandleData,
 							vertexAddresses
 						);
@@ -90,7 +88,7 @@ namespace KAR.VRModel.Tools.Meshes
 				if (vertexIDs.Contains(edgeHandle.vertexIDA)
 				&& vertexIDs.Contains(edgeHandle.vertexIDB))
 				{
-					result.Add(new MeshEdge(entity, edgeHandle));
+					result.Add(new MeshEdge(edgeHandle));
 				}
 			}
 			entityArray.Dispose();
@@ -149,7 +147,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 					if (AB && BC && CA)
 					{
-						result.Add(new MeshTriangle(entity, triangleHandle));
+						result.Add(new MeshTriangle(triangleHandle));
 						break; // 
 					}
 				}

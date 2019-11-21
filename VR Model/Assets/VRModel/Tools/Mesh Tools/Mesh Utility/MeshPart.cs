@@ -5,12 +5,14 @@ using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
 using UnityEngine;
+using static KAR.VRModel.Tools.Meshes.MeshUtility;
 
 namespace KAR.VRModel.Tools.Meshes
 {
 	/// <summary> 
 	/// This is a class that represents a collection of vertices, edges and triangles.
 	/// It has some Utility functions that allow easier access to collective data
+	/// For differentiation between vertices, edges and triangles that belong to this meshpart and those who are not the words "local" and "global" are used
 	/// </summary>
 	public class MeshPart
 	{
@@ -64,8 +66,8 @@ namespace KAR.VRModel.Tools.Meshes
 			{
 				foreach (var vertex in vertices)
 				{
-					if (edge.edgeHandle.vertexIDA == vertex.vertexHandleData.vertexID
-					|| edge.edgeHandle.vertexIDB == vertex.vertexHandleData.vertexID)
+					if (edge.edgeHandle.vertexIDA == vertex.vertexHandle.vertexID
+					|| edge.edgeHandle.vertexIDB == vertex.vertexHandle.vertexID)
 					{
 						result.Add(vertex);
 					}
@@ -74,18 +76,20 @@ namespace KAR.VRModel.Tools.Meshes
 			return result;
 		}
 
+
 		#region Get Triangles
-		/// <summary> Get all triangles that have one of their edges covered by edges </summary>
-		public List<MeshTriangle> GetTrianglesFromEdgesPart(params MeshEdge[] edges)
+		/// <summary> Gets all local triangles that is adjacent to one of the edges </summary>
+		public Dictionary<MeshTriangle, TriangleSide> GetLocalTriangles(params MeshEdge[] edges)
 		{
-			List<MeshTriangle> result = new List<MeshTriangle>();
+			Dictionary<MeshTriangle, TriangleSide> result = new Dictionary<MeshTriangle, TriangleSide>();
 			foreach (var triangle in triangles)
 			{
 				foreach (var edge in edges)
 				{
-					if (triangle.GetSide(edge) != TriangleSide.None)
+					TriangleSide side = triangle.GetSide(edge);
+					if (side != TriangleSide.None)
 					{
-						result.Add(triangle);
+						result.Add(triangle, side);
 						break;
 					}
 				}
@@ -93,8 +97,27 @@ namespace KAR.VRModel.Tools.Meshes
 			return result;
 		}
 
-		/// <summary> Returns the first triangle found where one of its edges is edge </summary>
-		public MeshTriangle GetTriangleFromEdge(MeshEdge edge)
+		/// <summary> Gets all global triangles that is adjacent to one of the edges </summary>
+		public Dictionary<MeshTriangle, TriangleSide> GetGlobalTriangles(params MeshEdge[] edges)
+		{
+			Dictionary<MeshTriangle, TriangleSide> result = new Dictionary<MeshTriangle, TriangleSide>();
+			foreach (var triangle in MeshTriangle.GetAll())
+			{
+				foreach (var edge in edges)
+				{
+					TriangleSide side = triangle.GetSide(edge);
+					if (side != TriangleSide.None)
+					{
+						result.Add(triangle, side);
+						break;
+					}
+				}
+			}
+			return result;
+		}
+
+		/// <summary> Returns the first local triangle found where one of its edges is edge </summary>
+		public MeshTriangle GetLocalTriangle(MeshEdge edge)
 		{
 			foreach (var triangle in triangles)
 			{
@@ -105,7 +128,6 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			return null;
 		}
-		#endregion
 
 
 		/// <summary> Returns a MeshPart with all vertices and edges on the borders </summary>
@@ -164,7 +186,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			#region Initialze the first Edge
 			MeshEdge firstEdge = borderEdges[0];
-			MeshTriangle triangleOfEdge = GetTrianglesFromEdgesPart(firstEdge)[0];
+			MeshTriangle triangleOfEdge = GetLocalTriangles(firstEdge).First().Key;
 
 			// Get the exact side of the triangle to check for the edge direction
 			TriangleSide side = triangleOfEdge.GetSide(firstEdge);
@@ -224,7 +246,7 @@ namespace KAR.VRModel.Tools.Meshes
 				{
 					#region Initialze a new first Edge
 					MeshEdge newEdge = borderEdges[0];
-					MeshTriangle triangleOfNewEdge = GetTrianglesFromEdgesPart(newEdge)[0];
+					MeshTriangle triangleOfNewEdge = GetLocalTriangles(newEdge).First().Key;
 
 					// Get the exact side of the triangle to check for the edge direction
 					TriangleSide newEdgeSide = triangleOfNewEdge.GetSide(newEdge);
@@ -235,7 +257,7 @@ namespace KAR.VRModel.Tools.Meshes
 					currentVertexID = clockWise ? newEdge.edgeHandle.vertexIDA : newEdge.edgeHandle.vertexIDB;
 					resultVertices.Add(borderVertices[currentVertexID]);
 					borderVertices.Remove(currentVertexID);
-
+					#endregion
 					// Add the first edge
 					resultEdges.Add(newEdge);
 					borderEdges.Remove(newEdge);
@@ -256,23 +278,18 @@ namespace KAR.VRModel.Tools.Meshes
 		#endregion
 
 		#region Actions
+		#region Extrude
 		public void Extrude(MeshPart extrudePart)
 		{
-			var watch = new System.Diagnostics.Stopwatch();
-			watch.Start();
 			List<VertexPair> pairsForBridge = Separate(extrudePart); // Separate the part
-																	 // Debug.Log("Separation time: " + watch.ElapsedMilliseconds);
-			watch.Restart();
-
 
 			MeshPart bridge = Bridge(pairsForBridge); // Create bridges between the separated part and the main mesh
-													  // Debug.Log("Bridge time: " + watch.ElapsedMilliseconds);
 
-			watch.Restart();
 			bridge.ApplyChanges(World.Active.EntityManager); // Apply the bridge entities
-															 // Debug.Log("Bridge Application time: " + watch.ElapsedMilliseconds);
 		}
+		#endregion
 
+		#region Separate
 		/// <summary> Separates the meshPart from the mesh at every vertex. Returns list of vertexpairs that represent the old and the new vertices </summary>
 		public List<VertexPair> Separate(MeshPart separationPart)
 		{
@@ -296,7 +313,7 @@ namespace KAR.VRModel.Tools.Meshes
 			List<VertexHandleManager.VertexHandleWithAddresses> cache = new List<VertexHandleManager.VertexHandleWithAddresses>();
 			foreach (var vertex in separationPart.vertices)
 			{
-				int meshID = vertex.vertexHandleData.meshID;
+				int meshID = vertex.vertexHandle.meshID;
 
 				List<VertexAddress> newVertexAddresses = new List<VertexAddress>();
 
@@ -314,7 +331,7 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 				#endregion
 
-				cache.Add(new VertexHandleManager.VertexHandleWithAddresses(vertex.vertexHandleData, newVertexAddresses));
+				cache.Add(new VertexHandleManager.VertexHandleWithAddresses(vertex.vertexHandle, newVertexAddresses));
 			}
 
 			this.vertices.AddRange(newVertices); // Add the new vertices to this meshPart
@@ -327,7 +344,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 				#region New Vertex
 				MeshVertex newVertex = new MeshVertex(
-					entry.vertexHandleData.entity,
 					entry.vertexHandleData,
 					entry.addresses,
 					true
@@ -358,13 +374,13 @@ namespace KAR.VRModel.Tools.Meshes
 			MeshUpdateSystem.SetTrianglesDirty();
 			return vertexPairs;
 		}
+		#endregion
 
-
+		#region Bridge
 		/// <summary> Creates Bridges between all the vertexPairs </summary>
 		public MeshPart Bridge(List<VertexPair> vertexPairs)
 		{
 			MeshPart result = new MeshPart();
-
 
 			for (int i = 0; i < vertexPairs.Count; i++)
 			{
@@ -373,33 +389,33 @@ namespace KAR.VRModel.Tools.Meshes
 
 				#region Edges
 				EdgeHandleData straightEdgeHandle = EdgeHandleManager.Create(
-					thisVertexPair.vertexA.vertexHandleData,
-					thisVertexPair.vertexB.vertexHandleData
+					thisVertexPair.vertexA.vertexHandle,
+					thisVertexPair.vertexB.vertexHandle
 				);
-				result.edges.Add(new MeshEdge(straightEdgeHandle.entity, straightEdgeHandle, true));
+				result.edges.Add(new MeshEdge(straightEdgeHandle, true));
 
 				EdgeHandleData diagonalEdgeHandle = EdgeHandleManager.Create(
-					thisVertexPair.vertexA.vertexHandleData,
-					nextVertexPair.vertexB.vertexHandleData
+					thisVertexPair.vertexA.vertexHandle,
+					nextVertexPair.vertexB.vertexHandle
 				);
-				result.edges.Add(new MeshEdge(diagonalEdgeHandle.entity, diagonalEdgeHandle, true));
+				result.edges.Add(new MeshEdge(diagonalEdgeHandle, true));
 				#endregion
 
 
 				#region Triangles
 				TriangleHandleData firstTriangle = TriangleHandleManager.Create(
-					thisVertexPair.vertexA.vertexHandleData,
-					nextVertexPair.vertexB.vertexHandleData,
-					thisVertexPair.vertexB.vertexHandleData
+					thisVertexPair.vertexA.vertexHandle,
+					nextVertexPair.vertexB.vertexHandle,
+					thisVertexPair.vertexB.vertexHandle
 				);
-				result.triangles.Add(new MeshTriangle(firstTriangle.entity, firstTriangle, true));
+				result.triangles.Add(new MeshTriangle(firstTriangle, true));
 
 				TriangleHandleData secondTriangle = TriangleHandleManager.Create(
-					thisVertexPair.vertexA.vertexHandleData,
-					nextVertexPair.vertexA.vertexHandleData,
-					nextVertexPair.vertexB.vertexHandleData
+					thisVertexPair.vertexA.vertexHandle,
+					nextVertexPair.vertexA.vertexHandle,
+					nextVertexPair.vertexB.vertexHandle
 				);
-				result.triangles.Add(new MeshTriangle(secondTriangle.entity, secondTriangle, true));
+				result.triangles.Add(new MeshTriangle(secondTriangle, true));
 				#endregion
 			}
 
@@ -408,19 +424,95 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 		#endregion
 
+		#region Cut
+		/// <summary> Cuts the mesh at the cutEdges. Gets edges from the edgecastHits and newly created ones. Gets all triangles from global </summary>
+		public void Cut(List<EdgecastHit> edgecastHits)
+		{
+			Dictionary<int, int> vertexCounts = MeshController.GetVertexCounts(); // Get vertex counts to allow vertex creation
 
+			edges = new List<MeshEdge>();
 
+			foreach (var edgeHit in edgecastHits)
+			{
+				int meshID = edgeHit.edgeHandle.meshID; // Get the meshID
+				MeshEdge edge = new MeshEdge(edgeHit.edgeHandle, true); // Create a new MeshEdge
+				edges.Add(edge); // Add the new meshEdge to the local list
 
-		#region Utility
+				MeshVertex newVertex = new MeshVertex(edgeHit.hitInfo.Position, meshID, vertexCounts[meshID]); // Create a new MeshVertex add the hit position
+				vertices.Add(newVertex); // Add the vertex to the local list
+				vertexCounts[meshID] += 1; // Increment the vertexCount locally for the creation of the next for loop iteration
 
+				SplitEdge(edge, newVertex); // Split the edge with the
+				ApplyChanges(World.Active.EntityManager); // Apply the split changes, as we are changing data that we need in the next iteration
+			}
 
+			MeshUpdateSystem.SetVerticesDirty();
+			MeshUpdateSystem.SetTrianglesDirty();
+		}
+
+		/// <summary> Splits an edge in two at point splitVertex. Edits data of meshpart </summary>
+		private void SplitEdge(MeshEdge edge, MeshVertex splitVertex)
+		{
+			Dictionary<MeshTriangle, TriangleSide> trianglesWithSides = GetGlobalTriangles(edge);
+
+			MeshEdge newEdge = new MeshEdge(EdgeHandleManager.CreateCopy(edge.edgeHandle));
+
+			edge.edgeHandle.vertexIDB = splitVertex.vertexID;
+			edge.edgeHandle.positionB = splitVertex.vertexHandle.globalPosition;
+			edge.dirty = true;
+
+			newEdge.edgeHandle.vertexIDA = splitVertex.vertexID;
+			newEdge.edgeHandle.positionA = splitVertex.vertexHandle.globalPosition;
+			newEdge.dirty = true;
+
+			foreach (var entry in trianglesWithSides)
+			{
+				MeshTriangle newTriangle = new MeshTriangle(TriangleHandleManager.CreateCopy(entry.Key.triangleHandle)); // Create a copy of the triangle
+				MeshEdge splitEdge = new MeshEdge(EdgeHandleManager.CreateEmpty(newTriangle.triangleHandle.meshID), true); // Create a new Edge between the triangles
+				splitEdge.edgeHandle.positionA = splitVertex.vertexHandle.globalPosition;
+				splitEdge.edgeHandle.vertexIDA = splitVertex.vertexID;
+
+				if (entry.Value == TriangleSide.AB || entry.Value == TriangleSide.BA)
+				{
+					entry.Key.ReplaceVertex(1, splitVertex); // ABC => AsC
+					newTriangle.ReplaceVertex(0, splitVertex); // ABC => sBC
+					splitEdge.edgeHandle.positionB = entry.Key.triangleHandle.positionC;
+					splitEdge.edgeHandle.vertexIDB = entry.Key.triangleHandle.vertexIDC;
+				}
+				else if (entry.Value == TriangleSide.BC || entry.Value == TriangleSide.CB)
+				{
+					entry.Key.ReplaceVertex(2, splitVertex); // ABC => ABs
+					newTriangle.ReplaceVertex(1, splitVertex); // ABC => AsC
+					splitEdge.edgeHandle.positionB = entry.Key.triangleHandle.positionA;
+					splitEdge.edgeHandle.vertexIDB = entry.Key.triangleHandle.vertexIDA;
+				}
+				else if (entry.Value == TriangleSide.CA || entry.Value == TriangleSide.AC)
+				{
+					entry.Key.ReplaceVertex(2, splitVertex); // ABC => ABs
+					newTriangle.ReplaceVertex(0, splitVertex); // ABC => sBC
+					splitEdge.edgeHandle.positionB = entry.Key.triangleHandle.positionB;
+					splitEdge.edgeHandle.vertexIDB = entry.Key.triangleHandle.vertexIDB;
+				}
+				else
+				{
+					Debug.LogWarning("We should not get here, we did not find the edge!!!");
+				}
+				this.edges.Add(splitEdge);
+				this.triangles.Add(entry.Key);
+				this.triangles.Add(newTriangle);
+
+				splitEdge.ApplyChanges(manager);
+				newTriangle.ApplyChanges(manager);
+				entry.Key.ApplyChanges(manager);
+			}
+
+			this.edges.Add(newEdge);
+			newEdge.ApplyChanges(manager);
+		}
+		#endregion
 		#endregion
 
-
-
-		#region Debug
-		public bool debugApply = false;
-		public void ApplyChanges(EntityManager manager)
+		public void ApplyChanges(EntityManager manager, bool debug = false)
 		{
 			int changedVertices = 0;
 			foreach (var vertex in vertices)
@@ -440,7 +532,7 @@ namespace KAR.VRModel.Tools.Meshes
 				if (triangle.ApplyChanges(manager)) changedTriangles++;
 			};
 
-			if (debugApply)
+			if (debug)
 			{
 				Debug.Log("Applied changes for "
 				+ changedVertices + " Vertices, "
@@ -448,6 +540,10 @@ namespace KAR.VRModel.Tools.Meshes
 				+ changedTriangles + " Triangles");
 			}
 		}
+
+
+
+		#region Debug
 
 
 		public override string ToString()
