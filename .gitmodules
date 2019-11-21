@@ -4,3 +4,6 @@
 [submodule "VR Model/Assets/Utility/ECSUtility"]
 	path = VR Model/Assets/Utility/ECSUtility
 	url = https://github.com/Karmoq/ECSUtility.git
+[submodule "VR Model/Assets/UserTestings"]
+	path = VR Model/Assets/UserTestings
+	url = https://github.com/Karmoq/VRModelUserTestings.git

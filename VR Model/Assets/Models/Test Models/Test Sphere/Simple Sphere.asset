@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   m_Name: Simple Sphere
   m_EditorClassIdentifier: 
-  prefab: {fileID: 7517315239894092911, guid: 4d641f1932e904c4a97b7df98a6cc38c, type: 3}
+  prefab: {fileID: 8424456554633533112, guid: 4d641f1932e904c4a97b7df98a6cc38c, type: 3}
   originalPrefab: {fileID: 9139984148119263108, guid: 2da02368a6f21844184746aabf920c02,
     type: 3}
   history: {fileID: 0}

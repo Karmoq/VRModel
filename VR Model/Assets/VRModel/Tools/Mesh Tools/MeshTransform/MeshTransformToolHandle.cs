@@ -8,28 +8,25 @@ namespace KAR.VRModel.Tools.Meshes
 	{
 		protected override void BeginAction()
 		{
-			// -> create history action
-			// -> set history begin state
+			selectedEntities = GetEntitiesInCollider();
 		}
 
 		protected override void EndAction()
 		{
-			// -> set history end state
-			// -> save history action
+			selectedEntities.Clear();
 		}
 
 		protected override void Update()
 		{
-			base.Update();
-
-			if (!active)
-			{
-				UpdateHovered();
-			}
-			else
+			if (active)
 			{
 				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
 			}
+			else
+			{
+				selectedEntities = GetEntitiesInCollider();
+			}
+			UpdateSelectStates();
 		}
 	}
 }

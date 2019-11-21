@@ -36,7 +36,6 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			base.OnEnable();
 
-
 			if (colliderRenderer == null) colliderRenderer = GetComponent<MeshRenderer>();
 
 			if (colliderRenderer != null)
@@ -97,40 +96,33 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 		// Called when inactive
-		protected virtual void UpdateHovered()
+		protected virtual void UpdateSelectStates()
 		{
-			// This is using two lists that are compared to each other to prevent a huge amount of data accessing on the entities (only changing entities get updated)
-			// TODO: Check if this is actually more performant
+			var selected = new List<Entity>(selectedEntities);
+			var entityQuery = manager.CreateEntityQuery(typeof(SelectableData));
 
-			var lastFrameEntities = new List<Entity>(selectedEntities); // all entities that were in the collider last frame
-			selectedEntities = GetEntitiesInCollider(); // Update the entities that are hovered this frame
-
-			// Step 1: Find the common entities
-			foreach (var entity in selectedEntities)
+			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
+			for (int i = 0; i < entityArray.Length; i++)
 			{
-				if (lastFrameEntities.Contains(entity))
+				Entity entity = entityArray[i];
+				if (selected.Contains(entity))
 				{
-					lastFrameEntities.Remove(entity); // Remove the entity from the lastFrameEntities so they are not iterated in the next step and the data does not need to be accessed
+					if (active)
+					{
+						manager.SetComponentData(entity, new SelectableData(SelectState.Selected));
+					}
+					else
+					{
+						manager.SetComponentData(entity, new SelectableData(SelectState.Hovered));
+					}
+					selected.Remove(entity); // Remove the entity to reduce iteration time
 				}
 				else
 				{
-					// If the entity was not selected last frame, we need to update the state to hovered (since it is probably None or Selected)
-					manager.SetComponentData(entity, new SelectableData()
-					{
-						state = SelectState.Hovered
-					});
+					manager.SetComponentData(entity, new SelectableData(SelectState.None));
 				}
 			}
-
-			// Step 2: Clean up and reset the state on the uncommon entities between the lists
-			foreach (var entity in lastFrameEntities)
-			{
-				// Reset the entity to be not hovered anymore
-				manager.SetComponentData(entity, new SelectableData()
-				{
-					state = SelectState.None
-				});
-			}
+			entityArray.Dispose();
 		}
 		#endregion
 

@@ -29,9 +29,7 @@ namespace KAR.VRModel.Tools
 			this.toolController = toolController;
 		}
 
-		protected virtual void Update()
-		{
-		}
+		protected virtual void Update() { }
 
 		protected virtual void LateUpdate()
 		{

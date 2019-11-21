@@ -10,6 +10,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	public struct SelectableData : IComponentData
 	{
 		public SelectState state;
+
+		public SelectableData(SelectState state) : this()
+		{
+			this.state = state;
+		}
 	}
 
 	public class Selectable : MonoBehaviour, IConvertGameObjectToEntity

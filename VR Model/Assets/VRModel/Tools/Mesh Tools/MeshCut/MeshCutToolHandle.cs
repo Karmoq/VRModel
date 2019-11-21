@@ -38,6 +38,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public Entity physicsEntityPrefab; // The converted entity, but with the prefab component still on it (used to prevent converting the prefabGameObject again)
 		public Transform physicsEntityTransform;
 
+
 		protected override void OnEnable()
 		{
 			base.OnEnable();
@@ -68,20 +69,27 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			base.Update();
 			UpdatePhysicsEntity();
-			debugPoints = MeshCutTool.GetCutPoints(rigidbodyIndex);
+			edgecastHits = MeshCutTool.GetCutPoints(rigidbodyIndex);
+			DrawPreview();
 		}
 
-		#region Debug
-		private List<EdgecastHit> debugPoints = new List<EdgecastHit>();
-		private void OnDrawGizmos()
+
+		private Mesh previewMesh;
+		private Material previewMaterial;
+		private List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
+		private void DrawPreview()
 		{
-			foreach (var hitInfo in debugPoints)
+			if (previewMesh == null) previewMesh = Resources.Load<Mesh>("VertexHandleMesh");
+			if (previewMaterial == null) previewMaterial = Resources.Load<Material>("MeshCut Handle");
+
+			List<Matrix4x4> matrices = new List<Matrix4x4>();
+			foreach (var hit in edgecastHits)
 			{
-				Gizmos.color = Color.red;
-				Gizmos.DrawSphere(hitInfo.hitInfo.Position, 0.01f);
+				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
 			}
+
+			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
 		}
-		#endregion
 
 		#region Physics Entity
 		private void LoadPhysicsEntity()

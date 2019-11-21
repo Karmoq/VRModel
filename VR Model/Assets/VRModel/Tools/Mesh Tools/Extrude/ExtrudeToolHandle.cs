@@ -8,26 +8,27 @@ namespace KAR.VRModel.Tools.Meshes
 	{
 		protected override void BeginAction()
 		{
+			selectedEntities = GetEntitiesInCollider();
 			selectedEntities = ExtrudeTool.Extrude(selectedEntities);
+			active = true;
 		}
 
 		protected override void EndAction()
 		{
-
+			selectedEntities.Clear();
 		}
 
 		protected override void Update()
 		{
-			base.Update();
-
-			if (!active)
-			{
-				UpdateHovered();
-			}
-			else
+			if (active)
 			{
 				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
 			}
+			else
+			{
+				selectedEntities = GetEntitiesInCollider();
+			}
+			UpdateSelectStates();
 		}
 	}
 }
