@@ -22,8 +22,6 @@ namespace KAR.VRModel.Tools
 		protected Matrix4x4 globalMatrix => transform.localToWorldMatrix;
 		protected Matrix4x4 lastFrameMatrix { get; private set; }
 
-
-
 		public virtual void Initialize(VRToolController toolController)
 		{
 			this.toolController = toolController;

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Collections;
 using Unity.Entities;
-using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {

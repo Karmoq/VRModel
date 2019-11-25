@@ -59,7 +59,7 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 		/// <summary> Returns all vertices from field vertices that are part of edges </summary>
-		public List<MeshVertex> GetVertices(params MeshEdge[] edges)
+		public List<MeshVertex> GetLocalVertices(params MeshEdge[] edges)
 		{
 			List<MeshVertex> result = new List<MeshVertex>();
 			foreach (var edge in edges)
@@ -157,7 +157,7 @@ namespace KAR.VRModel.Tools.Meshes
 				{
 					borderEdges.Add(edge);
 
-					foreach (var vertex in GetVertices(edge))
+					foreach (var vertex in GetLocalVertices(edge))
 					{
 						if (!borderVertices.ContainsKey(vertex.vertexID))
 						{
@@ -544,8 +544,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 
 		#region Debug
-
-
 		public override string ToString()
 		{
 			return "Mesh Part: \n"

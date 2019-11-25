@@ -21,7 +21,7 @@ namespace KAR.VRModel.Tools.Meshes
 			List<int> vertexIDs = GetSelectedVertexIDs(entities);
 			List<MeshVertex> vertices = GetVerticesFromVertexIDs(vertexIDs);
 			List<MeshEdge> edges = GetEdgesFromVertexIDs(vertexIDs); // All Edges that are present in the selection
-			List<MeshTriangle> triangles = GetTrianglesFromEdges(edges, TriangleEnclosingType.Full); // Get all triangles that are fully enclosed by the edges
+			List<MeshTriangle> triangles = GetGlobalTrianglesFromEdges(edges, TriangleEdgeAdjencyType.Full); // Get all triangles that are fully enclosed by the edges
 
 			// Debug.Log("Time to gather meshPart: " + watch.ElapsedMilliseconds);
 
@@ -47,7 +47,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 
 		/// <summary> Returns all vertices that are in the current selection </summary>
-		public static List<int> GetSelectedVertexIDs(List<Entity> selectedEntitites)
+		private static List<int> GetSelectedVertexIDs(List<Entity> selectedEntitites)
 		{
 			HashSet<int> uniqueIDs = new HashSet<int>(); // We are using a hashset since we only need unique ids
 

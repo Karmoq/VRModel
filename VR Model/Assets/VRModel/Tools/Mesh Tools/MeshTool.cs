@@ -28,7 +28,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public static EntityManager manager => World.Active.EntityManager;
 
 		#region Vertices
-		/// <summary> Convertes a list of vertexIDs to a list of vertex structs </summary>
+		/// <summary> Convertes a list of vertexIDs to a list of meshVertex objects </summary>
 		public static List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)
 		{
 			List<MeshVertex> result = new List<MeshVertex>();
@@ -98,7 +98,7 @@ namespace KAR.VRModel.Tools.Meshes
 		#endregion
 
 		#region Triangles
-		public enum TriangleEnclosingType
+		public enum TriangleEdgeAdjencyType
 		{
 			Full, // Only triangles that are fully enclosed the given edges
 			Part // Triangles that share one of the given edges
@@ -107,7 +107,7 @@ namespace KAR.VRModel.Tools.Meshes
 		/// Gets a list of triangles that are in correleation with a list of edges
 		/// The parameter enclosing type allows for detailed filtering: FUll means the list of edges has to have all three edges of a triangle, while Part means the triangle only has to have one edge in the list of edges
 		/// </summary>
-		public static List<MeshTriangle> GetTrianglesFromEdges(List<MeshEdge> edges, TriangleEnclosingType enclosingType = TriangleEnclosingType.Full)
+		public static List<MeshTriangle> GetGlobalTrianglesFromEdges(List<MeshEdge> edges, TriangleEdgeAdjencyType adjecencyType = TriangleEdgeAdjencyType.Full)
 		{
 			List<MeshTriangle> result = new List<MeshTriangle>();
 
@@ -128,7 +128,7 @@ namespace KAR.VRModel.Tools.Meshes
 				{
 					TriangleSide triangleSide = MeshTriangle.GetSide(triangleHandle, edge);
 					// Check if we can break early when we only need one side
-					if (triangleSide != TriangleSide.None && enclosingType == TriangleEnclosingType.Part)
+					if (triangleSide != TriangleSide.None && adjecencyType == TriangleEdgeAdjencyType.Part)
 					{
 						AB = BC = CA = true;
 					}
@@ -156,25 +156,7 @@ namespace KAR.VRModel.Tools.Meshes
 			triangleHandleArray.Dispose();
 			return result;
 		}
-
 		#endregion
-		#endregion
-
-
-		#region Settings
-		#region Collider
-		[System.Serializable]
-		public class ColliderSetting : ToolSetting
-		{
-			public Vector3 scale = Vector3.one * 0.3f;
-			public ColliderType colliderType = ColliderType.Sphere;
-			public Mesh colliderMesh;
-		}
-
-		[System.Serializable]
-		public class PerHandleColliderSetting : PerHandleSetting<ColliderSetting> { }
-		#endregion
-
 		#endregion
 	}
 }

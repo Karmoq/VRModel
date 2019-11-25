@@ -23,6 +23,5 @@ namespace KAR.VRModel.Tools
 
 		protected VRToolController toolController => toolHandle.toolController;
 		public SteamVR_Input_Sources inputSource => toolController.inputSource;
-
 	}
 }

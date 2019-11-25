@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using KAR.VRModel.UI;
+﻿using KAR.VRModel.UI;
 using UnityEngine;
 using Valve.VR;
 
@@ -89,7 +86,7 @@ namespace KAR.VRModel.Tools
 		#endregion
 
 
-		public void OnTriggerEnter(Collider other)
+		private void OnTriggerEnter(Collider other)
 		{
 			ToolSelector toolSelector = other.GetComponent<ToolSelector>();
 			if (toolSelector != null)

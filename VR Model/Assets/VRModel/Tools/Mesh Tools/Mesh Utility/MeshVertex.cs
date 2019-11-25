@@ -16,7 +16,6 @@ namespace KAR.VRModel.Tools.Meshes
 		public int vertexID => vertexHandle.vertexID;
 		public List<VertexAddress> vertexAddresses = new List<VertexAddress>();
 		public bool dirty;
-		private VertexHandleData newVertexHandle;
 
 		public MeshVertex(VertexHandleData vertexData, List<VertexAddress> vertexAddresses, bool dirty = false)
 		{

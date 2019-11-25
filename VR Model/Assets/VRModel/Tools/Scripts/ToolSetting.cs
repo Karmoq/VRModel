@@ -7,6 +7,7 @@ using Valve.VR;
 using UnityEditor;
 #endif
 
+// Wiki: https://github.com/Karmoq/VRModel/wiki/ToolSetting
 
 namespace KAR.VRModel.Tools
 {
@@ -46,14 +47,19 @@ namespace KAR.VRModel.Tools
 			return null;
 		}
 
-		public void SetSetting(SteamVR_Input_Sources inputSource, T value, bool both = false)
+		public void SetSetting(SteamVR_Input_Sources inputSource, T value)
 		{
-			if (inputSource == SteamVR_Input_Sources.LeftHand || both)
+			if (inputSource == SteamVR_Input_Sources.LeftHand)
 			{
 				leftSetting = value;
 			}
-			else if (inputSource == SteamVR_Input_Sources.RightHand || both)
+			else if (inputSource == SteamVR_Input_Sources.RightHand)
 			{
+				rightSetting = value;
+			}
+			else if (inputSource == SteamVR_Input_Sources.Any)
+			{
+				leftSetting = value;
 				rightSetting = value;
 			}
 		}
