@@ -25,7 +25,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			List<EdgecastHit> result = new List<EdgecastHit>();
 			List<MeshEdge> allEdges = MeshEdge.GetAll();
-			List<EdgecastHit> edgeHits = MeshUtility.GetEdgeCastHits(allEdges);
+			List<EdgecastHit> edgeHits = Edgecast.GetEdgeCastHits(allEdges);
 
 			foreach (var hit in edgeHits)
 			{

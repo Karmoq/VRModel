@@ -7,7 +7,7 @@ namespace KAR.VRModel.UI
 	public class VRUIElement : MonoBehaviour
 	{
 		#region Child Elements
-		[SerializeField] private List<VRUIElement> elements = new List<VRUIElement>();
+		[SerializeField] protected List<VRUIElement> elements = new List<VRUIElement>();
 		public void AddElement(VRUIElement element)
 		{
 			if (!elements.Contains(element))

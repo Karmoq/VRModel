@@ -5,7 +5,6 @@ using Unity.Physics.Extensions;
 using Unity.Physics.Systems;
 using Unity.Transforms;
 using UnityEngine;
-using static KAR.VRModel.Tools.Meshes.MeshCutTool;
 
 namespace KAR.VRModel.Tools.Meshes
 {
@@ -16,7 +15,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			get
 			{
-				if (_meshCutTool == null) _meshCutTool = meshTool as MeshCutTool;
+				if (_meshCutTool == null) _meshCutTool = tool as MeshCutTool;
 				return _meshCutTool;
 			}
 		}
@@ -38,6 +37,9 @@ namespace KAR.VRModel.Tools.Meshes
 		public Entity physicsEntityPrefab; // The converted entity, but with the prefab component still on it (used to prevent converting the prefabGameObject again)
 		public Transform physicsEntityTransform;
 
+		private static Mesh previewMesh;
+		private static Material previewMaterial;
+		private List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
 
 		protected override void OnEnable()
 		{
@@ -67,17 +69,13 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void Update()
 		{
-			base.Update();
 			UpdatePhysicsEntity();
 			edgecastHits = MeshCutTool.GetCutPoints(rigidbodyIndex);
-			DrawPreview();
+			DrawPreview(edgecastHits);
 		}
 
 
-		private Mesh previewMesh;
-		private Material previewMaterial;
-		private List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
-		private void DrawPreview()
+		protected static void DrawPreview(List<EdgecastHit> edgecastHits)
 		{
 			if (previewMesh == null) previewMesh = Resources.Load<Mesh>("VertexHandleMesh");
 			if (previewMaterial == null) previewMaterial = Resources.Load<Material>("MeshCut Handle");
@@ -91,8 +89,22 @@ namespace KAR.VRModel.Tools.Meshes
 			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
 		}
 
+		protected static void DrawPreview(Dictionary<Entity, EdgecastHit> edgecastHits)
+		{
+			if (previewMesh == null) previewMesh = Resources.Load<Mesh>("VertexHandleMesh");
+			if (previewMaterial == null) previewMaterial = Resources.Load<Material>("MeshCut Handle");
+
+			List<Matrix4x4> matrices = new List<Matrix4x4>();
+			foreach (var hit in edgecastHits.Values)
+			{
+				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
+			}
+
+			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
+		}
+
 		#region Physics Entity
-		private void LoadPhysicsEntity()
+		protected void LoadPhysicsEntity()
 		{
 			if (physicsEntity == Entity.Null)
 			{
@@ -109,7 +121,7 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-		private void UpdatePhysicsEntity()
+		protected void UpdatePhysicsEntity()
 		{
 			if (physicsEntity != Entity.Null)
 			{
@@ -127,6 +139,8 @@ namespace KAR.VRModel.Tools.Meshes
 				{
 					Value = physicsEntityTransform.lossyScale
 				});
+
+				manager.SetName(physicsEntity, $"Mesh Cut Physics Handle {rigidbodyIndex}");
 			}
 		}
 		#endregion

@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {
+	[RequireComponent(typeof(HandleModeSelector))]
 	public class ExtrudeToolHandle : MeshToolHandle
 	{
 		protected override void BeginAction()

@@ -11,7 +11,6 @@ using Valve.VR;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	[RequireComponent(typeof(HandleModeSelector))]
 	[RequireComponent(typeof(ToolScale))]
 	public abstract class MeshToolHandle : ToolHandle<MeshTool>
 	{
