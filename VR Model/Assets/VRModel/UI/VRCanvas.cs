@@ -56,7 +56,7 @@ namespace KAR.VRModel.UI
 
 			position.x = cameraController.transform.position.x;
 			position.z = cameraController.transform.position.z;
-			position.y = 1.5f;
+			position.y = cameraController.transform.position.y;
 
 			transform.position = position;
 		}

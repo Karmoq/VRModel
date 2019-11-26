@@ -19,9 +19,11 @@ namespace KAR.VRModel.Tools
 		}
 
 		protected bool active;
-		protected Matrix4x4 globalMatrix => transform.localToWorldMatrix;
-		protected Matrix4x4 lastFrameMatrix { get; private set; }
 
+		protected Vector3 lastFramePosition; // The position of last Frame
+		protected Vector3 lastFrameEulerAngles; // The eulerAngles of last frame
+		protected Vector3 lastFrameScale; // The scale of lastFrame;
+		protected Quaternion lastFrameRotation; // The rotation of lastFrame
 		public virtual void Initialize(VRToolController toolController)
 		{
 			this.toolController = toolController;
@@ -31,7 +33,10 @@ namespace KAR.VRModel.Tools
 
 		protected virtual void LateUpdate()
 		{
-			lastFrameMatrix = transform.localToWorldMatrix;
+			lastFramePosition = transform.position;
+			lastFrameEulerAngles = transform.eulerAngles;
+			lastFrameScale = transform.lossyScale;
+			lastFrameRotation = transform.rotation;
 		}
 
 		protected virtual void UpdateSettings() { }

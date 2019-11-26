@@ -21,7 +21,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			if (active)
 			{
-				MoveSelectedEntities(globalMatrix.GetPosition() - lastFrameMatrix.GetPosition());
+				MoveSelectedEntities();
 			}
 			else
 			{
