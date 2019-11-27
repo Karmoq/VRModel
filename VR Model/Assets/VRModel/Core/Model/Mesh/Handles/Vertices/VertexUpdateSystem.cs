@@ -77,6 +77,51 @@ namespace KAR.VRModel.Core.Meshes
 			return VertexHandleData.Null;
 		}
 
+		// TODO: Convert this into a paralleljob
+		public static Dictionary<VertexAddress, VertexHandleData> GetVertexDatasFromVertexAddresses(List<VertexAddress> addresses)
+		{
+			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
+			if (entityQuery == null) return null;
+
+			Dictionary<VertexAddress, VertexHandleData> result = new Dictionary<VertexAddress, VertexHandleData>();
+
+			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
+			NativeArray<VertexHandleData> vertexDataArray = entityQuery.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+
+			for (int b = 0; b < addresses.Count; b++)
+			{
+				VertexAddress address = addresses[b];
+				bool found = false;
+				for (int a = 0; a < entityArray.Length; a++)
+				{
+					Entity entity = entityArray[a];
+					VertexHandleData vertexData = vertexDataArray[a];
+					if (vertexData.meshID == address.meshID)
+					{
+						var addressBuffer = World.Active.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+						foreach (var entry in addressBuffer)
+						{
+							if (entry.address == address)
+							{
+								result.Add(address, vertexData);
+								found = true; // Used for breaking out of the vertexHandle loop
+								break;
+							}
+						}
+					}
+					if (found)
+					{
+						found = false;
+						break;
+					}
+				}
+			}
+
+			entityArray.Dispose();
+			vertexDataArray.Dispose();
+			return result;
+		}
+
 		// TODO: Convert into a job to profit from Burst
 		public static int GetVertexIDFromVertexAddress(VertexAddress address)
 		{

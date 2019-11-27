@@ -11,6 +11,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public Entity entity;
 		public bool positionsDirty;
 		public bool indicesDirty;
+		public int triangleHandle;
 
 		public int meshID;
 

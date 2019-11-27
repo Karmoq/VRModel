@@ -6,11 +6,6 @@
       "requirement": "suggested"
     },
     {
-      "name": "/actions/VRUI/in/HeadSet",
-      "type": "boolean",
-      "requirement": "mandatory"
-    },
-    {
       "name": "/actions/VRTool_Mesh/in/ScaleZone",
       "type": "vector2"
     },
@@ -36,6 +31,10 @@
       "name": "/actions/VRTools/in/Activate",
       "type": "boolean",
       "requirement": "mandatory"
+    },
+    {
+      "name": "/actions/VRTools/in/Undo",
+      "type": "boolean"
     }
   ],
   "action_sets": [

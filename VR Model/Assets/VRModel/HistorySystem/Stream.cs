@@ -13,7 +13,6 @@ namespace KAR.VRModel.HistorySystem
 		public History history;
 		public Action parent;
 
-
 		[SerializeField] private List<Action> actions = new List<Action>();
 		public Action currentAction;
 
@@ -27,6 +26,25 @@ namespace KAR.VRModel.HistorySystem
 			action.stream = this;
 
 			AssetDatabase.AddObjectToAsset(action, this);
+		}
+
+		public T AddAction<T>() where T : Action
+		{
+			T action = ScriptableObject.CreateInstance<T>();
+			actions.Add(action);
+			action.previousAction = currentAction;
+			if (currentAction != null) currentAction.nextAction = action;
+			currentAction = action;
+			action.stream = this;
+			AssetDatabase.AddObjectToAsset(action, this);
+
+			return action;
+		}
+
+		public void Undo()
+		{
+			currentAction.Undo();
+			currentAction = currentAction.previousAction;
 		}
 
 		public static Stream CreateStream(string path, string name, bool save = true)

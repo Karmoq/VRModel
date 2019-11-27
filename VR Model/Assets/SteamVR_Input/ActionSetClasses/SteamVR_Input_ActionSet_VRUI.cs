@@ -24,13 +24,5 @@ namespace Valve.VR
                 return SteamVR_Actions.vRUI_UIButton;
             }
         }
-        
-        public virtual SteamVR_Action_Boolean HeadSet
-        {
-            get
-            {
-                return SteamVR_Actions.vRUI_HeadSet;
-            }
-        }
     }
 }

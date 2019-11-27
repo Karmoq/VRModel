@@ -14,6 +14,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public bool dirty;
 		public Entity entity;
 		public int meshID;
+		public int edgeID;
 
 		#region Vertex A
 		/// <summary> The index of the first vertex </summary>

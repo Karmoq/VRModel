@@ -84,13 +84,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7fc9f1db69a489144b21e8e77bb8d095, type: 3}
-  m_Name: Default Config
+  m_Name: ToolConfig
   m_EditorClassIdentifier: 
   tools:
   - {fileID: -2888186462993193464}
   - {fileID: -3092281658870903709}
   - {fileID: 427119369931997474}
   - {fileID: 7543798918691015563}
+  undoButton:
+    actionPath: /actions/VRTools/in/Undo
+    needsReinit: 0
 --- !u!114 &427119369931997474
 MonoBehaviour:
   m_ObjectHideFlags: 0

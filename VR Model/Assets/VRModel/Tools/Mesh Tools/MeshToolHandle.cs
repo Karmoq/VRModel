@@ -113,7 +113,6 @@ namespace KAR.VRModel.Tools.Meshes
 				if (lastFrameScale.x > 0) deltaScale.x = transform.lossyScale.x / lastFrameScale.x;
 				if (lastFrameScale.y > 0) deltaScale.y = transform.lossyScale.y / lastFrameScale.y;
 				if (lastFrameScale.z > 0) deltaScale.z = transform.lossyScale.z / lastFrameScale.z;
-				Debug.Log(deltaScale);
 				point = ScalePoint(point, deltaScale, transform.position);
 			}
 			return point;

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using KAR.Utility;
 using UnityEngine;
 
@@ -21,6 +22,19 @@ namespace KAR.VRModel
 		#endregion
 
 		public bool keepOriginalPrefab = true;
+
+		public T GetConfig<T>() where T : ModuleConfig
+		{
+			foreach (var config in moduleConfigs)
+			{
+				if (config is T)
+				{
+					return config as T;
+				}
+			}
+			return null;
+		}
+
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
 
 

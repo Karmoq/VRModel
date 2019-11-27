@@ -32,5 +32,13 @@ namespace Valve.VR
                 return SteamVR_Actions.vRTools_Activate;
             }
         }
+        
+        public virtual SteamVR_Action_Boolean Undo
+        {
+            get
+            {
+                return SteamVR_Actions.vRTools_Undo;
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using KAR.VRModel.HistorySystem;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
@@ -11,6 +12,7 @@ namespace KAR.VRModel.Core
 	{
 		public Model model;
 		public List<SubModelController> subModelControllers = new List<SubModelController>();
+		public HistoryController historyController;
 		public GameObject instance => model.instance;
 		public static ModelController Create(Model _model)
 		{
@@ -47,6 +49,9 @@ namespace KAR.VRModel.Core
 
 			instance.transform.position = Vector3.up * 1;
 			#endregion
+
+			historyController = gameObject.AddComponent<HistoryController>();
+			historyController.Load(model);
 
 			#region Create SubmodelControllers
 			foreach (var transform in instance.GetComponentsInChildren<Transform>())

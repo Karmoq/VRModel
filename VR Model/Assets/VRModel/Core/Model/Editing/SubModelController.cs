@@ -21,8 +21,6 @@ namespace KAR.VRModel.Core
 		#region Prefab States
 		// This is a collection of states that should be tracked to prevent unwanted state changes in the prefab
 		public bool meshRendererEnabled = true;
-
-
 		#endregion
 
 		/// <summary> Creates a new SubModelController from a gameObject </summary>

@@ -27,6 +27,39 @@ namespace KAR.VRModel.Tools.Meshes
 		#region Utility
 		public static EntityManager manager => World.Active.EntityManager;
 
+		#region VertexIDs
+		/// <summary> Returns all vertices that are in the current selection </summary>
+		public static List<int> GetSelectedVertexIDs(List<Entity> selectedEntitites)
+		{
+			HashSet<int> uniqueIDs = new HashSet<int>(); // We are using a hashset since we only need unique ids
+
+			foreach (var entity in selectedEntitites)
+			{
+				if (Handles.mode == HandleMode.Vertices && manager.HasComponent<VertexHandleData>(entity))
+				{
+					var vertexHandle = manager.GetComponentData<VertexHandleData>(entity);
+					uniqueIDs.Add(vertexHandle.vertexID);
+				}
+				else if (Handles.mode == HandleMode.Edges && manager.HasComponent<EdgeHandleData>(entity))
+				{
+					var edgeHandle = manager.GetComponentData<EdgeHandleData>(entity);
+					uniqueIDs.Add(edgeHandle.vertexIDA);
+					uniqueIDs.Add(edgeHandle.vertexIDB);
+				}
+				else if (Handles.mode == HandleMode.Triangles && manager.HasComponent<TriangleHandleData>(entity))
+				{
+					var triangleHandle = manager.GetComponentData<TriangleHandleData>(entity);
+					uniqueIDs.Add(triangleHandle.vertexIDA);
+					uniqueIDs.Add(triangleHandle.vertexIDB);
+					uniqueIDs.Add(triangleHandle.vertexIDC);
+				}
+			}
+
+			return uniqueIDs.ToList();
+		}
+
+		#endregion
+
 		#region Vertices
 		/// <summary> Convertes a list of vertexIDs to a list of meshVertex objects </summary>
 		public static List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)

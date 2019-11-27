@@ -1,5 +1,5 @@
 {
-    "name": "Tools",
+    "name": "VRModel.ToolSystem",
     "references": [
         "Unity.Physics",
         "Unity.Physics.Hybrid",
@@ -9,12 +9,12 @@
         "SteamVR",
         "SteamVR_Actions",
         "Unity.TextMeshPro",
-        "ModelHistory",
         "Unity.Collections",
         "VRUI",
         "Unity.Burst",
         "Unity.Entities.Hybrid",
-        "Unity.Transforms"
+        "Unity.Transforms",
+        "KARUtility"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

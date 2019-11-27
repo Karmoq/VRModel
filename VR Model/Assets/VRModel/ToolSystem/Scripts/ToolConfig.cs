@@ -4,6 +4,8 @@ using UnityEngine;
 using System;
 using System.Reflection;
 using System.Linq;
+using Valve.VR;
+using KAR.Utility;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,7 +16,23 @@ namespace KAR.VRModel.Tools
 	[CreateAssetMenu(menuName = "VRModel/Tools/New Tool Configuration")]
 	public class ToolConfig : ModuleConfig
 	{
+		#region [Singleton]
+		private static ToolConfig _singleton;
+		public static ToolConfig singleton
+		{
+			get
+			{
+				if (_singleton == null)
+				{
+					_singleton = VRModelConfig.singleton.GetConfig<ToolConfig>();
+				}
+				return _singleton;
+			}
+		}
+		#endregion
+
 		public List<Tool> tools = new List<Tool>();
+		public SteamVR_Action_Boolean undoButton;
 
 
 		#region [Editor]
@@ -73,6 +91,7 @@ namespace KAR.VRModel.Tools
 		public override void OnInspectorGUI()
 		{
 			instance = target as ToolConfig;
+			EditorGUILayout.PropertyField(serializedObject.FindProperty("undoButton"));
 
 			using (var check = new EditorGUI.ChangeCheckScope())
 			{
