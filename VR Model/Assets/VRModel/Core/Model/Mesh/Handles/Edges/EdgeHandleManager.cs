@@ -42,7 +42,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				LoadHandles(meshController);
+				Load(transform);
 			}
 		}
 
@@ -51,86 +51,34 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		#region Load
-		protected override void LoadHandles(MeshController meshController)
+		/// <summary> Loads all edgeHandles with new entities. Returns the updated edgehandledatas with their new entities </summary>
+		public List<EdgeHandleData> Load(Transform transform)
 		{
-			Mesh mesh = meshController.GetMesh();
+			EntityManager manager = World.Active.EntityManager;
+			var edgeHandles = submodel.edges;
 
-			if (mesh == null) return;
-			if (edgeHandlePrefab == null) return;
-
-			Vector3[] vertices = mesh.vertices;
-			int[] triangles = mesh.triangles;
-
-			List<Edge> edges = new List<Edge>();
-			#region Preparation
-			for (int i = 0; i < triangles.Length; i += 3)
-			{
-				VertexAddress addressA = new VertexAddress(meshController.meshID, triangles[i]);
-				VertexAddress addressB = new VertexAddress(meshController.meshID, triangles[i + 1]);
-				VertexAddress addressC = new VertexAddress(meshController.meshID, triangles[i + 2]);
-
-				int vertexA = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressA);
-				int vertexB = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressB);
-				int vertexC = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressC);
-
-				Edge edgeA = new Edge(vertexA, vertexB);
-				Edge edgeB = new Edge(vertexB, vertexC);
-				Edge edgeC = new Edge(vertexC, vertexA);
-
-				bool createEdgeA = true;
-				bool createEdgeB = true;
-				bool createEdgeC = true;
-
-				// Check for duplicates
-				foreach (var edge in edges)
-				{
-					if (edge.Equals(edgeA)) createEdgeA = false;
-					if (edge.Equals(edgeB)) createEdgeB = false;
-					if (edge.Equals(edgeC)) createEdgeC = false;
-					if (!createEdgeA && !createEdgeB && !createEdgeC)
-					{
-						break;
-					}
-				}
-
-				if (createEdgeA) edges.Add(edgeA);
-				if (createEdgeB) edges.Add(edgeB);
-				if (createEdgeC) edges.Add(edgeC);
-
-			}
-			#endregion
-
-			#region Entity Creation
-			NativeArray<Entity> entities = new NativeArray<Entity>(edges.Count, Allocator.Temp);
+			List<EdgeHandleData> result = new List<EdgeHandleData>();
+			NativeArray<Entity> entities = new NativeArray<Entity>(edgeHandles.Count, Allocator.Temp);
 			manager.Instantiate(edgeHandlePrefabEntity, entities);
-
-			for (int i = 0; i < edges.Count; i++)
+			for (int i = 0; i < entities.Length; i++)
 			{
 				Entity entity = entities[i];
-				Edge edge = edges[i];
-
-				manager.SetComponentData(entity, new EdgeHandleData()
-				{
-					dirty = true,
-					meshID = meshController.meshID,
-					entity = entity,
-					vertexIDA = edge.vertexA,
-					vertexIDB = edge.vertexB,
-				});
-
+				EdgeHandleData edgeHandle = edgeHandles[i];
+				edgeHandle.entity = entity;
+				edgeHandle.dirty = true;
+				manager.SetComponentData(entity, edgeHandle);
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
-				manager.SetName(entity, "EdgeHandle [" + edge.vertexA + "," + edge.vertexB + "]");
+				manager.SetName(entity, $"EdgeHandle {edgeHandle.edgeID}");
+
+				result.Add(edgeHandle);
 			}
 			entities.Dispose();
-			#endregion
-
 			EdgeHandleUpdateSystem.RefreshAll();
-			loaded = true;
+			return result;
 		}
 		#endregion
 
 		#region
-
 		#region Create
 		/// <summary> Creates a new empty edgehandle entity </summary>
 		public static EdgeHandleData CreateEmpty(int meshID)
@@ -138,7 +86,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(edgeHandlePrefabEntity);
-
 			EdgeHandleData edgeHandleData = new EdgeHandleData()
 			{
 				entity = newEntity,
@@ -162,7 +109,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EdgeHandleData edgeHandleData = new EdgeHandleData()
 			{
 				entity = newEntity,
-				meshID = vertexHandleA.meshID,
 				positionA = vertexHandleA.globalPosition,
 				positionB = vertexHandleB.globalPosition,
 				vertexIDA = vertexHandleA.vertexID,
@@ -243,22 +189,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 		#endregion
 
-		private struct Edge
-		{
-			public int vertexA;
-			public int vertexB;
 
-			public Edge(int vertexA, int vertexB)
-			{
-				this.vertexA = vertexA;
-				this.vertexB = vertexB;
-			}
-
-			public bool Equals(Edge other)
-			{
-				return (vertexA == other.vertexA && vertexB == other.vertexB)
-				|| (vertexA == other.vertexB && vertexB == other.vertexA);
-			}
-		}
 	}
 }

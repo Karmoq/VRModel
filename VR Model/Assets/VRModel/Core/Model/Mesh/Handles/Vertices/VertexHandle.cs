@@ -1,4 +1,5 @@
-﻿using Unity.Entities;
+﻿using System.Collections.Generic;
+using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -11,11 +12,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> The Entity ID of this vertexHandle </summary>
 		public Entity entity;
 		/// <summary> The vertex ID of this handle </summary>
-		public int vertexID;
+		public VertexID vertexID;
 
-		/// <summary> The meshID of the mesh this vertex belongs to </summary>
-		public int meshID;
-
+		public int meshID => vertexID.meshID;
 
 		/// <summary> The global position of the vertex </summary>
 		public float3 globalPosition;
@@ -23,11 +22,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> True if the vertex has changed position </summary>
 		public bool dirty;
 
-		public VertexHandleData(Entity entity, int vertexID, int meshID, float3 globalPosition, bool dirty = false)
+		public VertexHandleData(Entity entity, VertexID vertexID, float3 globalPosition, bool dirty = false)
 		{
 			this.entity = entity;
 			this.vertexID = vertexID;
-			this.meshID = meshID;
 			this.globalPosition = globalPosition;
 			this.dirty = dirty;
 		}
@@ -35,8 +33,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 
 
-		public static VertexHandleData Null => new VertexHandleData() { vertexID = -1 };
-
+		public static VertexHandleData Null => new VertexHandleData()
+		{
+			vertexID = VertexID.Null,
+			entity = Entity.Null,
+		};
 
 		public static bool operator ==(VertexHandleData a, VertexHandleData b)
 		{
@@ -59,10 +60,17 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 	}
 
+
 	public struct VertexIDPosition
 	{
-		public int vertexID;
+		public VertexID vertexID;
 		public Vector3 globalPosition;
+
+		public VertexIDPosition(VertexID vertexID, Vector3 globalPosition)
+		{
+			this.vertexID = vertexID;
+			this.globalPosition = globalPosition;
+		}
 	}
 
 	public struct VertexAddressBufferElement : IBufferElementData
@@ -73,5 +81,56 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return new VertexAddressBufferElement { address = e };
 		}
 		public VertexAddress address;
+	}
+
+	/// <summary> A vertexHandle with a list of its addresses </summary>
+	[System.Serializable]
+	public struct VertexHandleWithAddresses
+	{
+		public VertexHandleData vertexHandleData;
+		public List<VertexAddress> addresses;
+		public VertexHandleWithAddresses(VertexHandleData vertexHandleData, List<VertexAddress> addresses)
+		{
+			this.vertexHandleData = vertexHandleData;
+			this.addresses = addresses;
+		}
+	}
+
+	[System.Serializable]
+	public struct VertexID
+	{
+		public int meshID;
+		public int vertexID;
+
+		public static VertexID Null => new VertexID(-1, -1);
+		public VertexID(int meshID, int vertexID)
+		{
+			this.meshID = meshID;
+			this.vertexID = vertexID;
+		}
+
+		public override bool Equals(object obj)
+		{
+			return obj is VertexID iD &&
+				   meshID == iD.meshID &&
+				   vertexID == iD.vertexID;
+		}
+
+		public override int GetHashCode()
+		{
+			var hashCode = 1962665283;
+			hashCode = hashCode * -1521134295 + meshID.GetHashCode();
+			hashCode = hashCode * -1521134295 + vertexID.GetHashCode();
+			return hashCode;
+		}
+
+		public static bool operator ==(VertexID a, VertexID b)
+		{
+			return a.vertexID == b.vertexID && a.meshID == b.meshID;
+		}
+		public static bool operator !=(VertexID a, VertexID b)
+		{
+			return a.vertexID != b.vertexID || a.meshID != b.meshID;
+		}
 	}
 }

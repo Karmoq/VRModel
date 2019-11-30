@@ -14,7 +14,8 @@ namespace KAR.VRModel.Core
 		public GameObject prefab; // Prefab that can be used in scene
 		public GameObject originalPrefab;
 		public History history; // The current history of this file
-		public List<Mesh> meshes = new List<Mesh>(); // The edited meshes for the models
+		public List<SubModel> submodels = new List<SubModel>();
+		public List<Mesh> meshes = new List<Mesh>(); // The edited meshes for the models // TODO: move this to submodels
 
 		/// <summary> Returns the save folder of the Model with the trailing '/' </summary>
 		public string saveFolder
@@ -51,6 +52,23 @@ namespace KAR.VRModel.Core
 			model.originalPrefab = originalPrefab;
 			model.prefab = CreatePrefab(originalPrefab, model.saveFolder, originalPrefab.name);
 
+			foreach (var transform in model.prefab.GetComponentsInChildren<Transform>())
+			{
+				if (transform.GetComponent<MeshFilter>() == null || transform.GetComponent<MeshRenderer>() == null) continue;
+				Mesh mesh = transform.GetComponent<MeshFilter>().sharedMesh;
+
+				SubModel submodel = null;
+				foreach (var _submodel in model.submodels)
+				{
+					if (_submodel.mesh == mesh) submodel = _submodel;
+				}
+
+				if (submodel == null)
+				{
+					submodel = SubModel.Import(transform.gameObject, model);
+					model.submodels.Add(submodel);
+				}
+			}
 
 			AssetDatabase.SaveAssets();
 			return model;

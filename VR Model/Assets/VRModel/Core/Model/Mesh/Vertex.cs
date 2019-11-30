@@ -3,7 +3,7 @@
 
 namespace KAR.VRModel.Core.Meshes
 {
-
+	[System.Serializable]
 	/// <summary> A combination of a meshIndex and a vertex Index </summary>
 	public struct VertexAddress
 	{

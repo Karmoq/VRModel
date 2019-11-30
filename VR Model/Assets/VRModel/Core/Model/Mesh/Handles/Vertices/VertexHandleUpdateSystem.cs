@@ -36,6 +36,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					for (int i = 0; i < dirtyVertices.Length; i++)
 					{
 						var dirtyVertex = dirtyVertices[i];
+
 						if (vertexHandle.vertexID == dirtyVertex.vertexID)
 						{
 							vertexHandle.globalPosition = dirtyVertex.globalPosition;

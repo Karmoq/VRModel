@@ -29,9 +29,9 @@ namespace KAR.VRModel.Tools.Meshes
 
 		#region VertexIDs
 		/// <summary> Returns all vertices that are in the current selection </summary>
-		public static List<int> GetSelectedVertexIDs(List<Entity> selectedEntitites)
+		public static List<VertexID> GetSelectedVertexIDs(List<Entity> selectedEntitites)
 		{
-			HashSet<int> uniqueIDs = new HashSet<int>(); // We are using a hashset since we only need unique ids
+			HashSet<VertexID> uniqueIDs = new HashSet<VertexID>(); // We are using a hashset since we only need unique ids
 
 			foreach (var entity in selectedEntitites)
 			{
@@ -62,7 +62,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 		#region Vertices
 		/// <summary> Convertes a list of vertexIDs to a list of meshVertex objects </summary>
-		public static List<MeshVertex> GetVerticesFromVertexIDs(List<int> vertexIDs)
+		public static List<MeshVertex> GetVerticesFromVertexIDs(List<VertexID> vertexIDs)
 		{
 			List<MeshVertex> result = new List<MeshVertex>();
 			NativeArray<Entity> entityArray = MeshUtility.VertexQuery.ToEntityArray(Allocator.TempJob);
@@ -106,7 +106,7 @@ namespace KAR.VRModel.Tools.Meshes
 		#endregion
 
 		#region Edges
-		public static List<MeshEdge> GetEdgesFromVertexIDs(List<int> vertexIDs)
+		public static List<MeshEdge> GetEdgesFromVertexIDs(List<VertexID> vertexIDs)
 		{
 			List<MeshEdge> result = new List<MeshEdge>();
 

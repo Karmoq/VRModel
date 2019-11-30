@@ -11,7 +11,7 @@ namespace KAR.VRModel.Core
 	public class ModelController : MonoBehaviour
 	{
 		public Model model;
-		public List<SubModelController> subModelControllers = new List<SubModelController>();
+		public List<SubModelController> submodelControllers = new List<SubModelController>();
 		public HistoryController historyController;
 		public GameObject instance => model.instance;
 		public static ModelController Create(Model _model)
@@ -47,7 +47,6 @@ namespace KAR.VRModel.Core
 				instance.transform.localScale *= 1 / maxSize;
 			}
 
-			instance.transform.position = Vector3.up * 1;
 			#endregion
 
 			historyController = gameObject.AddComponent<HistoryController>();
@@ -63,7 +62,7 @@ namespace KAR.VRModel.Core
 			}
 
 			// Load SubModels
-			foreach (var subModel in subModelControllers)
+			foreach (var subModel in submodelControllers)
 			{
 				subModel.Load();
 			}
@@ -77,9 +76,9 @@ namespace KAR.VRModel.Core
 			instance.transform.rotation = preLoadRotation;
 			instance.transform.localScale = preLoadScale;
 
-			foreach (var subModel in subModelControllers)
+			foreach (var submodelController in submodelControllers)
 			{
-				subModel.Save();
+				submodelController.Save();
 			}
 		}
 		#endregion
@@ -88,7 +87,7 @@ namespace KAR.VRModel.Core
 		#region SubModelControllers
 		public void AddSubModelController(SubModelController controller)
 		{
-			subModelControllers.Add(controller);
+			submodelControllers.Add(controller);
 			controller.transform.SetParent(transform);
 		}
 		#endregion
@@ -107,7 +106,7 @@ namespace KAR.VRModel.Core
 			EditorGUILayout.LabelField(model.name);
 			using (new EditorGUI.IndentLevelScope())
 			{
-				foreach (var submodelController in subModelControllers)
+				foreach (var submodelController in submodelControllers)
 				{
 					submodelController.OnControlPanelGUI();
 				}

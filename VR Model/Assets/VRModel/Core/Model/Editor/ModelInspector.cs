@@ -68,9 +68,9 @@ namespace KAR.VRModel.Core
 								}
 							}
 
-							if (instance.modelController != null && instance.modelController.subModelControllers != null)
+							if (instance.modelController != null && instance.modelController.submodelControllers != null)
 							{
-								foreach (var submodel in instance.modelController.subModelControllers)
+								foreach (var submodel in instance.modelController.submodelControllers)
 								{
 									submodel.OnInspectorGUI();
 								}

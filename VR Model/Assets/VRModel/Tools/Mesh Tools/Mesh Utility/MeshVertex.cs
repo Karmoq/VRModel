@@ -13,7 +13,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public Entity entity => vertexHandle.entity;
 		public VertexHandleData vertexHandle;
 
-		public int vertexID => vertexHandle.vertexID;
+		public VertexID vertexID => vertexHandle.vertexID;
 		public List<VertexAddress> vertexAddresses = new List<VertexAddress>();
 		public bool dirty;
 
@@ -64,8 +64,6 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			return false;
 		}
-
-		public static implicit operator int(MeshVertex v) { return v.vertexHandle.vertexID; }
 
 		public static List<MeshVertex> GetAll()
 		{

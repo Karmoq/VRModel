@@ -47,7 +47,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				LoadHandles(meshController);
+				Load();
 			}
 		}
 
@@ -62,83 +62,42 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 		#region Load
-		protected override void LoadHandles(MeshController meshController)
+		/// <summary> Loads all vertices from the submodel and transforms them to match this instance </summary>
+		public List<VertexHandleData> Load()
 		{
-			if (vertexHandlePrefab == null) return;
+			EntityManager manager = World.Active.EntityManager;
+			var vertexHandles = submodel.vertices;
+			NativeArray<Entity> entities = new NativeArray<Entity>(vertexHandles.Count, Allocator.Temp);
+			List<VertexHandleData> result = new List<VertexHandleData>();
 
-			Mesh mesh = meshController.GetMesh();
-			if (mesh == null) return;
-
-			var manager = World.Active.EntityManager;
-
-			Vector3[] vertices = mesh.vertices;
-
-			#region Pregrouping
-			// Merge all vertices with the same positions together into groups
-			Dictionary<Vector3, List<int>> vertexGroups = new Dictionary<Vector3, List<int>>();
-			for (int i = 0; i < vertices.Length; i++)
+			manager.Instantiate(vertexHandlePrefabEntity, entities);
+			for (int i = 0; i < entities.Length; i++)
 			{
-				Vector3 position = meshController.transform.localToWorldMatrix.MultiplyPoint(vertices[i]);
-				if (vertexGroups.ContainsKey(position))
+				Entity entity = entities[i];
+				VertexHandleWithAddresses vertexHandle = vertexHandles[i];
+				VertexHandleData vertexHandleData = vertexHandle.vertexHandleData;
+				vertexHandleData.globalPosition = transform.localToWorldMatrix.MultiplyPoint(vertexHandleData.globalPosition);
+				vertexHandleData.entity = entity;
+				vertexHandleData.dirty = true;
+
+				manager.SetComponentData(entity, vertexHandleData);
+				var buffer = manager.AddBuffer<VertexAddressBufferElement>(entity);
+				foreach (var address in vertexHandle.addresses)
 				{
-					vertexGroups[position].Add(i);
+					buffer.Add(address);
 				}
-				else
-				{
-					vertexGroups.Add(position, new List<int> { i });
-				}
-			}
-			#endregion
-
-			// Create a prefab entity for cloning
-
-			// Create Entities
-			NativeArray<Entity> vertexHandleEntityArray = new NativeArray<Entity>(vertexGroups.Count, Allocator.Temp);
-			manager.Instantiate(vertexHandlePrefabEntity, vertexHandleEntityArray);
-
-			int e = 0;
-			foreach (var group in vertexGroups)
-			{
-				Entity entity = vertexHandleEntityArray[e];
-
-				VertexHandleData vertexHandleData = new VertexHandleData();
-
-				manager.SetComponentData(vertexHandleEntityArray[e], new VertexHandleData
-				{
-					entity = entity,
-					vertexID = GetNextVertexID(),
-					meshID = meshController.meshID,
-					globalPosition = group.Key,
-					dirty = true
-				});
-
-				manager.SetComponentData(entity, new Translation
-				{
-					Value = vertexHandleData.globalPosition
-				});
-
-				var indexBuffer = manager.AddBuffer<VertexAddressBufferElement>(entity);
-				foreach (var index in group.Value)
-				{
-					indexBuffer.Add(new VertexAddress(meshController.meshID, index));
-				}
-
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
-				manager.SetName(entity, "Vertex Handle " + vertexHandleData.vertexID);
-				e++;
+				manager.RemoveComponent<Prefab>(entity);
+				manager.SetName(entity, $"VertexHandle {vertexHandleData.vertexID}");
+				result.Add(vertexHandleData);
 			}
-
-
-			vertexHandleEntityArray.Dispose();
-
-			loaded = true;
-
-			// Debug.Log("Loaded " + vertexGroups.Count + " VertexHandles");
+			entities.Dispose();
+			VertexHandleUpdateSystem.RefreshAll();
+			return result;
 		}
 		#endregion
 
 		#region Create
-
 		public static VertexHandleData Create(Vector3 globalPosition, int meshID, params int[] vertexIndices)
 		{
 			EntityManager manager = World.Active.EntityManager;
@@ -147,8 +106,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				GetNextVertexID(),
-				meshID,
+				new VertexID(meshID, GetNextVertexID()),
 				globalPosition,
 				true
 			);
@@ -175,8 +133,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				GetNextVertexID(),
-				original.vertexHandleData.meshID,
+				new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID()),
 				original.vertexHandleData.globalPosition,
 				true
 			);
@@ -196,18 +153,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
-		/// <summary> A vertexHandle with a list of its addresses </summary>
-		public struct VertexHandleWithAddresses
-		{
-			public VertexHandleData vertexHandleData;
-			public List<VertexAddress> addresses;
 
-			public VertexHandleWithAddresses(VertexHandleData vertexHandleData, List<VertexAddress> addresses)
-			{
-				this.vertexHandleData = vertexHandleData;
-				this.addresses = addresses;
-			}
-		}
+
+
 		public static List<VertexHandleWithAddresses> CreateCopy(params VertexHandleWithAddresses[] originals)
 		{
 			List<VertexHandleWithAddresses> results = new List<VertexHandleWithAddresses>();
@@ -222,8 +170,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 				VertexHandleData newData = new VertexHandleData(
 					newEntity,
-					GetNextVertexID(),
-					original.vertexHandleData.meshID,
+					new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID()),
 					original.vertexHandleData.globalPosition,
 					true
 				);
@@ -248,7 +195,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 
-
 		#region Editor
 #if UNITY_EDITOR
 		public void OnControlPanelUI()
@@ -257,4 +203,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 #endif
 		#endregion
 	}
+
+
 }

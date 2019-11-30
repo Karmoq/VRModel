@@ -6,6 +6,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	public abstract class HandleManager : MonoBehaviour
 	{
 		public MeshController meshController;
+		public SubModel submodel => meshController.subModelController.submodel;
 
 		protected EntityManager manager => World.Active.EntityManager;
 
@@ -20,7 +21,5 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		public abstract void Enable();
 		public abstract void Disable();
-
-		protected abstract void LoadHandles(MeshController meshController);
 	}
 }

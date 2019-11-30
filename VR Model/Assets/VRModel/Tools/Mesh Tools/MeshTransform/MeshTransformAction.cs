@@ -29,7 +29,7 @@ namespace KAR.VRModel.HistorySystem
 			List<VertexIDPosition> vertexIDPositions = new List<VertexIDPosition>();
 			foreach (var vertexPosition in vertexPositions)
 			{
-				int vertexID = VertexUpdateSystem.GetVertexDataFromVertexAddress(vertexPosition.address).vertexID;
+				VertexID vertexID = VertexUpdateSystem.GetVertexDataFromVertexAddress(vertexPosition.address).vertexID;
 				vertexIDPositions.Add(new VertexIDPosition { vertexID = vertexID, globalPosition = vertexPosition.position });
 			}
 			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(vertexIDPositions.ToArray());

@@ -15,8 +15,8 @@ namespace KAR.VRModel.Core.Meshes
 {
 	public class MeshController : MonoBehaviour
 	{
-		private SubModelController subModelController;
-		private Model model => subModelController?.model;
+		public SubModelController subModelController;
+		private Model model => subModelController?.submodel?.model;
 		private GameObject instanceObject => subModelController?.instanceObject;
 		public Mesh mesh; // The mesh that we can edit
 
@@ -203,9 +203,11 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 		#region Save
-		public void Save()
+		// Saves the mesh asset, returns the old meshID
+		public int Save()
 		{
-			if (!meshDirty) return;
+			int meshID = this.meshID;
+			if (!meshDirty) return meshID;
 
 			string modelFolder = model.saveFolder + "Meshes/";
 
@@ -218,8 +220,12 @@ namespace KAR.VRModel.Core.Meshes
 				assetName = assetName.Replace("(Clone)", "");
 				AssetDatabase.CreateAsset(mesh, assetName);
 				model.meshes.Add(mesh);
+				subModelController.submodel.mesh = mesh;
+				meshID = mesh.GetInstanceID();
+				subModelController.submodel.SetMeshID(meshID);
 				AssetDatabase.SaveAssets();
 			} // otherwise, AssetDatabase.SaveAssets should save the internal mesh
+			return meshID;
 		}
 		#endregion
 		#endregion

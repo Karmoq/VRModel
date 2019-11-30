@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using KAR.ECS.Colliders;
 using Unity.Collections;
 using Unity.Entities;
@@ -37,13 +38,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
-
-
 		public override void Enable()
 		{
 			if (!loaded)
 			{
-				LoadHandles(meshController);
+				Load(transform);
 			}
 		}
 
@@ -52,55 +51,30 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		#region Load
-		protected override void LoadHandles(MeshController meshController)
+		public List<TriangleHandleData> Load(Transform transform)
 		{
-			Mesh mesh = meshController.GetMesh();
-			if (mesh == null) return;
-			if (triangleHandlePrefab == null) return;
+			EntityManager manager = World.Active.EntityManager;
+			List<TriangleHandleData> result = new List<TriangleHandleData>();
+			var triangleHandles = submodel.triangles;
+			NativeArray<Entity> entities = new NativeArray<Entity>(triangleHandles.Count, Allocator.Temp);
 
-
-			Vector3[] vertices = mesh.vertices;
-			int[] triangles = mesh.triangles;
-
-			#region Entity Creation
-			NativeArray<Entity> entities = new NativeArray<Entity>((int)(triangles.Length / 3), Allocator.Temp);
 			manager.Instantiate(triangleHandlePrefabEntity, entities);
-
-			for (int i = 0; i < triangles.Length; i += 3)
+			for (int i = 0; i < triangleHandles.Count; i++)
 			{
-				int entityIndex = (int)(i / 3);
-				Entity entity = entities[entityIndex];
-
-				VertexAddress addressA = new VertexAddress(meshController.meshID, triangles[i]);
-				VertexAddress addressB = new VertexAddress(meshController.meshID, triangles[i + 1]);
-				VertexAddress addressC = new VertexAddress(meshController.meshID, triangles[i + 2]);
-
-				int vertexA = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressA);
-				int vertexB = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressB);
-				int vertexC = VertexUpdateSystem.GetVertexIDFromVertexAddress(addressC);
-
-				manager.SetComponentData(entity, new TriangleHandleData()
-				{
-					entity = entity,
-					positionsDirty = true,
-					indicesDirty = true,
-					meshID = meshController.meshID,
-					vertexIDA = vertexA,
-					vertexIndexA = addressA.vertexIndex,
-					vertexIDB = vertexB,
-					vertexIndexB = addressB.vertexIndex,
-					vertexIDC = vertexC,
-					vertexIndexC = addressC.vertexIndex
-				});
-
-				manager.SetName(entity, "TriangleHandle " + vertexA + "," + vertexB + "," + vertexC);
+				Entity entity = entities[i];
+				TriangleHandleData triangleHandle = triangleHandles[i];
+				triangleHandle.entity = entity;
+				triangleHandle.positionsDirty = true;
+				manager.SetComponentData(entity, triangleHandle);
+				manager.RemoveComponent<Prefab>(entity);
+				manager.SetName(entity, $"TriangleHandleData {triangleHandle.triangleID}");
+				result.Add(triangleHandle);
 			}
-
 			entities.Dispose();
-			#endregion
-
+			MeshUpdateSystem.SetTrianglesDirty();
+			MeshUpdateSystem.SetVerticesDirty();
 			TriangleHandleUpdateSystem.RefreshAll();
-			loaded = true;
+			return result;
 		}
 		#endregion
 
@@ -121,7 +95,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				entity = newEntity,
 				positionsDirty = true,
 				indicesDirty = true,
-				meshID = vertexDataA.meshID,
+				meshID = vertexDataA.vertexID.meshID,
 
 				vertexIDA = vertexDataA.vertexID,
 				vertexIndexA = bufferA[0].address.vertexIndex,

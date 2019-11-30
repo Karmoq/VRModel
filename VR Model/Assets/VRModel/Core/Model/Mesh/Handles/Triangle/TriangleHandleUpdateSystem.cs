@@ -41,7 +41,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					for (int i = 0; i < dirtyPositions.Length; i++)
 					{
 						var vertex = dirtyPositions[i];
-
 						if (triangleData.vertexIDA == vertex.vertexID)
 						{
 							triangleData.positionA = vertex.globalPosition;

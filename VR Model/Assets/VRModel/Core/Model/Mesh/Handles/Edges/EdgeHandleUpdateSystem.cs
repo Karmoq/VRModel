@@ -37,7 +37,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					for (int i = 0; i < dirtyVertices.Length; i++)
 					{
 						var dirtyVertex = dirtyVertices[i];
-						// Compare the two vertex indices of the edge with the vertex index of the address
+
+						// Compare the two vertexIDs of the edge with the vertexID
 						if (edgeData.vertexIDA == dirtyVertex.vertexID)
 						{
 							edgeData.positionA = dirtyVertex.globalPosition;

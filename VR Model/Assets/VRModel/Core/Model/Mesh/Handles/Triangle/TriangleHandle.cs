@@ -8,16 +8,17 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct TriangleHandleData : IComponentData
 	{
+		public int triangleID;
+		public int meshID;
+
 		public Entity entity;
 		public bool positionsDirty;
 		public bool indicesDirty;
-		public int triangleHandle;
 
-		public int meshID;
 
 		#region Vertex A
 		/// <summary> The global vertexID </summary>
-		public int vertexIDA;
+		public VertexID vertexIDA;
 
 		/// <summary> The mesh-relative vertex index </summary>
 		public int vertexIndexA;
@@ -27,7 +28,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 		#region Vertex B
-		public int vertexIDB;
+		public VertexID vertexIDB;
 
 		public int vertexIndexB;
 
@@ -35,7 +36,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 		#region Vertex C
-		public int vertexIDC;
+		public VertexID vertexIDC;
 
 		public int vertexIndexC;
 

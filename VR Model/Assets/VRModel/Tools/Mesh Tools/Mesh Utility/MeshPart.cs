@@ -134,7 +134,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public MeshPart GetBorder()
 		{
 			MeshPart result = new MeshPart();
-			Dictionary<int, MeshVertex> borderVertices = new Dictionary<int, MeshVertex>();
+			Dictionary<VertexID, MeshVertex> borderVertices = new Dictionary<VertexID, MeshVertex>();
 			List<MeshEdge> borderEdges = new List<MeshEdge>();
 
 			#region Gathering
@@ -194,7 +194,7 @@ namespace KAR.VRModel.Tools.Meshes
 			bool clockWise = (side == TriangleSide.AB || side == TriangleSide.BC || side == TriangleSide.CA);
 
 			// Get the very first vertexID to add the first vertex to the results
-			int currentVertexID = clockWise ? firstEdge.edgeHandle.vertexIDA : firstEdge.edgeHandle.vertexIDB;
+			VertexID currentVertexID = clockWise ? firstEdge.edgeHandle.vertexIDA : firstEdge.edgeHandle.vertexIDB;
 			resultVertices.Add(borderVertices[currentVertexID]);
 			borderVertices.Remove(currentVertexID);
 
@@ -310,7 +310,7 @@ namespace KAR.VRModel.Tools.Meshes
 			#region Create Vertices
 			List<MeshVertex> newVertices = new List<MeshVertex>();
 
-			List<VertexHandleManager.VertexHandleWithAddresses> cache = new List<VertexHandleManager.VertexHandleWithAddresses>();
+			List<VertexHandleWithAddresses> cache = new List<VertexHandleWithAddresses>();
 			foreach (var vertex in separationPart.vertices)
 			{
 				int meshID = vertex.vertexHandle.meshID;
@@ -331,7 +331,7 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 				#endregion
 
-				cache.Add(new VertexHandleManager.VertexHandleWithAddresses(vertex.vertexHandle, newVertexAddresses));
+				cache.Add(new VertexHandleWithAddresses(vertex.vertexHandle, newVertexAddresses));
 			}
 
 			this.vertices.AddRange(newVertices); // Add the new vertices to this meshPart
@@ -340,7 +340,7 @@ namespace KAR.VRModel.Tools.Meshes
 			var newVertexHandles = VertexHandleManager.CreateCopy(cache.ToArray());
 			for (int i = 0; i < newVertexHandles.Count; i++)
 			{
-				VertexHandleManager.VertexHandleWithAddresses entry = newVertexHandles[i];
+				VertexHandleWithAddresses entry = newVertexHandles[i];
 
 				#region New Vertex
 				MeshVertex newVertex = new MeshVertex(

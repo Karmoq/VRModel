@@ -30,10 +30,10 @@ namespace KAR.VRModel.Core.Meshes
 
 		protected override void OnCreate()
 		{
-			vertexMap = new NativeMultiHashMap<int, VertexPosition>(10 * 8128, Allocator.Persistent);
+			vertexMap = new NativeMultiHashMap<int, VertexPosition>(100 * 8128, Allocator.Persistent);
 			dirtyMeshesVertices = new NativeHashMap<int, int>(10, Allocator.Persistent);
 
-			triangleMap = new NativeMultiHashMap<int, Triangle>(10 * 8128, Allocator.Persistent);
+			triangleMap = new NativeMultiHashMap<int, Triangle>(100 * 8128, Allocator.Persistent);
 			dirtyMeshesTriangles = new NativeHashMap<int, int>(10, Allocator.Persistent);
 		}
 
@@ -144,6 +144,11 @@ namespace KAR.VRModel.Core.Meshes
 			{
 				int meshID = key;
 				MeshController meshController = MeshController.GetMeshController(meshID);
+				if (meshController == null)
+				{
+					Debug.LogWarning($"MeshController with ID {meshID} not found!");
+					continue;
+				}
 				List<VertexPosition> vertexPositions = new List<VertexPosition>();
 
 				foreach (var position in vertexMap.GetValuesForKey(meshID))
@@ -187,6 +192,11 @@ namespace KAR.VRModel.Core.Meshes
 			{
 				int meshID = key;
 				MeshController meshController = MeshController.GetMeshController(meshID);
+				if (meshController == null)
+				{
+					Debug.Log($"MeshController with meshID {meshID} not found!");
+					continue;
+				}
 
 				List<int> tris = new List<int>();
 

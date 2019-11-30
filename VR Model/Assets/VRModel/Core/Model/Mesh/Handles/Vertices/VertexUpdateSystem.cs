@@ -57,7 +57,7 @@ namespace KAR.VRModel.Core.Meshes
 			{
 				Entity entity = entityArray[i];
 				VertexHandleData vertexData = vertexDataArray[i];
-				if (vertexData.meshID == address.meshID)
+				if (vertexData.vertexID.meshID == address.meshID)
 				{
 					var addressBuffer = World.Active.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
 					foreach (var entry in addressBuffer)
@@ -123,14 +123,14 @@ namespace KAR.VRModel.Core.Meshes
 		}
 
 		// TODO: Convert into a job to profit from Burst
-		public static int GetVertexIDFromVertexAddress(VertexAddress address)
+		public static VertexID GetVertexIDFromVertexAddress(VertexAddress address)
 		{
 			var vertexHandleData = GetVertexDataFromVertexAddress(address);
 			if (vertexHandleData != VertexHandleData.Null)
 			{
 				return vertexHandleData.vertexID;
 			}
-			return -1;
+			return VertexID.Null;
 		}
 
 		public static Vector3 GetVertexPositionFromVertexAddress(VertexAddress address)
@@ -143,7 +143,7 @@ namespace KAR.VRModel.Core.Meshes
 			return Vector3.zero;
 		}
 
-		public static VertexHandleData GetVertexDataFromVertexID(int vertexID)
+		public static VertexHandleData GetVertexDataFromVertexID(VertexID vertexID)
 		{
 			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return VertexHandleData.Null;
@@ -166,7 +166,7 @@ namespace KAR.VRModel.Core.Meshes
 			return VertexHandleData.Null;
 		}
 
-		public static List<VertexHandleData> GetVertexDataFromVertexID(params int[] vertexIDs)
+		public static List<VertexHandleData> GetVertexDataFromVertexID(params VertexID[] vertexIDs)
 		{
 			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return null;
@@ -195,7 +195,7 @@ namespace KAR.VRModel.Core.Meshes
 			return result;
 		}
 
-		public static Vector3 GetVertexPositionFromVertexID(int vertexID)
+		public static Vector3 GetVertexPositionFromVertexID(VertexID vertexID)
 		{
 			var vertexHandleData = GetVertexDataFromVertexID(vertexID);
 			if (vertexHandleData != VertexHandleData.Null)
@@ -211,7 +211,7 @@ namespace KAR.VRModel.Core.Meshes
 		private List<VertexIDPosition> dirtyPositionCache = new List<VertexIDPosition>();
 
 		/// <summary> The cache of all addresses of dirty vertices (Gets cleared in MeshUpdateSystem) </summary>
-		private List<int> dirtyIDCache = new List<int>();
+		private List<VertexID> dirtyIDCache = new List<VertexID>();
 
 		/// <summary> Adds a position to the positionCache and the addresscache </summary>
 		public void SetVertexPositions(params VertexIDPosition[] changedVertexPositions)
@@ -228,7 +228,7 @@ namespace KAR.VRModel.Core.Meshes
 		}
 
 		/// <summary> Returns the addresses of all dirty Vertices </summary>
-		public List<int> GetDirtyVertexIDs()
+		public List<VertexID> GetDirtyVertexIDs()
 		{
 			return dirtyIDCache;
 		}

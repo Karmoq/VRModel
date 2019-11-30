@@ -18,7 +18,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			var watch = new System.Diagnostics.Stopwatch();
 			watch.Start();
-			List<int> vertexIDs = GetSelectedVertexIDs(entities);
+			List<VertexID> vertexIDs = GetSelectedVertexIDs(entities);
 			List<MeshVertex> vertices = GetVerticesFromVertexIDs(vertexIDs);
 			List<MeshEdge> edges = GetEdgesFromVertexIDs(vertexIDs); // All Edges that are present in the selection
 			List<MeshTriangle> triangles = GetGlobalTrianglesFromEdges(edges, TriangleEdgeAdjencyType.Full); // Get all triangles that are fully enclosed by the edges

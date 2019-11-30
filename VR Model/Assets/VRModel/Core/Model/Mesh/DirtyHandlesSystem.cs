@@ -28,7 +28,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<int> dirtyVertexIDs;
+			public NativeArray<VertexID> dirtyVertexIDs;
 
 			public void Execute(ref VertexHandleData vertexHandle)
 			{
@@ -52,7 +52,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<int> dirtyVertexIDs;
+			public NativeArray<VertexID> dirtyVertexIDs;
 
 			public void Execute(ref EdgeHandleData edgeHandle)
 			{
@@ -78,7 +78,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			[ReadOnly]
 			[DeallocateOnJobCompletion]
-			public NativeArray<int> dirtyVertexIDs;
+			public NativeArray<VertexID> dirtyVertexIDs;
 			public void Execute(ref TriangleHandleData triangleHandle)
 			{
 				if (!triangleHandle.positionsDirty)
@@ -105,7 +105,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			if (dirtyVertexIDs == null || dirtyVertexIDs.Count == 0) return inputDeps;
 
 			#region Vertices
-			NativeArray<int> dirtyVertexIDArrayVert = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<VertexID> dirtyVertexIDArrayVert = new NativeArray<VertexID>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyVertexHandlesJob = new DirtyVertexHandlesJob()
 			{
 				dirtyVertexIDs = dirtyVertexIDArrayVert
@@ -115,7 +115,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 
 			#region Edges
-			NativeArray<int> dirtyVertexIDArrayEdge = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<VertexID> dirtyVertexIDArrayEdge = new NativeArray<VertexID>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyEdgeHandlesJob = new DirtyEdgeHandlesJob()
 			{
 				dirtyVertexIDs = dirtyVertexIDArrayEdge
@@ -125,7 +125,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 
 			#region Triangles
-			NativeArray<int> dirtyVertexIDArrayTri = new NativeArray<int>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
+			NativeArray<VertexID> dirtyVertexIDArrayTri = new NativeArray<VertexID>(dirtyVertexIDs.ToArray(), Allocator.TempJob); // Gets deallocated after the respective job
 			var dirtyTriangleHandlesJob = new DirtyTriangleHandlesJob()
 			{
 				dirtyVertexIDs = dirtyVertexIDArrayTri
