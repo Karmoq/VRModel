@@ -6,6 +6,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	public abstract class HandleManager : MonoBehaviour
 	{
 		public MeshController meshController;
+		public int meshID => meshController.meshID;
 		public SubModel submodel => meshController.subModelController.submodel;
 
 		protected EntityManager manager => World.Active.EntityManager;

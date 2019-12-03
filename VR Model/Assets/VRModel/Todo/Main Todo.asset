@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d0097f7e897724b8584502832ff5f0, type: 3}
+  m_Name: Main Todo
+  m_EditorClassIdentifier: 
+  todos:
+  - name: Camerarig controller
+    content: Create a camerarig controller that allows the user to move and scale
+      the world around him so he can better look at models (probably in  combination
+      with a tool)
+    references:
+    - {fileID: 0}
+  - name: Implement all history tracking
+    content: Implement the missing history actions for the extrudetool, meshcuttool
+      and meshknifetool
+    references:
+    - {fileID: 11500000, guid: d735fe2b36e368645a5546c7d0d21fc6, type: 3}
+    - {fileID: 11500000, guid: b05fb8e80db75ff4d8f8b603903876c5, type: 3}
+    - {fileID: 11500000, guid: a0d8514d5b1d9a748a74d8e4537b95cc, type: 3}

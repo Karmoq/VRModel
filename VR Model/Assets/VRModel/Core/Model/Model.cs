@@ -15,7 +15,6 @@ namespace KAR.VRModel.Core
 		public GameObject originalPrefab;
 		public History history; // The current history of this file
 		public List<SubModel> submodels = new List<SubModel>();
-		public List<Mesh> meshes = new List<Mesh>(); // The edited meshes for the models // TODO: move this to submodels
 
 		/// <summary> Returns the save folder of the Model with the trailing '/' </summary>
 		public string saveFolder
@@ -41,7 +40,7 @@ namespace KAR.VRModel.Core
 			return false;
 		}
 
-		public static Model CreateModel(GameObject originalPrefab, bool createNewPrefab = true)
+		public static Model CreateModel(GameObject originalPrefab, bool createNewPrefab = true, bool createNewMeshes = true)
 		{
 			string savePath = EditorUtility.SaveFilePanelInProject("Create new VR Model", originalPrefab.name, "asset", "Create a new VR Model file"); // Get the save location for the new VR Model file
 			if (savePath.Length == 0) return null; // Cancel if the path is invalid
@@ -65,7 +64,7 @@ namespace KAR.VRModel.Core
 
 				if (submodel == null)
 				{
-					submodel = SubModel.Import(transform.gameObject, model);
+					submodel = SubModel.Import(transform.gameObject, model, createNewMeshes);
 					model.submodels.Add(submodel);
 				}
 			}
@@ -91,12 +90,35 @@ namespace KAR.VRModel.Core
 		public void Recreate()
 		{
 			if (prefab != null) DestroyImmediate(prefab, true);
-			foreach (var mesh in meshes) DestroyImmediate(mesh, true);
-			meshes.Clear();
+			for (int i = 0; i < submodels.Count; i++)
+			{
+				SubModel submodel = (SubModel)submodels[i];
+				if (submodel.mesh != null) DestroyImmediate(submodel.mesh, true);
+				submodels[i] = submodel;
+			}
+			submodels.Clear();
 
 			if (history != null) DestroyImmediate(history, true);
 
 			prefab = CreatePrefab(originalPrefab, saveFolder, name);
+
+			foreach (var transform in prefab.GetComponentsInChildren<Transform>())
+			{
+				if (transform.GetComponent<MeshFilter>() == null || transform.GetComponent<MeshRenderer>() == null) continue;
+				Mesh mesh = transform.GetComponent<MeshFilter>().sharedMesh;
+
+				SubModel _submodel = null;
+				foreach (var submodel in submodels)
+				{
+					if (submodel.mesh == mesh) _submodel = submodel;
+				}
+
+				if (_submodel == null)
+				{
+					_submodel = SubModel.Import(transform.gameObject, this);
+					submodels.Add(_submodel);
+				}
+			}
 		}
 
 

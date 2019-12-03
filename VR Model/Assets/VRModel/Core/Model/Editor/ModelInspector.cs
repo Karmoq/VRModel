@@ -28,25 +28,6 @@ namespace KAR.VRModel.Core
 					{
 						instance.prefab = EditorGUILayout.ObjectField("Prefab", instance.prefab, typeof(GameObject), false) as GameObject;
 						instance.history = EditorGUILayout.ObjectField("History File", instance.history, typeof(History), false) as History;
-
-						EditorGUILayout.LabelField("Meshes");
-						using (new EditorGUI.IndentLevelScope())
-						{
-							for (int i = 0; i < instance.meshes.Count; i++)
-							{
-								Mesh mesh = EditorGUILayout.ObjectField("Mesh " + instance.meshes[i].name, instance.meshes[i], typeof(Mesh), false) as Mesh;
-								if (mesh != instance.meshes[i])
-								{
-									instance.meshes[i] = mesh;
-								}
-							}
-
-							Mesh newMesh = EditorGUILayout.ObjectField("Add Mesh", null, typeof(Mesh), false) as Mesh;
-							if (newMesh != null)
-							{
-								instance.meshes.Add(newMesh);
-							}
-						}
 					}
 				}
 
@@ -56,26 +37,6 @@ namespace KAR.VRModel.Core
 					using (new EditorGUILayout.VerticalScope())
 					{
 						EditorGUILayout.LabelField("Runtime Variables");
-
-						EditorGUILayout.LabelField("Meshes (" + instance.meshes.Count + ")");
-						using (new EditorGUI.IndentLevelScope())
-						{
-							foreach (var mesh in instance.meshes)
-							{
-								if (GUILayout.Button(mesh.name))
-								{
-									Selection.activeObject = mesh;
-								}
-							}
-
-							if (instance.modelController != null && instance.modelController.submodelControllers != null)
-							{
-								foreach (var submodel in instance.modelController.submodelControllers)
-								{
-									submodel.OnInspectorGUI();
-								}
-							}
-						}
 					}
 				}
 				else

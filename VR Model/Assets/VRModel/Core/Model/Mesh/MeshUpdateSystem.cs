@@ -143,7 +143,7 @@ namespace KAR.VRModel.Core.Meshes
 			foreach (var key in dirtyMeshIDs)
 			{
 				int meshID = key;
-				MeshController meshController = MeshController.GetMeshController(meshID);
+				MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
 				if (meshController == null)
 				{
 					Debug.LogWarning($"MeshController with ID {meshID} not found!");
@@ -191,7 +191,7 @@ namespace KAR.VRModel.Core.Meshes
 			foreach (var key in dirtyMeshIDs)
 			{
 				int meshID = key;
-				MeshController meshController = MeshController.GetMeshController(meshID);
+				MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
 				if (meshController == null)
 				{
 					Debug.Log($"MeshController with meshID {meshID} not found!");

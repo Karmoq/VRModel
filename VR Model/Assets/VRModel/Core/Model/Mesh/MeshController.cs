@@ -16,6 +16,7 @@ namespace KAR.VRModel.Core.Meshes
 	public class MeshController : MonoBehaviour
 	{
 		public SubModelController subModelController;
+		public SubModel subModel => subModelController.submodel;
 		private Model model => subModelController?.submodel?.model;
 		private GameObject instanceObject => subModelController?.instanceObject;
 		public Mesh mesh; // The mesh that we can edit
@@ -33,12 +34,6 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 		#region Unity Functions
-		private void Start()
-		{
-			meshRenderer = instanceObject.GetComponent<MeshRenderer>();
-			meshFilter = instanceObject.GetComponent<MeshFilter>();
-		}
-
 		public void OnDestroy()
 		{
 			indexedControllers.Remove(meshID);
@@ -46,7 +41,7 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 		#region Public Methods
-		public int meshID;
+		public int meshID => subModel.meshID;
 		public Mesh GetMesh()
 		{
 			return mesh;
@@ -69,18 +64,16 @@ namespace KAR.VRModel.Core.Meshes
 		}
 		#endregion
 
-
-
-		#region MeshController Management
+		#region MeshController Management4
+		/// <summary> A dictionary for easy access to a meshcontroller with a meshID (meshID -> MeshController) </summary>
 		private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
+
+		/// <summary> Creates and initializes a MeshController for the submodelcontroller </summary>
 		public static MeshController Create(SubModelController subModelController)
 		{
 			MeshController result = subModelController.gameObject.AddComponent<MeshController>();
 			subModelController.meshController = result;
 			result.subModelController = subModelController;
-			result.meshRenderer = subModelController.instanceObject.GetComponent<MeshRenderer>();
-			result.meshFilter = subModelController.instanceObject.GetComponent<MeshFilter>();
-			result.mesh = result.meshFilter.sharedMesh;
 			return result;
 		}
 
@@ -92,18 +85,11 @@ namespace KAR.VRModel.Core.Meshes
 			}
 		}
 
-		private static int AddToGlobalIndex(MeshController meshController)
+		public static MeshController GetMeshControllerFromMeshID(int meshID)
 		{
-			int instanceID = meshController.mesh.GetInstanceID();
-			indexedControllers.Add(instanceID, meshController);
-			return instanceID;
-		}
-
-		public static MeshController GetMeshController(int index)
-		{
-			if (indexedControllers.ContainsKey(index))
+			if (indexedControllers.ContainsKey(meshID))
 			{
-				return indexedControllers[index];
+				return indexedControllers[meshID];
 			}
 			return null;
 		}
@@ -127,22 +113,14 @@ namespace KAR.VRModel.Core.Meshes
 
 		#region Load/Save
 		#region Load
-		private bool isExternalMesh; // If the mesh that this meshRenderer currently is referencing is an external mesh (not save internally in the "Meshes" folder)
 		public bool meshDirty = true; // Was the mesh edited (for checking if the mesh has to be saved)
 		public void Load()
 		{
-			isExternalMesh = !model.meshes.Contains(meshFilter.sharedMesh);
+			meshRenderer = instanceObject.GetComponent<MeshRenderer>();
+			meshFilter = instanceObject.GetComponent<MeshFilter>();
+			mesh = subModel.mesh;
 
-			if (isExternalMesh)
-			{
-				mesh = Mesh.Instantiate(meshFilter.sharedMesh);
-				meshFilter.sharedMesh = mesh;
-			}
-			else
-			{
-				mesh = meshFilter.sharedMesh;
-			}
-			meshID = AddToGlobalIndex(this);
+			indexedControllers.Add(meshID, this);
 
 			subModelController.meshRendererEnabled = meshRenderer.enabled; // This is not optimal, this should happen in submodelcontroller
 			EnableRenderer(!VRModelConfig.singleton.disableMeshRenderers);
@@ -209,22 +187,7 @@ namespace KAR.VRModel.Core.Meshes
 			int meshID = this.meshID;
 			if (!meshDirty) return meshID;
 
-			string modelFolder = model.saveFolder + "Meshes/";
 
-			if (!Directory.Exists(modelFolder)) Directory.CreateDirectory(modelFolder);
-
-			if (isExternalMesh) // if the mesh we edited was external, we have to create a new asset for it
-			{
-				string assetName = modelFolder + mesh.name + ".mesh";
-				assetName = assetName.Replace(':', '_');
-				assetName = assetName.Replace("(Clone)", "");
-				AssetDatabase.CreateAsset(mesh, assetName);
-				model.meshes.Add(mesh);
-				subModelController.submodel.mesh = mesh;
-				meshID = mesh.GetInstanceID();
-				subModelController.submodel.SetMeshID(meshID);
-				AssetDatabase.SaveAssets();
-			} // otherwise, AssetDatabase.SaveAssets should save the internal mesh
 			return meshID;
 		}
 		#endregion

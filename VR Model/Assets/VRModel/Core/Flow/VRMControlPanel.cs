@@ -31,12 +31,21 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 
-		public VRMController controller;
+		private VRMController _controller;
+		public VRMController controller
+		{
+			get
+			{
+				if (_controller == null) Initialize();
+				return _controller;
+			}
+		}
+
 		public bool showFullInfo = false;
 
 		public void Initialize()
 		{
-			controller = new VRMController();
+			_controller = new VRMController();
 			EditorApplication.isPlaying = false;
 			controller.mode = VRMController.Mode.EditMode;
 		}

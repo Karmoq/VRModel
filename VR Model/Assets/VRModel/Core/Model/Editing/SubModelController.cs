@@ -8,6 +8,12 @@ using UnityEngine;
 
 namespace KAR.VRModel.Core
 {
+	/// <summary>
+	/// This class is responsible for the runtime management of the instanced submodel.
+	/// It handles the meshController and loading and saving of the submodel.
+	/// It synchronizes its transform with the instance gameObject.
+
+	/// </summary>
 	[System.Serializable]
 	public class SubModelController : MonoBehaviour
 	{
@@ -54,7 +60,6 @@ namespace KAR.VRModel.Core
 			transform.position = instanceObject.transform.position;
 			transform.rotation = instanceObject.transform.rotation;
 			transform.localScale = instanceObject.transform.localScale;
-
 		}
 
 		#region Load & Save
@@ -98,6 +103,7 @@ namespace KAR.VRModel.Core
 					vertexAddresses.Add(address);
 				}
 				vertexHandle.entity = Entity.Null;
+				vertexHandle.globalPosition = transform.worldToLocalMatrix.MultiplyPoint(vertexHandle.globalPosition);
 				var vertexHandleWithAddress = new VertexHandleWithAddresses(vertexHandle, vertexAddresses);
 				submodel.vertices.Add(vertexHandleWithAddress);
 			}

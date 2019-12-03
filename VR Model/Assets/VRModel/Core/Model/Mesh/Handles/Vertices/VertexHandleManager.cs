@@ -39,6 +39,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 		}
 
+		public static Dictionary<int, VertexHandleManager> vertexHandleManagers = new Dictionary<int, VertexHandleManager>();
 		protected void Awake()
 		{
 		}
@@ -49,16 +50,30 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				Load();
 			}
+			vertexHandleManagers.Add(meshID, this);
 		}
 
 		public override void Disable()
 		{
+			vertexHandleManagers.Remove(meshID);
 		}
 
 		#region Vertex ID Counter
 		// Used to create unique vertexIDs
-		private static int nextVertexID = 1;
-		public static int GetNextVertexID() => nextVertexID++;
+		private int nextVertexID;
+		private int getNextVertexID() => nextVertexID++;
+
+		public static int GetNextVertexID(int meshID)
+		{
+			foreach (var entry in vertexHandleManagers)
+			{
+				if (entry.Key == meshID)
+				{
+					return entry.Value.getNextVertexID();
+				}
+			}
+			return -1;
+		}
 		#endregion
 
 		#region Load
@@ -71,6 +86,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			List<VertexHandleData> result = new List<VertexHandleData>();
 
 			manager.Instantiate(vertexHandlePrefabEntity, entities);
+			int maxIndex = 0;
 			for (int i = 0; i < entities.Length; i++)
 			{
 				Entity entity = entities[i];
@@ -85,6 +101,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				foreach (var address in vertexHandle.addresses)
 				{
 					buffer.Add(address);
+					maxIndex = Mathf.Max(maxIndex, address.vertexIndex);
 				}
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
 				manager.RemoveComponent<Prefab>(entity);
@@ -93,6 +110,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 			entities.Dispose();
 			VertexHandleUpdateSystem.RefreshAll();
+			nextVertexID = maxIndex + 1;
 			return result;
 		}
 		#endregion
@@ -106,7 +124,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(meshID, GetNextVertexID()),
+				new VertexID(meshID, GetNextVertexID(meshID)),
 				globalPosition,
 				true
 			);
@@ -133,7 +151,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID()),
+				new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID(original.vertexHandleData.vertexID.meshID)),
 				original.vertexHandleData.globalPosition,
 				true
 			);
@@ -170,7 +188,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 				VertexHandleData newData = new VertexHandleData(
 					newEntity,
-					new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID()),
+					new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID(original.vertexHandleData.vertexID.meshID)),
 					original.vertexHandleData.globalPosition,
 					true
 				);

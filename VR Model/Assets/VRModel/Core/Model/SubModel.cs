@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
@@ -14,7 +15,7 @@ namespace KAR.VRModel.Core
 	{
 		public Model model;
 		public GameObject gameObject;
-		public bool isExternalMesh = true;
+		public bool isExternalMesh { get; private set; }
 		public Mesh mesh;
 		public int meshID => mesh.GetInstanceID();
 
@@ -44,14 +45,45 @@ namespace KAR.VRModel.Core
 		public List<TriangleHandleData> triangles = new List<TriangleHandleData>();
 
 		#region Import
-		public static SubModel Import(GameObject gameObject, Model model)
+		public static SubModel Import(GameObject gameObject, Model model, bool createNewMeshAsset = true)
 		{
 			var watch = new Stopwatch();
 			watch.Start();
 			SubModel result = SubModel.CreateInstance<SubModel>();
 			result.model = model;
-			result.mesh = gameObject.GetComponent<MeshFilter>().sharedMesh;
+
 			result.gameObject = gameObject;
+
+			Mesh mesh = gameObject.GetComponent<MeshFilter>().sharedMesh;
+			int meshID = mesh.GetInstanceID();
+			if (AssetDatabase.IsSubAsset(mesh.GetInstanceID()))
+			{
+				// Check if this is an imported asset, if yes, we have to create a new one
+			}
+
+			if (createNewMeshAsset) // Determine if we create a new Mesh Asset or overwrite the old one
+			{
+				mesh = Instantiate(mesh);
+
+				// Get/Create the folder that the mesh should be stored in
+				string meshFolder = model.saveFolder + "Meshes/";
+				if (!Directory.Exists(meshFolder)) Directory.CreateDirectory(meshFolder);
+
+				// Create the asset name
+				string assetName = meshFolder + mesh.name + ".mesh";
+				assetName = assetName.Replace(':', '_');
+				assetName = assetName.Replace("(Clone)", "");
+
+				// Create the asset
+				AssetDatabase.CreateAsset(mesh, assetName);
+				result.SetMeshID(meshID);
+				result.isExternalMesh = false;
+				AssetDatabase.SaveAssets();
+			}
+			result.mesh = mesh;
+			gameObject.GetComponent<MeshFilter>().sharedMesh = result.mesh;
+
+			result.isExternalMesh = true;
 
 			result.ImportVertices();
 			result.ImportEdges();

@@ -19,7 +19,6 @@ namespace KAR.VRModel.HistorySystem
 		private void OnEnable()
 		{
 			VRModelConfig.singleton.GetConfig<HistoryConfig>().undoButton.AddOnStateDownListener(Undo, SteamVR_Input_Sources.Any);
-			Debug.Log("Enabled!");
 		}
 		private void OnDisable()
 		{
