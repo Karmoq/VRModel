@@ -29,6 +29,8 @@ namespace KAR.VRModel.Tools
 			this.toolController = toolController;
 		}
 
+		public virtual void OnLoad() { }
+
 		protected abstract void Update();
 
 		protected virtual void LateUpdate()
@@ -46,6 +48,7 @@ namespace KAR.VRModel.Tools
 	{
 		[SerializeField] public T tool;
 
+
 		protected virtual void OnEnable()
 		{
 			tool.activateAction.AddOnChangeListener(OnActivateChange, inputSource);
@@ -55,6 +58,8 @@ namespace KAR.VRModel.Tools
 		{
 			tool.activateAction.RemoveOnChangeListener(OnActivateChange, inputSource);
 		}
+
+
 
 		protected abstract void BeginAction();
 		protected abstract void EndAction();

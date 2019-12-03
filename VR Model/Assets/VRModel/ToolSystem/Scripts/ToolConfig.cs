@@ -50,7 +50,7 @@ namespace KAR.VRModel.Tools
 		private Type[] toolTypes = null;
 		private void AddToolGUI()
 		{
-			if (toolTypes == null) toolTypes = GetToolTypes();
+			if (toolTypes == null || toolTypes.Length == 0) toolTypes = GetToolTypes();
 
 			int toolTypeIndex = EditorGUILayout.Popup("Add Tool", -1, toolTypes.Select(x => x.Name).ToArray());
 			if (toolTypeIndex != -1 && toolTypeIndex < toolTypes.Length)
@@ -67,14 +67,17 @@ namespace KAR.VRModel.Tools
 		#endregion
 		private static Type[] GetToolTypes()
 		{
-			var allTypes = Assembly.GetAssembly(typeof(Tool)).GetTypes();
 			List<Type> result = new List<Type>();
-			foreach (var type in allTypes)
+			foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
 			{
-				if (type.IsSubclassOf(typeof(Tool))
-				&& !type.IsAbstract)
+				var allTypes = assembly.GetTypes();
+				foreach (var type in allTypes)
 				{
-					result.Add(type);
+					if (type.IsSubclassOf(typeof(Tool))
+					&& !type.IsAbstract)
+					{
+						result.Add(type);
+					}
 				}
 			}
 			return result.ToArray();

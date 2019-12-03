@@ -22,10 +22,11 @@ namespace KAR.VRModel.HistorySystem
 			action.previousAction = currentAction;
 			if (currentAction != null) currentAction.nextAction = action;
 			currentAction = action;
-
 			action.stream = this;
 
 			AssetDatabase.AddObjectToAsset(action, this);
+
+			History.globalHistory.Add(action);
 		}
 
 		public T AddAction<T>() where T : Action
@@ -38,6 +39,7 @@ namespace KAR.VRModel.HistorySystem
 			action.stream = this;
 			AssetDatabase.AddObjectToAsset(action, this);
 
+			History.globalHistory.Add(action);
 			return action;
 		}
 

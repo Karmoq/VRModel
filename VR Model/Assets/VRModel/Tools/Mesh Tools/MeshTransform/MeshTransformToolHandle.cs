@@ -30,7 +30,7 @@ namespace KAR.VRModel.Tools.Meshes
 			if (currentAction != null)
 			{
 				currentAction.AddPostPosition(GetPositions(selectedEntities));
-				VRMPrefabModeController.singleton.modelController.historyController.currentHistory.mainStream.AddAction(currentAction);
+				VRMPrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
 				currentAction = null;
 			}
 			selectedEntities.Clear();

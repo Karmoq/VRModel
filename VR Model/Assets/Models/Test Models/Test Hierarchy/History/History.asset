@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 265ee236c48f68d47b438776848b84ff, type: 3}
   m_Name: History
   m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: d488b731afe9c3046818577480920f38, type: 2}
   mainStream: {fileID: 0}
   streams: []

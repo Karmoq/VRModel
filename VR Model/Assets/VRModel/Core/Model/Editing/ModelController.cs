@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel.HistorySystem;
 using Sirenix.OdinInspector;
@@ -12,8 +13,7 @@ namespace KAR.VRModel.Core
 	{
 		public Model model;
 		public List<SubModelController> submodelControllers = new List<SubModelController>();
-		public HistoryController historyController;
-		public GameObject instance => model.instance;
+		public GameObject instanceObject => model.instance;
 		public static ModelController Create(Model _model)
 		{
 			ModelController result = new GameObject(_model.name + " - Controller").AddComponent<ModelController>();
@@ -25,11 +25,8 @@ namespace KAR.VRModel.Core
 		#region Save/Load
 		public void Load()
 		{
-			historyController = gameObject.AddComponent<HistoryController>();
-			historyController.Load(model);
-
 			#region Create SubmodelControllers
-			foreach (var transform in instance.GetComponentsInChildren<Transform>())
+			foreach (var transform in instanceObject.GetComponentsInChildren<Transform>())
 			{
 				if (transform.GetComponent<MeshFilter>() == null || transform.GetComponent<MeshRenderer>() == null) continue; // Skip if the child is not eligible for a submodel
 
@@ -51,6 +48,19 @@ namespace KAR.VRModel.Core
 			{
 				submodelController.Save();
 			}
+		}
+
+		public Bounds GetBounds()
+		{
+			Bounds bounds = new Bounds();
+			if (instanceObject != null)
+			{
+				foreach (var renderer in instanceObject.GetComponentsInChildren<MeshRenderer>())
+				{
+					bounds.Encapsulate(renderer.bounds);
+				}
+			}
+			return bounds;
 		}
 		#endregion
 

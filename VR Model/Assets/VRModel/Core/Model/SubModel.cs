@@ -78,6 +78,7 @@ namespace KAR.VRModel.Core
 				AssetDatabase.CreateAsset(mesh, assetName);
 				result.SetMeshID(meshID);
 				result.isExternalMesh = false;
+				result.name = mesh.name.Replace("(Clone)", "");
 				AssetDatabase.SaveAssets();
 			}
 			result.mesh = mesh;

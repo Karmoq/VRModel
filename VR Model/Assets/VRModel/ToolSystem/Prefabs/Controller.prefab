@@ -1235,13 +1235,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2429b6ca2910184eadc0444bfc16d75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  controllerTransform: {fileID: 840743923895144185}
   activeTool: {fileID: 0}
   activeToolHandle: {fileID: 0}
+  toolHistory: []
   inputSource: 0
   uiButton:
     actionPath: /actions/VRUI/in/UIButton
     needsReinit: 0
-  UIMode: 0
+  otherController: {fileID: 0}
   UIModeCollider: {fileID: 0}
 --- !u!114 &4467931283256158914
 MonoBehaviour:

@@ -1,4 +1,7 @@
-﻿using KAR.VRModel.UI;
+﻿using System.Collections.Generic;
+using System.Linq;
+using KAR.VRModel.Core;
+using KAR.VRModel.UI;
 using UnityEngine;
 using Valve.VR;
 
@@ -6,12 +9,16 @@ namespace KAR.VRModel.Tools
 {
 	public class VRToolController : MonoBehaviour
 	{
+		public Transform controllerTransform;
+
 		public Tool activeTool;
 		public ToolHandle activeToolHandle;
+		public List<Tool> toolHistory = new List<Tool>();
 
 		public SteamVR_Input_Sources inputSource;
 		public SteamVR_Action_Boolean uiButton;
 
+		public VRToolController otherController;
 		#region UI
 		public Collider UIModeCollider;
 		#endregion
@@ -29,6 +36,15 @@ namespace KAR.VRModel.Tools
 			if (activeTool != null)
 			{
 				LoadTool(activeTool);
+			}
+
+			if (inputSource == SteamVR_Input_Sources.LeftHand)
+			{
+				otherController = RigController.singleton.rightController;
+			}
+			else if (inputSource == SteamVR_Input_Sources.RightHand)
+			{
+				otherController = RigController.singleton.leftController;
 			}
 		}
 
@@ -69,19 +85,33 @@ namespace KAR.VRModel.Tools
 		public void LoadTool(Tool tool)
 		{
 			if (tool == activeTool) return;
-			UnloadPreviousTool();
+			Tool previousTool = UnloadCurrentTool();
 
 			activeTool = tool;
+			toolHistory.Add(activeTool);
 
 			activeToolHandle = tool.CreateToolHandle(this);
 			activeToolHandle.transform.SetParent(transform, false);
+
+			activeToolHandle.OnLoad();
 		}
-		public void UnloadPreviousTool()
+		public Tool UnloadCurrentTool()
 		{
 			if (activeTool != null || activeToolHandle != null)
 			{
 				Destroy(activeToolHandle?.gameObject);
 			}
+			return activeTool;
+		}
+
+		public Tool GetPreviousTool()
+		{
+			if (toolHistory.Count >= 2)
+			{
+				int index = toolHistory.Count - 2; // We want the second-to-last item in the list, as the active tool is in there too
+				return toolHistory[index];
+			}
+			return null;
 		}
 		#endregion
 

@@ -94,7 +94,7 @@ namespace KAR.VRModel.Core
 			{
 				SubModel submodel = (SubModel)submodels[i];
 				if (submodel.mesh != null) DestroyImmediate(submodel.mesh, true);
-				submodels[i] = submodel;
+				AssetDatabase.RemoveObjectFromAsset(submodel);
 			}
 			submodels.Clear();
 
@@ -145,7 +145,7 @@ namespace KAR.VRModel.Core
 			// Create a new History if none is available
 			if (history == null)
 			{
-				history = History.Create(saveFolder + "History/");
+				history = History.Create(saveFolder + "History/", this);
 			}
 			history.Load(); // Load the history
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using KAR.Utility;
+using KAR.VRModel.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,15 +13,16 @@ namespace KAR.VRModel.HistorySystem
 {
 	public class History : ScriptableObject
 	{
+		public Model model;
 		public Stream mainStream;
 		public List<Stream> streams = new List<Stream>();
 
+		public static List<Action> globalHistory = new List<Action>(); // Used when clicking the back button, for deciding which action to undo (runtime only)
 
 		public void Load()
 		{
 			LoadMainStream();
 		}
-
 
 		private void LoadMainStream()
 		{
@@ -31,9 +33,10 @@ namespace KAR.VRModel.HistorySystem
 			}
 		}
 
-		public static History Create(string path)
+		public static History Create(string path, Model model)
 		{
 			History history = CreateInstance<History>();
+			history.model = model;
 
 			if (!Directory.Exists(path)) Directory.CreateDirectory(path);
 
@@ -46,5 +49,16 @@ namespace KAR.VRModel.HistorySystem
 			return history;
 		}
 
+		/// <summary> Takes the last item in globalHistory and calls Undo on its stream </summary>
+		public static void Undo()
+		{
+			int index = globalHistory.Count - 1;
+			if (index >= 0)
+			{
+				Action action = globalHistory[index];
+				action.stream.Undo();
+				globalHistory.RemoveAt(index);
+			}
+		}
 	}
 }

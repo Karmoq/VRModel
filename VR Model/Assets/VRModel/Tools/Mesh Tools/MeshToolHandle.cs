@@ -48,8 +48,20 @@ namespace KAR.VRModel.Tools.Meshes
 				color.a = 0.5f;
 				colliderRenderer.material.color = color;
 			}
+
+			VRModelConfig.singleton.GetConfig<ToolConfig>().undoButton.AddOnStateDownListener(Undo, inputSource);
 		}
 
+		protected override void OnDisable()
+		{
+			base.OnDisable();
+			VRModelConfig.singleton.GetConfig<ToolConfig>().undoButton.RemoveOnStateDownListener(Undo, inputSource);
+		}
+
+		private void Undo(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
+		{
+			HistorySystem.History.Undo();
+		}
 
 		#region Update Entities
 		/// <summary>

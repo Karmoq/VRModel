@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using KAR.VRModel.Core;
 using UnityEngine;
 
 
@@ -9,9 +10,9 @@ namespace KAR.VRModel.HistorySystem
 	public abstract class Action : ScriptableObject
 	{
 		public Stream stream;
+		public Model model => stream?.history?.model;
 		public Action previousAction;
 		public Action nextAction;
-
 
 		public abstract void Do();
 

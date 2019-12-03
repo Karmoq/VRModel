@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using KAR.Utility;
 using UnityEngine;
+using Valve.VR;
 
 #if UNITY_EDITOR
 namespace KAR.VRModel
