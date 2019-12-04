@@ -20,7 +20,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public MeshVertex(VertexHandleData vertexData, List<VertexAddress> vertexAddresses, bool dirty = false)
 		{
 			this.vertexHandle = vertexData;
-			this.vertexAddresses = vertexAddresses;
+			this.vertexAddresses.AddRange(vertexAddresses);
 			this.dirty = dirty;
 		}
 
