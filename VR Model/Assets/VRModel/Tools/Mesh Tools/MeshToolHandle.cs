@@ -78,6 +78,7 @@ namespace KAR.VRModel.Tools.Meshes
 					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
 					Vector3 point = TransformPoint(data.globalPosition);
 					positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = point });
+					MeshUpdateSystem.SetMeshesDirty(data.meshID);
 				}
 			}
 			else if (Handles.mode == HandleMode.Edges)
@@ -89,6 +90,7 @@ namespace KAR.VRModel.Tools.Meshes
 					Vector3 pointB = TransformPoint(data.positionB);
 					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
 					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
+					MeshUpdateSystem.SetMeshesDirty(data.meshID);
 				}
 			}
 			else if (Handles.mode == HandleMode.Triangles)
@@ -102,12 +104,11 @@ namespace KAR.VRModel.Tools.Meshes
 					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
 					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
 					positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = pointC });
+					MeshUpdateSystem.SetMeshesDirty(data.meshID);
 				}
 			}
 
 			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
-
-			MeshUpdateSystem.SetVerticesDirty();
 		}
 
 		private Vector3 TransformPoint(Vector3 point)
@@ -311,6 +312,34 @@ namespace KAR.VRModel.Tools.Meshes
 			return result;
 		}
 
+		#endregion
+
+
+		#region Utility
+
+		public HashSet<int> GetMeshIDsFromEntities(List<Entity> entities)
+		{
+			HashSet<int> result = new HashSet<int>();
+			foreach (var entity in entities)
+			{
+				if (manager.HasComponent<VertexHandleData>(entity))
+				{
+					var vertexHandle = manager.GetComponentData<VertexHandleData>(entity);
+					result.Add(vertexHandle.meshID);
+				}
+				else if (manager.HasComponent<EdgeHandleData>(entity))
+				{
+					var edgeHandle = manager.GetComponentData<EdgeHandleData>(entity);
+					result.Add(edgeHandle.meshID);
+				}
+				else if (manager.HasComponent<TriangleHandleData>(entity))
+				{
+					var triangleHandle = manager.GetComponentData<TriangleHandleData>(entity);
+					result.Add(triangleHandle.meshID);
+				}
+			}
+			return result;
+		}
 		#endregion
 	}
 }

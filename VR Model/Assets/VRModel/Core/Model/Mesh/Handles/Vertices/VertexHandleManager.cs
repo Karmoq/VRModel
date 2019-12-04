@@ -39,7 +39,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 		}
 
-		public static Dictionary<int, VertexHandleManager> vertexHandleManagers = new Dictionary<int, VertexHandleManager>();
 		protected void Awake()
 		{
 		}
@@ -50,12 +49,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				Load();
 			}
-			vertexHandleManagers.Add(meshID, this);
 		}
 
 		public override void Disable()
 		{
-			vertexHandleManagers.Remove(meshID);
 		}
 
 		#region Vertex ID Counter
@@ -65,13 +62,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		public static int GetNextVertexID(int meshID)
 		{
-			foreach (var entry in vertexHandleManagers)
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
+			if (meshController != null)
 			{
-				if (entry.Key == meshID)
-				{
-					return entry.Value.getNextVertexID();
-				}
+				return meshController.subModel.GetNewVertexID();
 			}
+
 			return -1;
 		}
 		#endregion
@@ -121,10 +117,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(vertexHandlePrefabEntity);
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(meshID, GetNextVertexID(meshID)),
+				new VertexID(meshID, meshController.subModel.GetNewVertexID()),
 				globalPosition,
 				true
 			);
@@ -142,6 +139,39 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
+		public static List<VertexHandleWithAddresses> CreateEmpty(int count, int meshID)
+		{
+			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
+
+			EntityManager manager = World.Active.EntityManager;
+
+			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
+			manager.Instantiate(vertexHandlePrefabEntity, entities);
+
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
+
+			for (int i = 0; i < entities.Length; i++)
+			{
+				Entity entity = entities[i];
+				VertexHandleData newHandle = new VertexHandleData(
+					entity,
+					new VertexID(meshID, meshController.subModel.GetNewVertexID()),
+					Vector3.zero,
+					true
+				);
+
+				manager.SetComponentData(entity, newHandle);
+
+				var buffer = manager.AddBuffer<VertexAddressBufferElement>(entity);
+				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
+				manager.SetName(entity, "Vertex Handle " + newHandle.vertexID);
+
+				result.Add(new VertexHandleWithAddresses(newHandle, new List<VertexAddress>()));
+			}
+			entities.Dispose();
+			return result;
+		}
+
 		/// <summary> Creates a new entity with a copy of the original component (except for vertexID and entity). </summary>
 		public static VertexHandleData CreateCopy(VertexHandleWithAddresses original)
 		{
@@ -149,9 +179,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			Entity newEntity = manager.Instantiate(original.vertexHandleData.entity);
 
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(original.vertexHandleData.meshID);
+
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID(original.vertexHandleData.vertexID.meshID)),
+				new VertexID(original.vertexHandleData.vertexID.meshID, meshController.subModel.GetNewVertexID()),
 				original.vertexHandleData.globalPosition,
 				true
 			);
@@ -171,9 +203,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
-
-
-
 		public static List<VertexHandleWithAddresses> CreateCopy(params VertexHandleWithAddresses[] originals)
 		{
 			List<VertexHandleWithAddresses> results = new List<VertexHandleWithAddresses>();
@@ -186,9 +215,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				VertexHandleWithAddresses original = originals[i];
 				Entity newEntity = entities[i];
 
+				MeshController meshController = MeshController.GetMeshControllerFromMeshID(original.vertexHandleData.meshID);
+
 				VertexHandleData newData = new VertexHandleData(
 					newEntity,
-					new VertexID(original.vertexHandleData.vertexID.meshID, GetNextVertexID(original.vertexHandleData.vertexID.meshID)),
+					new VertexID(original.vertexHandleData.vertexID.meshID, meshController.subModel.GetNewVertexID()),
 					original.vertexHandleData.globalPosition,
 					true
 				);
@@ -213,6 +244,53 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#endregion
 
 
+		public static List<VertexHandleWithAddresses> GetAllVertexHandlesWithAddresses(int meshID)
+		{
+			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
+			EntityManager manager = World.Active.EntityManager;
+
+			var query = manager.CreateEntityQuery(typeof(VertexHandleData));
+			NativeArray<VertexHandleData> vertexHandleArray = query.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+			for (int i = 0; i < vertexHandleArray.Length; i++)
+			{
+				VertexHandleData vertexHandle = vertexHandleArray[i];
+				if (vertexHandle.vertexID.meshID != meshID) continue; // Continue if the vertex does not belong to this submodel
+				List<VertexAddress> vertexAddresses = new List<VertexAddress>();
+				var buffer = manager.GetBuffer<VertexAddressBufferElement>(vertexHandle.entity);
+				foreach (var address in buffer)
+				{
+					vertexAddresses.Add(address);
+				}
+				var vertexHandleWithAddress = new VertexHandleWithAddresses(vertexHandle, vertexAddresses);
+				result.Add(vertexHandleWithAddress);
+			}
+			vertexHandleArray.Dispose();
+			return result;
+		}
+
+		public static List<VertexHandleWithAddresses> GetAllVertexHandlesWithAddresses()
+		{
+			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
+			EntityManager manager = World.Active.EntityManager;
+
+			var query = manager.CreateEntityQuery(typeof(VertexHandleData));
+			NativeArray<VertexHandleData> vertexHandleArray = query.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+			for (int i = 0; i < vertexHandleArray.Length; i++)
+			{
+				VertexHandleData vertexHandle = vertexHandleArray[i];
+				List<VertexAddress> vertexAddresses = new List<VertexAddress>();
+				var buffer = manager.GetBuffer<VertexAddressBufferElement>(vertexHandle.entity);
+				foreach (var address in buffer)
+				{
+					vertexAddresses.Add(address);
+				}
+				var vertexHandleWithAddress = new VertexHandleWithAddresses(vertexHandle, vertexAddresses);
+				result.Add(vertexHandleWithAddress);
+			}
+			vertexHandleArray.Dispose();
+			return result;
+		}
+
 		#region Editor
 #if UNITY_EDITOR
 		public void OnControlPanelUI()
@@ -221,6 +299,4 @@ namespace KAR.VRModel.Core.Meshes.Handles
 #endif
 		#endregion
 	}
-
-
 }

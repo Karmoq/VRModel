@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using Unity.Entities;
 using KAR.VRModel.Core.Meshes.Handles;
 using System.Linq;
 using System;

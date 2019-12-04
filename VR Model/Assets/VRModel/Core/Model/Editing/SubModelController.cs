@@ -88,62 +88,29 @@ namespace KAR.VRModel.Core
 		{
 			submodel.vertices.Clear();
 
-			EntityManager manager = World.Active.EntityManager;
-			var query = manager.CreateEntityQuery(typeof(VertexHandleData));
-			NativeArray<VertexHandleData> vertexHandleArray = query.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
+			var vertices = VertexHandleManager.GetAllVertexHandlesWithAddresses(submodel.meshID); // Get all vertexhandles with their addresses
 
-			for (int i = 0; i < vertexHandleArray.Length; i++)
+			for (int i = 0; i < vertices.Count; i++)
 			{
-				VertexHandleData vertexHandle = vertexHandleArray[i];
-				if (vertexHandle.vertexID.meshID != submodel.meshID) continue; // Continue if the vertex does not belong to this submodel
-				List<VertexAddress> vertexAddresses = new List<VertexAddress>();
-				var buffer = manager.GetBuffer<VertexAddressBufferElement>(vertexHandle.entity);
-				foreach (var address in buffer)
-				{
-					vertexAddresses.Add(address);
-				}
-				vertexHandle.entity = Entity.Null;
-				vertexHandle.globalPosition = transform.worldToLocalMatrix.MultiplyPoint(vertexHandle.globalPosition);
-				var vertexHandleWithAddress = new VertexHandleWithAddresses(vertexHandle, vertexAddresses);
-				submodel.vertices.Add(vertexHandleWithAddress);
+				VertexHandleWithAddresses vertex = vertices[i];
+				vertex.vertexHandleData.globalPosition = transform.worldToLocalMatrix.MultiplyPoint(vertex.vertexHandleData.globalPosition);
+				vertex.vertexHandleData.entity = Entity.Null; // Set entity to null as it is a runtime variable and is not supposed to be serialized
+				vertices[i] = vertex;
 			}
-			vertexHandleArray.Dispose();
+
+			submodel.vertices.AddRange(vertices);
 		}
 
 		private void SaveEdges()
 		{
 			submodel.edges.Clear();
-
-			EntityManager manager = World.Active.EntityManager;
-			var query = manager.CreateEntityQuery(typeof(EdgeHandleData));
-			NativeArray<EdgeHandleData> edgeHandleArray = query.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
-
-			for (int i = 0; i < edgeHandleArray.Length; i++)
-			{
-				EdgeHandleData edgeHandle = edgeHandleArray[i];
-				if (edgeHandle.meshID != submodel.meshID) continue; // Continue if the edge does not belong to this submodel
-				edgeHandle.entity = Entity.Null;
-				submodel.edges.Add(edgeHandle);
-			}
-			edgeHandleArray.Dispose();
+			submodel.edges.AddRange(EdgeHandleManager.GetAllEdgeHandles(submodel.meshID));
 		}
 
 		private void SaveTriangles()
 		{
 			submodel.triangles.Clear();
-
-			EntityManager manager = World.Active.EntityManager;
-			var query = manager.CreateEntityQuery(typeof(TriangleHandleData));
-			NativeArray<TriangleHandleData> triangleHandleArray = query.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
-
-			for (int i = 0; i < triangleHandleArray.Length; i++)
-			{
-				TriangleHandleData triangleHandle = triangleHandleArray[i];
-				if (triangleHandle.meshID != submodel.meshID) continue; // Continue if the edge does not belong to this submodel
-				triangleHandle.entity = Entity.Null;
-				submodel.triangles.Add(triangleHandle);
-			}
-			triangleHandleArray.Dispose();
+			submodel.triangles.AddRange(TriangleHandleManager.GetAllTriangleHandles(submodel.meshID));
 		}
 		#endregion
 

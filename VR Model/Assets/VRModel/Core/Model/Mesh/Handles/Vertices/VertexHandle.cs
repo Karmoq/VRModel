@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	{
 		#region Data
 		/// <summary> The Entity ID of this vertexHandle </summary>
-		public Entity entity;
+		[NonSerialized] public Entity entity;
 		/// <summary> The vertex ID of this handle </summary>
 		public VertexID vertexID;
 

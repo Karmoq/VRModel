@@ -14,6 +14,8 @@ namespace KAR.VRModel.HistorySystem
 		public Action previousAction;
 		public Action nextAction;
 
+		public bool hasData = false;
+
 		public abstract void Do();
 
 		public abstract void Undo();

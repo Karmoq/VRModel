@@ -13,8 +13,7 @@ namespace KAR.VRModel.Tools.Meshes
 			MeshPart cutPart = new MeshPart();
 			cutPart.Cut(edgecastHits);
 
-			MeshUpdateSystem.SetVerticesDirty();
-			MeshUpdateSystem.SetTrianglesDirty();
+			MeshUpdateSystem.SetMeshesDirty(cutPart.GetMeshIDs());
 		}
 	}
 }

@@ -371,7 +371,7 @@ namespace KAR.VRModel.Tools.Meshes
 			#endregion
 
 			// Tell the meshupdatesystem that there are dirty triangles and that they need to be reloaded
-			MeshUpdateSystem.SetTrianglesDirty();
+			MeshUpdateSystem.SetMeshesDirty(separationPart.GetMeshIDs());
 			return vertexPairs;
 		}
 		#endregion
@@ -444,10 +444,10 @@ namespace KAR.VRModel.Tools.Meshes
 
 				SplitEdge(edge, newVertex); // Split the edge with the
 				ApplyChanges(World.Active.EntityManager); // Apply the split changes, as we are changing data that we need in the next iteration
+
+				MeshUpdateSystem.SetMeshesDirty(meshID);
 			}
 
-			MeshUpdateSystem.SetVerticesDirty();
-			MeshUpdateSystem.SetTrianglesDirty();
 		}
 
 		/// <summary> Splits an edge in two at point splitVertex. Edits data of meshpart </summary>
@@ -541,7 +541,32 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-
+		public List<int> GetMeshIDs()
+		{
+			List<int> result = new List<int>();
+			foreach (var vertex in vertices)
+			{
+				if (!result.Contains(vertex.vertexHandle.meshID))
+				{
+					result.Add(vertex.vertexHandle.meshID);
+				}
+			}
+			foreach (var edge in edges)
+			{
+				if (!result.Contains(edge.edgeHandle.meshID))
+				{
+					result.Add(edge.edgeHandle.meshID);
+				}
+			}
+			foreach (var triangle in triangles)
+			{
+				if (!result.Contains(triangle.triangleHandle.meshID))
+				{
+					result.Add(triangle.triangleHandle.meshID);
+				}
+			}
+			return result;
+		}
 
 		#region Debug
 		public override string ToString()

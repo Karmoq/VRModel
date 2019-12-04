@@ -37,9 +37,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			meshToSeparate.ApplyChanges(manager);
 
-
-			MeshUpdateSystem.SetTrianglesDirty();
-			MeshUpdateSystem.SetVerticesDirty();
+			MeshUpdateSystem.SetMeshesDirty(meshToSeparate.GetMeshIDs());
 
 			List<Entity> result = meshToSeparate.GetEntities(Handles.mode);
 			return result;

@@ -9,36 +9,9 @@ namespace KAR.VRModel.Core.Meshes
 {
 	public class VertexUpdateSystem : JobComponentSystem
 	{
-		// #region DOTS
-		// public struct UpdatePositionJob : IJobForEach<VertexData>
-		// {
-		// 	[ReadOnly]
-		// 	[DeallocateOnJobCompletion]
-		// 	public NativeArray<VertexIDPosition> dirtyIDPositions;
-		// 	public void Execute(ref VertexData vertexData)
-		// 	{
-		// 		for (int i = 0; i < dirtyIDPositions.Length; i++)
-		// 		{
-		// 			var dirtyIDPosition = dirtyIDPositions[i];
-
-		// 			if (dirtyIDPosition.vertexID == vertexData.vertexID)
-		// 			{
-		// 				vertexData.globalPosition = dirtyIDPosition.globalPosition;
-		// 				vertexData.dirty = true;
-		// 				return; // We can exit here because the address was already found and there should be no duplicates
-		// 			}
-		// 		}
-		// 	}
-		// }
 
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
-			// NativeArray<VertexIDPosition> positions = new NativeArray<VertexIDPosition>(dirtyPositionCache.ToArray(), Allocator.TempJob);
-			// UpdatePositionJob positionJob = new UpdatePositionJob()
-			// {
-			// 	dirtyIDPositions = positions
-			// };
-			// inputDeps = positionJob.Schedule(this, inputDeps);
 			return inputDeps;
 		}
 		// #endregion
@@ -222,9 +195,9 @@ namespace KAR.VRModel.Core.Meshes
 				{
 					dirtyIDCache.Add(changedVertexPosition.vertexID);
 					dirtyPositionCache.Add(changedVertexPosition);
+					MeshUpdateSystem.SetMeshesDirty(changedVertexPosition.vertexID.meshID);
 				}
 			}
-			MeshUpdateSystem.SetVerticesDirty();
 		}
 
 		/// <summary> Returns the addresses of all dirty Vertices </summary>

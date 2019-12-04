@@ -11,14 +11,17 @@ namespace KAR.VRModel.Tools.Meshes
 
 
 		/// <summary> Cuts the mesh at the physics handle with the rigidbodyindex </summary>
-		public static void Cut(int rigidbodyIndex)
+		public static List<int> Cut(int rigidbodyIndex)
 		{
 			var cutPoints = GetCutPoints(rigidbodyIndex); // Get all points where the mesh should be split
 
 			MeshPart cutPart = new MeshPart();
 			cutPart.Cut(cutPoints);
 
-			MeshUpdateSystem.SetVerticesDirty();
+
+			List<int> meshIDs = cutPart.GetMeshIDs();
+			MeshUpdateSystem.SetMeshesDirty(meshIDs);
+			return meshIDs;
 		}
 
 		public static List<EdgecastHit> GetCutPoints(int rigidbodyIndex)

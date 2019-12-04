@@ -71,8 +71,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				result.Add(triangleHandle);
 			}
 			entities.Dispose();
-			MeshUpdateSystem.SetTrianglesDirty();
-			MeshUpdateSystem.SetVerticesDirty();
+
+			MeshUpdateSystem.SetMeshesDirty(meshController.meshID);
 			TriangleHandleUpdateSystem.RefreshAll();
 			return result;
 		}
@@ -90,12 +90,15 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			var bufferB = manager.GetBuffer<VertexAddressBufferElement>(vertexDataB.entity);
 			var bufferC = manager.GetBuffer<VertexAddressBufferElement>(vertexDataC.entity);
 
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(vertexDataA.meshID);
+
 			TriangleHandleData result = new TriangleHandleData()
 			{
 				entity = newEntity,
 				positionsDirty = true,
 				indicesDirty = true,
 				meshID = vertexDataA.vertexID.meshID,
+				triangleID = meshController.subModel.GetNewTriangleID(),
 
 				vertexIDA = vertexDataA.vertexID,
 				vertexIndexA = bufferA[0].address.vertexIndex,
@@ -116,11 +119,43 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
+		public static List<TriangleHandleData> CreateEmpty(int count, int meshID)
+		{
+			List<TriangleHandleData> result = new List<TriangleHandleData>();
+			EntityManager manager = World.Active.EntityManager;
+
+			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
+			manager.Instantiate(triangleHandlePrefabEntity, entities);
+
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
+			for (int i = 0; i < entities.Length; i++)
+			{
+				Entity entity = entities[i];
+				TriangleHandleData triangleHandle = new TriangleHandleData()
+				{
+					entity = entity,
+					meshID = meshID,
+					triangleID = meshController.subModel.GetNewTriangleID(),
+					indicesDirty = true,
+					positionsDirty = true,
+				};
+
+				manager.SetComponentData(entity, triangleHandle);
+				manager.RemoveComponent<Prefab>(entity);
+				manager.SetName(entity, $"TriangleHandleData [{triangleHandle.triangleID}]");
+				result.Add(triangleHandle);
+			}
+			entities.Dispose();
+			return result;
+		}
+
 		public static TriangleHandleData CreateCopy(TriangleHandleData original)
 		{
 			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(original.entity);
+
+			MeshController meshController = MeshController.GetMeshControllerFromMeshID(original.meshID);
 
 			TriangleHandleData result = new TriangleHandleData()
 			{
@@ -128,6 +163,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				positionsDirty = true,
 				indicesDirty = true,
 				meshID = original.meshID,
+				triangleID = meshController.subModel.GetNewTriangleID(),
 
 				vertexIDA = original.vertexIDA,
 				vertexIDB = original.vertexIDB,
@@ -150,5 +186,24 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 		#endregion
+
+
+		public static List<TriangleHandleData> GetAllTriangleHandles(int meshID)
+		{
+			List<TriangleHandleData> result = new List<TriangleHandleData>();
+
+			EntityManager manager = World.Active.EntityManager;
+			var query = manager.CreateEntityQuery(typeof(TriangleHandleData));
+			NativeArray<TriangleHandleData> triangleHandleArray = query.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
+
+			for (int i = 0; i < triangleHandleArray.Length; i++)
+			{
+				TriangleHandleData triangleHandle = triangleHandleArray[i];
+				if (triangleHandle.meshID != meshID) continue; // Continue if the edge does not belong to this submodel
+				result.Add(triangleHandle);
+			}
+			triangleHandleArray.Dispose();
+			return result;
+		}
 	}
 }

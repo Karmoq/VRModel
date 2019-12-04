@@ -1,5 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using KAR.VRModel.Core;
+using KAR.VRModel.HistorySystem;
 using Unity.Entities;
 using Unity.Physics.Extensions;
 using Unity.Physics.Systems;
@@ -58,14 +61,38 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
+		#region Action
+		protected AdditiveAction currentAction;
+		public HashSet<int> currentMeshIDs = new HashSet<int>();
 		protected override void BeginAction()
 		{
+			currentMeshIDs = GetMeshIDs(edgecastHits);
+
+			currentAction = AdditiveAction.CreateInstance<AdditiveAction>();
+			currentAction.SetPreStates(currentMeshIDs);
+
 			MeshCutTool.Cut(rigidbodyIndex);
 		}
 
 		protected override void EndAction()
 		{
+			if (currentAction != null)
+			{
+				currentAction.SetPostStates(currentMeshIDs);
+
+				if (currentAction.hasData)
+				{
+					VRMPrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
+				}
+				else
+				{
+					Destroy(currentAction);
+				}
+				currentMeshIDs = null;
+				currentAction = null;
+			}
 		}
+		#endregion
 
 		protected override void Update()
 		{
@@ -101,6 +128,16 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 
 			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
+		}
+
+		protected static HashSet<int> GetMeshIDs(List<EdgecastHit> edgeCastHits)
+		{
+			HashSet<int> result = new HashSet<int>();
+			foreach (var hit in edgeCastHits)
+			{
+				result.Add(hit.edgeHandle.meshID);
+			}
+			return result;
 		}
 
 		#region Physics Entity

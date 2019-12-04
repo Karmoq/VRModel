@@ -38,19 +38,23 @@ namespace KAR.VRModel.HistorySystem
 		public void AddPrePosition(List<VertexAddressPosition> positions)
 		{
 			prePositions.AddRange(positions);
+			if (positions.Count > 0) hasData = true;
 		}
 		public void AddPrePosition(params VertexAddressPosition[] positions)
 		{
 			prePositions.AddRange(positions);
+			if (positions.Length > 0) hasData = true;
 		}
 
 		public void AddPostPosition(List<VertexAddressPosition> positions)
 		{
 			postPositions.AddRange(positions);
+			if (positions.Count > 0) hasData = true;
 		}
 		public void AddPostPosition(params VertexAddressPosition[] positions)
 		{
 			postPositions.AddRange(positions);
+			if (positions.Length > 0) hasData = true;
 		}
 
 	}

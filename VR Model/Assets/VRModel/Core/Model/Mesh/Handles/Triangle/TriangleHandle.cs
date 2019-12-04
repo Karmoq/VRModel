@@ -1,4 +1,5 @@
-﻿using Unity.Entities;
+﻿using System;
+using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 using static KAR.VRModel.Core.Meshes.MeshController;
@@ -11,7 +12,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public int triangleID;
 		public int meshID;
 
-		public Entity entity;
+		[NonSerialized] public Entity entity;
 		public bool positionsDirty;
 		public bool indicesDirty;
 
