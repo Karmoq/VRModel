@@ -1,5 +1,3798 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8251721924040659703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0305887e4d9750d48a86a869a4bed743, type: 3}
+  m_Name: Quad
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000}
+  gameObject: {fileID: 0}
+  mesh: {fileID: 0}
+  nextVertexID: 31
+  nextEdgeID: 82
+  nextTriangleID: 62
+  vertices:
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 0
+      globalPosition:
+        x: -0.5000001
+        y: -0.5
+        z: -0.000000041284963
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 0
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 1
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 1
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 2
+      globalPosition:
+        x: -0.39329895
+        y: 0.48002934
+        z: -0.05581244
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 2
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 3
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 3
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 4
+      globalPosition:
+        x: 0.44923428
+        y: 0.44923437
+        z: 0.00000008256715
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 4
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 5
+      globalPosition:
+        x: 0.5000001
+        y: 0.4136994
+        z: 0.00000006507224
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 5
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 6
+      globalPosition:
+        x: -0.40775043
+        y: 0.3472947
+        z: -0.048253372
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 6
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 7
+      globalPosition:
+        x: -0.39329904
+        y: 0.4800291
+        z: -0.055812493
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 7
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 8
+      globalPosition:
+        x: -0.29621086
+        y: 0.47648048
+        z: -0.049380943
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 8
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 9
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 9
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 10
+      globalPosition:
+        x: 0.4994028
+        y: -0.48883152
+        z: 0.00000014548226
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 10
+    - meshID: -59506
+      vertexIndex: 17
+    - meshID: -59506
+      vertexIndex: 18
+    - meshID: -59506
+      vertexIndex: 19
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 11
+      globalPosition:
+        x: 0.50000006
+        y: -0.48781264
+        z: 0.00000010703852
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 11
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 12
+      globalPosition:
+        x: 0.5000002
+        y: -0.5
+        z: 0.000000023286159
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 12
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 13
+      globalPosition:
+        x: 0.4961864
+        y: -0.42869198
+        z: 0.000000050090673
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 13
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 14
+      globalPosition:
+        x: 0.5000001
+        y: -0.4284799
+        z: 0.00000008623557
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 14
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 15
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.0000000019426416
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 15
+    - meshID: -59506
+      vertexIndex: 16
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 16
+      globalPosition:
+        x: 0.5000001
+        y: -0.48781264
+        z: 0.00000006507224
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 20
+    - meshID: -59506
+      vertexIndex: 21
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 17
+      globalPosition:
+        x: -0.393299
+        y: 0.48002958
+        z: -0.05581246
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 22
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 18
+      globalPosition:
+        x: -0.3999395
+        y: 0.41903698
+        z: -0.052338995
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 23
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 19
+      globalPosition:
+        x: -0.3932991
+        y: 0.48002934
+        z: -0.055812545
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 24
+    - meshID: -59506
+      vertexIndex: 25
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 20
+      globalPosition:
+        x: -0.3136112
+        y: 0.47711658
+        z: -0.050533555
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 26
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 21
+      globalPosition:
+        x: -0.31361127
+        y: 0.47711658
+        z: -0.0505336
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 27
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 22
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000022925779
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 28
+    - meshID: -59506
+      vertexIndex: 29
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 23
+      globalPosition:
+        x: 0.44923422
+        y: 0.44923437
+        z: 0.000000019077167
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 30
+    - meshID: -59506
+      vertexIndex: 31
+    - meshID: -59506
+      vertexIndex: 32
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 24
+      globalPosition:
+        x: 0.48805627
+        y: 0.42205977
+        z: 0.00000008359966
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 33
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 25
+      globalPosition:
+        x: 0.38539276
+        y: 0.44164038
+        z: -0.003594569
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 34
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 26
+      globalPosition:
+        x: 0.45103094
+        y: 0.41563892
+        z: 0.00000009305363
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 35
+    - meshID: -59506
+      vertexIndex: 36
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 27
+      globalPosition:
+        x: 0.35469392
+        y: 0.4967518
+        z: -0.009078494
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 37
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 28
+      globalPosition:
+        x: 0.37558895
+        y: 0.45192623
+        z: -0.004878373
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 38
+    - meshID: -59506
+      vertexIndex: 39
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 29
+      globalPosition:
+        x: -0.49219114
+        y: -0.42827582
+        z: -0.004084735
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 40
+  - vertexHandleData:
+      vertexID:
+        meshID: -59506
+        vertexID: 30
+      globalPosition:
+        x: -0.43949214
+        y: -0.49999988
+        z: -0.00000017570838
+      dirty: 0
+    addresses:
+    - meshID: -59506
+      vertexIndex: 41
+  edges:
+  - meshID: -59506
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 1
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 27
+    positionB:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+  - meshID: -59506
+    edgeID: 2
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 27
+    positionA:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    vertexIDB:
+      meshID: -59506
+      vertexID: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 3
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 4
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 30
+    positionB:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+  - meshID: -59506
+    edgeID: 5
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 30
+    positionA:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    vertexIDB:
+      meshID: -59506
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  - meshID: -59506
+    edgeID: 6
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 7
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 25
+    positionB:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+  - meshID: -59506
+    edgeID: 8
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 25
+    positionA:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 9
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 10
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 24
+    positionB:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+  - meshID: -59506
+    edgeID: 11
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 24
+    positionA:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 12
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 24
+    positionA:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 13
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 7
+    positionA:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 14
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 21
+    positionB:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+  - meshID: -59506
+    edgeID: 15
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 21
+    positionA:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 7
+    positionB:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+  - meshID: -59506
+    edgeID: 16
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -59506
+    edgeID: 17
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 6
+    positionA:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDB:
+      meshID: -59506
+      vertexID: 18
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+  - meshID: -59506
+    edgeID: 18
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 18
+    positionA:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    vertexIDB:
+      meshID: -59506
+      vertexID: 8
+    positionB:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -59506
+    edgeID: 19
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 21
+    positionA:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 17
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 20
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 17
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 7
+    positionB:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+  - meshID: -59506
+    edgeID: 21
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 9
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+  - meshID: -59506
+    edgeID: 22
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -59506
+    edgeID: 23
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -59506
+      vertexID: 9
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 24
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 25
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 14
+    positionB:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 26
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 14
+    positionA:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -59506
+    edgeID: 27
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 9
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -59506
+    edgeID: 28
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 12
+    positionB:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+  - meshID: -59506
+    edgeID: 29
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 12
+    positionA:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+    vertexIDB:
+      meshID: -59506
+      vertexID: 9
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 30
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 16
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 31
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 16
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -59506
+    edgeID: 32
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 33
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -59506
+    edgeID: 34
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -59506
+    edgeID: 35
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 14
+    positionA:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 16
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 36
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+  - meshID: -59506
+    edgeID: 37
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+  - meshID: -59506
+    edgeID: 38
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 39
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 40
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+  - meshID: -59506
+    edgeID: 41
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+  - meshID: -59506
+    edgeID: 42
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 11
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDB:
+      meshID: -59506
+      vertexID: 16
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 43
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 44
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 1
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 12
+    positionB:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+  - meshID: -59506
+    edgeID: 45
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 14
+    positionB:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 46
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 16
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 47
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 14
+    positionA:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+  - meshID: -59506
+    edgeID: 48
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 17
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 8
+    positionB:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -59506
+    edgeID: 49
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 20
+    positionB:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+  - meshID: -59506
+    edgeID: 50
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 20
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 17
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 51
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 18
+    positionA:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    vertexIDB:
+      meshID: -59506
+      vertexID: 20
+    positionB:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+  - meshID: -59506
+    edgeID: 52
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+  - meshID: -59506
+    edgeID: 53
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 54
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 55
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 56
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 57
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 20
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -59506
+    edgeID: 58
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 2
+    positionA:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    vertexIDB:
+      meshID: -59506
+      vertexID: 17
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 59
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 18
+    positionA:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    vertexIDB:
+      meshID: -59506
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -59506
+    edgeID: 60
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 8
+    positionB:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -59506
+    edgeID: 61
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 21
+    positionB:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+  - meshID: -59506
+    edgeID: 62
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+  - meshID: -59506
+    edgeID: 63
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 64
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 65
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 66
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -59506
+    edgeID: 67
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+  - meshID: -59506
+    edgeID: 68
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -59506
+      vertexID: 29
+    positionB:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+  - meshID: -59506
+    edgeID: 69
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 29
+    positionA:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 70
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -59506
+    edgeID: 71
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 72
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -59506
+    edgeID: 73
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -59506
+    edgeID: 74
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 24
+    positionB:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+  - meshID: -59506
+    edgeID: 75
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 6
+    positionA:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDB:
+      meshID: -59506
+      vertexID: 25
+    positionB:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+  - meshID: -59506
+    edgeID: 76
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 77
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -59506
+    edgeID: 78
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 27
+    positionB:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+  - meshID: -59506
+    edgeID: 79
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -59506
+    edgeID: 80
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 29
+    positionA:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -59506
+    edgeID: 81
+    dirty: 0
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 30
+    positionB:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+  triangles:
+  - triangleID: 0
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 3
+    vertexIndexA: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -59506
+      vertexID: 27
+    vertexIndexC: 37
+    positionC:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    center:
+      x: 0.15789376
+      y: 1.0204587
+      z: -0.16839866
+  - triangleID: 1
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 0
+    vertexIndexA: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 30
+    vertexIndexC: 41
+    positionC:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    center:
+      x: -0.057529945
+      y: 0.67920583
+      z: 0.05102393
+  - triangleID: 2
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 25
+    vertexIndexC: 34
+    positionC:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+    center:
+      x: 0.15023082
+      y: 0.99435157
+      z: -0.15937178
+  - triangleID: 3
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -59506
+      vertexID: 24
+    vertexIndexC: 33
+    positionC:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    center:
+      x: 0.16866063
+      y: 0.9995491
+      z: -0.17710893
+  - triangleID: 4
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 24
+    vertexIndexB: 33
+    positionB:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16270344
+      y: 0.9910881
+      z: -0.1711006
+  - triangleID: 5
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 25
+    vertexIndexB: 34
+    positionB:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.15023082
+      y: 0.99435157
+      z: -0.1593718
+  - triangleID: 6
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 7
+    vertexIndexA: 7
+    positionA:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexB: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDC:
+      meshID: -59506
+      vertexID: 21
+    vertexIndexC: 27
+    positionC:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    center:
+      x: -0.1482975
+      y: 1.0105292
+      z: 0.10418537
+  - triangleID: 7
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexA: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -59506
+      vertexID: 18
+    vertexIndexC: 23
+    positionC:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    center:
+      x: -0.14728849
+      y: 0.9781354
+      z: 0.10605217
+  - triangleID: 8
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 7
+    vertexIndexA: 7
+    positionA:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+    vertexIDB:
+      meshID: -59506
+      vertexID: 21
+    vertexIndexB: 27
+    positionB:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDC:
+      meshID: -59506
+      vertexID: 17
+    vertexIndexC: 22
+    positionC:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    center:
+      x: -0.14829747
+      y: 1.0105292
+      z: 0.10418537
+  - triangleID: 9
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexB: 16
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDC:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.17557184
+      y: 0.53288466
+      z: -0.18407951
+  - triangleID: 10
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 18
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 14
+    vertexIndexC: 14
+    positionC:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    center:
+      x: 0.11727617
+      y: 0.36111477
+      z: -0.122949876
+  - triangleID: 11
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 19
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -59506
+      vertexID: 12
+    vertexIndexC: 12
+    positionC:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+    center:
+      x: 0.17594929
+      y: 0.5228614
+      z: -0.18446018
+  - triangleID: 12
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexB: 21
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 17
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.11727616
+      y: 0.351226
+      z: -0.122949876
+  - triangleID: 13
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 12
+    vertexIndexA: 12
+    positionA:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 17
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.11727617
+      y: 0.34919477
+      z: -0.12294989
+  - triangleID: 14
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexA: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 18
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17550175
+      y: 0.68702936
+      z: -0.18400879
+  - triangleID: 15
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexB: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 19
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17550175
+      y: 0.5347461
+      z: -0.18400879
+  - triangleID: 16
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 14
+    vertexIndexB: 14
+    positionB:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexC: 21
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    center:
+      x: 0.17594929
+      y: 0.5368127
+      z: -0.18446016
+  - triangleID: 17
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexA: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexB: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexC: 16
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.1115999
+      y: 0.49993983
+      z: -0.117224894
+  - triangleID: 18
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexA: 16
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexB: 36
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16431583
+      y: 0.8318122
+      z: -0.17272685
+  - triangleID: 19
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexA: 15
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexB: 16
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 9
+    vertexIndexC: 9
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.11734625
+      y: 0.34733334
+      z: -0.12302059
+  - triangleID: 20
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 11
+    vertexIndexB: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDC:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexC: 20
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    center:
+      x: 0.17594929
+      y: 0.5269239
+      z: -0.18446015
+  - triangleID: 21
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 12
+    vertexIndexA: 12
+    positionA:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 17
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -59506
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.17594929
+      y: 0.5228614
+      z: -0.18446018
+  - triangleID: 22
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 18
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 14
+    vertexIndexC: 14
+    positionC:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    center:
+      x: 0.17594929
+      y: 0.68706465
+      z: -0.18446016
+  - triangleID: 23
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexA: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 18
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 10
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.11682864
+      y: 0.36107945
+      z: -0.12249851
+  - triangleID: 24
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexB: 10
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 12
+    vertexIndexC: 12
+    positionC:
+      x: 0.17601939
+      y: 0.521
+      z: -0.18453091
+    center:
+      x: 0.11727617
+      y: 0.34919477
+      z: -0.12294989
+  - triangleID: 25
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexB: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 10
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.11682864
+      y: 0.36107945
+      z: -0.12249851
+  - triangleID: 26
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexA: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexB: 20
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.17594929
+      y: 0.5248927
+      z: -0.18446016
+  - triangleID: 27
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexA: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 11
+    vertexIndexB: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDC:
+      meshID: -59506
+      vertexID: 10
+    vertexIndexC: 17
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17594929
+      y: 0.5269239
+      z: -0.18446016
+  - triangleID: 28
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 16
+    vertexIndexA: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -59506
+      vertexID: 14
+    vertexIndexB: 14
+    positionB:
+      x: 0.17601939
+      y: 0.5567601
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 11
+    vertexIndexC: 11
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    center:
+      x: 0.17601937
+      y: 0.5369825
+      z: -0.18453085
+  - triangleID: 29
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 17
+    vertexIndexA: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexB: 8
+    positionB:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDC:
+      meshID: -59506
+      vertexID: 20
+    vertexIndexC: 26
+    positionC:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    center:
+      x: -0.13614334
+      y: 1.0099378
+      z: 0.093449324
+  - triangleID: 30
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexA: 8
+    positionA:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -59506
+      vertexID: 18
+    vertexIndexB: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    vertexIDC:
+      meshID: -59506
+      vertexID: 20
+    vertexIndexC: 26
+    positionC:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    center:
+      x: -0.13651149
+      y: 0.99977237
+      z: 0.09464285
+  - triangleID: 31
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexA: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexB: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexC: 25
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: -0.009261225
+      y: 0.669326
+      z: -0.00969245
+  - triangleID: 32
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexA: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexB: 39
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.043454707
+      y: 1.0011984
+      z: -0.065194406
+  - triangleID: 33
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexA: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexB: 25
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 7
+    vertexIndexC: 7
+    positionC:
+      x: -0.15827332
+      y: 1.0110146
+      z: 0.11299727
+    center:
+      x: -0.10551556
+      y: 0.6740098
+      z: 0.07533152
+  - triangleID: 34
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 17
+    vertexIndexA: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 20
+    vertexIndexB: 26
+    positionB:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDC:
+      meshID: -59506
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.14829746
+      y: 1.0105293
+      z: 0.10418537
+  - triangleID: 35
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 20
+    vertexIndexA: 26
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 18
+    vertexIndexB: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.116577856
+    vertexIDC:
+      meshID: -59506
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.14866559
+      y: 1.0003638
+      z: 0.105378896
+  - triangleID: 36
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 21
+    vertexIndexA: 27
+    positionA:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexB: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDC:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.13614337
+      y: 1.0099378
+      z: 0.09344933
+  - triangleID: 37
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 21
+    vertexIndexA: 27
+    positionA:
+      x: -0.12834582
+      y: 1.0095583
+      z: 0.08656157
+    vertexIDB:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexB: 8
+    positionB:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDC:
+      meshID: -59506
+      vertexID: 17
+    vertexIndexC: 22
+    positionC:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    center:
+      x: -0.13614336
+      y: 1.0099378
+      z: 0.09344933
+  - triangleID: 38
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexC: 38
+    positionC:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    center:
+      x: 0.15488563
+      y: 1.0045267
+      z: -0.16437046
+  - triangleID: 39
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 3
+    vertexIndexB: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexC: 29
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.11734625
+      y: 0.68066674
+      z: -0.12302059
+  - triangleID: 40
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexB: 29
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexC: 5
+    positionC:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    center:
+      x: 0.11734625
+      y: 0.6662833
+      z: -0.12302059
+  - triangleID: 41
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexC: 35
+    positionC:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    center:
+      x: 0.15835865
+      y: 0.99001795
+      z: -0.1667185
+  - triangleID: 42
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 0
+    vertexIndexB: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDC:
+      meshID: -59506
+      vertexID: 29
+    vertexIndexC: 40
+    positionC:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    center:
+      x: -0.0641974
+      y: 0.6911598
+      z: 0.056781754
+  - triangleID: 43
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 31
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.041446656
+      y: 0.9831683
+      z: 0.0116909295
+  - triangleID: 44
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexA: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 31
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.12181094
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.040645506
+      y: 1.0052906
+      z: 0.009093518
+  - triangleID: 45
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 32
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.16961466
+      y: 0.8433736
+      z: -0.17807116
+  - triangleID: 46
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexA: 16
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 32
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.16961466
+      y: 0.6910904
+      z: -0.17807119
+  - triangleID: 47
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 24
+    vertexIndexA: 33
+    positionA:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexC: 5
+    positionC:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    center:
+      x: 0.17461781
+      y: 0.9936266
+      z: -0.18311727
+  - triangleID: 48
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 24
+    vertexIndexA: 33
+    positionA:
+      x: 0.17181468
+      y: 0.9820299
+      z: -0.18029006
+    vertexIDB:
+      meshID: -59506
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16866063
+      y: 0.9851656
+      z: -0.17710893
+  - triangleID: 49
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 25
+    vertexIndexA: 34
+    positionA:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 6
+    vertexIndexC: 6
+    positionC:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    center:
+      x: 0.043955937
+      y: 0.9773616
+      z: -0.063606665
+  - triangleID: 50
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 25
+    vertexIndexA: 34
+    positionA:
+      x: 0.13439684
+      y: 0.9918202
+      z: -0.14510363
+    vertexIDB:
+      meshID: -59506
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.043955937
+      y: 0.9773616
+      z: -0.06360666
+  - triangleID: 51
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexA: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexC: 36
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.10564273
+      y: 0.6581456
+      z: -0.111216545
+  - triangleID: 52
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexB: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexC: 15
+    positionC:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    center:
+      x: 0.16431583
+      y: 0.8318122
+      z: -0.17272685
+  - triangleID: 53
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexA: 36
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.15835865
+      y: 0.99001795
+      z: -0.1667185
+  - triangleID: 54
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexA: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -59506
+      vertexID: 26
+    vertexIndexB: 36
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexC: 16
+    positionC:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    center:
+      x: 0.1115999
+      y: 0.49993983
+      z: -0.117224894
+  - triangleID: 55
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 27
+    vertexIndexA: 37
+    positionA:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    vertexIDB:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexC: 24
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: 0.046462845
+      y: 1.0171303
+      z: -0.06922261
+  - triangleID: 56
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexA: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexC: 39
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0.09621251
+      y: 0.66419345
+      z: -0.10286016
+  - triangleID: 57
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 22
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexB: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexC: 24
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: 0.049411893
+      y: 1.0096594
+      z: -0.07120274
+  - triangleID: 58
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexA: 39
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814784
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.14892845
+      y: 0.99606586
+      z: -0.1583621
+  - triangleID: 59
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexA: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -59506
+      vertexID: 28
+    vertexIndexB: 39
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -59506
+      vertexID: 19
+    vertexIndexC: 25
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: -0.009261225
+      y: 0.669326
+      z: -0.00969245
+  - triangleID: 60
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -59506
+      vertexID: 29
+    vertexIndexB: 40
+    positionB:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDC:
+      meshID: -59506
+      vertexID: 6
+    vertexIndexC: 6
+    positionC:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    center:
+      x: -0.059083212
+      y: 0.8323755
+      z: 0.040201295
+  - triangleID: 61
+    meshID: -59506
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -59506
+      vertexID: 30
+    vertexIndexA: 41
+    positionA:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    vertexIDB:
+      meshID: -59506
+      vertexID: 23
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -59506
+      vertexID: 15
+    vertexIndexC: 15
+    positionC:
+      x: 0.17601936
+      y: 0.521
+      z: -0.1845309
+    center:
+      x: 0.059816297
+      y: 0.6792057
+      z: -0.067329995
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12,10 +3805,4926 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   m_Name: Simple Quad
   m_EditorClassIdentifier: 
-  prefab: {fileID: 1356402200810471568, guid: 6c465bafba37c764296a13bf469161cb, type: 3}
+  prefab: {fileID: 6347728631298703878, guid: 6c465bafba37c764296a13bf469161cb, type: 3}
   originalPrefab: {fileID: 4416273925369365179, guid: 36a82f0c3df9c7e4382de4180d2cde77,
     type: 3}
   history: {fileID: 0}
-  meshes: []
+  submodels:
+  - {fileID: 3095516891663918318}
   modelController: {fileID: 0}
   instance: {fileID: 0}
+--- !u!114 &530045634336546185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0305887e4d9750d48a86a869a4bed743, type: 3}
+  m_Name: Quad
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000}
+  gameObject: {fileID: 0}
+  mesh: {fileID: 0}
+  nextVertexID: 4
+  nextEdgeID: 5
+  nextTriangleID: 2
+  vertices:
+  - vertexHandleData:
+      vertexID:
+        meshID: -49098
+        vertexID: 0
+      globalPosition:
+        x: -0.5000001
+        y: -0.5
+        z: -0.000000041284963
+      dirty: 0
+    addresses:
+    - meshID: -49098
+      vertexIndex: 0
+  - vertexHandleData:
+      vertexID:
+        meshID: -49098
+        vertexID: 1
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -49098
+      vertexIndex: 1
+  - vertexHandleData:
+      vertexID:
+        meshID: -49098
+        vertexID: 2
+      globalPosition:
+        x: -0.39329895
+        y: 0.48002934
+        z: -0.05581244
+      dirty: 0
+    addresses:
+    - meshID: -49098
+      vertexIndex: 2
+  - vertexHandleData:
+      vertexID:
+        meshID: -49098
+        vertexID: 3
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -49098
+      vertexIndex: 3
+  edges:
+  - meshID: -49098
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -49098
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -49098
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  - meshID: -49098
+    edgeID: 1
+    dirty: 0
+    vertexIDA:
+      meshID: -49098
+      vertexID: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -49098
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -49098
+    edgeID: 2
+    dirty: 0
+    vertexIDA:
+      meshID: -49098
+      vertexID: 2
+    positionA:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    vertexIDB:
+      meshID: -49098
+      vertexID: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -49098
+    edgeID: 3
+    dirty: 0
+    vertexIDA:
+      meshID: -49098
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -49098
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -49098
+    edgeID: 4
+    dirty: 0
+    vertexIDA:
+      meshID: -49098
+      vertexID: 1
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -49098
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  triangles:
+  - triangleID: 0
+    meshID: -49098
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -49098
+      vertexID: 3
+    vertexIndexA: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -49098
+      vertexID: 0
+    vertexIndexB: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDC:
+      meshID: -49098
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.05275776
+      y: 0.8510049
+      z: 0.032999087
+  - triangleID: 1
+    meshID: -49098
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -49098
+      vertexID: 0
+    vertexIndexA: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -49098
+      vertexID: 3
+    vertexIndexB: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -49098
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.058673125
+      y: 0.6876667
+      z: -0.06617696
+--- !u!114 &553082756747406551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0305887e4d9750d48a86a869a4bed743, type: 3}
+  m_Name: Quad
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000}
+  gameObject: {fileID: 0}
+  mesh: {fileID: 0}
+  nextVertexID: 4
+  nextEdgeID: 5
+  nextTriangleID: 2
+  vertices:
+  - vertexHandleData:
+      vertexID:
+        meshID: -23558
+        vertexID: 0
+      globalPosition:
+        x: -0.5000001
+        y: -0.5
+        z: -0.000000041284963
+      dirty: 0
+    addresses:
+    - meshID: -23558
+      vertexIndex: 0
+  - vertexHandleData:
+      vertexID:
+        meshID: -23558
+        vertexID: 1
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -23558
+      vertexIndex: 1
+  - vertexHandleData:
+      vertexID:
+        meshID: -23558
+        vertexID: 2
+      globalPosition:
+        x: -0.39329895
+        y: 0.48002934
+        z: -0.05581244
+      dirty: 0
+    addresses:
+    - meshID: -23558
+      vertexIndex: 2
+  - vertexHandleData:
+      vertexID:
+        meshID: -23558
+        vertexID: 3
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -23558
+      vertexIndex: 3
+  edges:
+  - meshID: -23558
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -23558
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -23558
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  - meshID: -23558
+    edgeID: 1
+    dirty: 0
+    vertexIDA:
+      meshID: -23558
+      vertexID: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -23558
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -23558
+    edgeID: 2
+    dirty: 0
+    vertexIDA:
+      meshID: -23558
+      vertexID: 2
+    positionA:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    vertexIDB:
+      meshID: -23558
+      vertexID: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -23558
+    edgeID: 3
+    dirty: 0
+    vertexIDA:
+      meshID: -23558
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -23558
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -23558
+    edgeID: 4
+    dirty: 0
+    vertexIDA:
+      meshID: -23558
+      vertexID: 1
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -23558
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  triangles:
+  - triangleID: 0
+    meshID: -23558
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -23558
+      vertexID: 3
+    vertexIndexA: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -23558
+      vertexID: 0
+    vertexIndexB: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDC:
+      meshID: -23558
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.05275776
+      y: 0.8510049
+      z: 0.032999087
+  - triangleID: 1
+    meshID: -23558
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -23558
+      vertexID: 0
+    vertexIndexA: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -23558
+      vertexID: 3
+    vertexIndexB: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -23558
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.058673125
+      y: 0.6876667
+      z: -0.06617696
+--- !u!114 &3095516891663918318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0305887e4d9750d48a86a869a4bed743, type: 3}
+  m_Name: Quad
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000}
+  gameObject: {fileID: 6347728631298703878, guid: 6c465bafba37c764296a13bf469161cb,
+    type: 3}
+  mesh: {fileID: 4300000, guid: f9c522c4c54a8a648ac0203de6776c7d, type: 2}
+  nextVertexID: 4
+  nextEdgeID: 5
+  nextTriangleID: 2
+  vertices:
+  - vertexHandleData:
+      vertexID:
+        meshID: -1530180
+        vertexID: 0
+      globalPosition:
+        x: -0.5
+        y: -0.5
+        z: -3.0616168e-17
+      dirty: 1
+    addresses:
+    - meshID: -1530180
+      vertexIndex: 0
+  - vertexHandleData:
+      vertexID:
+        meshID: -1530180
+        vertexID: 1
+      globalPosition:
+        x: 0.5
+        y: -0.5
+        z: -3.0616168e-17
+      dirty: 1
+    addresses:
+    - meshID: -1530180
+      vertexIndex: 1
+  - vertexHandleData:
+      vertexID:
+        meshID: -1530180
+        vertexID: 2
+      globalPosition:
+        x: -0.5
+        y: 0.5
+        z: 3.0616168e-17
+      dirty: 1
+    addresses:
+    - meshID: -1530180
+      vertexIndex: 2
+  - vertexHandleData:
+      vertexID:
+        meshID: -1530180
+        vertexID: 3
+      globalPosition:
+        x: 0.5
+        y: 0.5
+        z: 3.0616168e-17
+      dirty: 1
+    addresses:
+    - meshID: -1530180
+      vertexIndex: 3
+  edges:
+  - meshID: -1530180
+    edgeID: 0
+    dirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 0
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 3
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -1530180
+    edgeID: 1
+    dirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 3
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 1
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -1530180
+    edgeID: 2
+    dirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 1
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 0
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -1530180
+    edgeID: 3
+    dirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 0
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 2
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  - meshID: -1530180
+    edgeID: 4
+    dirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 2
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 3
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+  triangles:
+  - triangleID: 0
+    meshID: -1530180
+    positionsDirty: 1
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 0
+    vertexIndexA: 0
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 3
+    vertexIndexB: 3
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -1530180
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0
+      y: 0
+      z: 0
+  - triangleID: 1
+    meshID: -1530180
+    positionsDirty: 1
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -1530180
+      vertexID: 3
+    vertexIndexA: 3
+    positionA:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDB:
+      meshID: -1530180
+      vertexID: 0
+    vertexIndexB: 0
+    positionB:
+      x: 0
+      y: 0
+      z: 0
+    vertexIDC:
+      meshID: -1530180
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: 0
+      y: 0
+      z: 0
+    center:
+      x: 0
+      y: 0
+      z: 0
+--- !u!114 &5964884886947012686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0305887e4d9750d48a86a869a4bed743, type: 3}
+  m_Name: Quad
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000}
+  gameObject: {fileID: 0}
+  mesh: {fileID: 0}
+  nextVertexID: 42
+  nextEdgeID: 43
+  nextTriangleID: 62
+  vertices:
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 0
+      globalPosition:
+        x: -0.5000001
+        y: -0.5
+        z: -0.000000041284963
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 0
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 1
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 1
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 2
+      globalPosition:
+        x: -0.39329895
+        y: 0.48002934
+        z: -0.05581244
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 2
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 3
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000044089106
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 3
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 4
+      globalPosition:
+        x: 0.44923425
+        y: 0.44923437
+        z: 0.00000008238696
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 4
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 5
+      globalPosition:
+        x: 0.5000001
+        y: 0.4136994
+        z: 0.00000006507224
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 5
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 6
+      globalPosition:
+        x: -0.40775043
+        y: 0.3472947
+        z: -0.048253372
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 6
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 7
+      globalPosition:
+        x: -0.393299
+        y: 0.4800291
+        z: -0.05581248
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 7
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 8
+      globalPosition:
+        x: -0.29621086
+        y: 0.47648048
+        z: -0.049380932
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 8
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 9
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.000000043908916
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 9
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 10
+      globalPosition:
+        x: 0.4994028
+        y: -0.48883152
+        z: 0.00000014548226
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 10
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 11
+      globalPosition:
+        x: 0.50000006
+        y: -0.48781264
+        z: 0.00000010703852
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 11
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 12
+      globalPosition:
+        x: 0.5000002
+        y: -0.5
+        z: 0.000000023105969
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 12
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 13
+      globalPosition:
+        x: 0.4961864
+        y: -0.42869198
+        z: 0.000000050090673
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 13
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 14
+      globalPosition:
+        x: 0.5000001
+        y: -0.4284799
+        z: 0.00000008605538
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 14
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 15
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.0000000017624515
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 15
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 16
+      globalPosition:
+        x: 0.5000001
+        y: -0.5
+        z: 0.0000000017624515
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 16
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 17
+      globalPosition:
+        x: 0.4994028
+        y: -0.48883152
+        z: 0.00000014548226
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 17
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 18
+      globalPosition:
+        x: 0.4994028
+        y: -0.48883152
+        z: 0.00000014548226
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 18
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 19
+      globalPosition:
+        x: 0.4994028
+        y: -0.48883152
+        z: 0.00000014548226
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 19
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 20
+      globalPosition:
+        x: 0.5000001
+        y: -0.48781264
+        z: 0.00000006507224
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 20
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 21
+      globalPosition:
+        x: 0.5000001
+        y: -0.48781264
+        z: 0.00000006507224
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 21
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 22
+      globalPosition:
+        x: -0.393299
+        y: 0.48002958
+        z: -0.05581246
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 22
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 23
+      globalPosition:
+        x: -0.3999395
+        y: 0.41903698
+        z: -0.052339006
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 23
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 24
+      globalPosition:
+        x: -0.3932991
+        y: 0.48002934
+        z: -0.055812545
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 24
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 25
+      globalPosition:
+        x: -0.3932991
+        y: 0.48002934
+        z: -0.055812545
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 25
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 26
+      globalPosition:
+        x: -0.3136112
+        y: 0.47711658
+        z: -0.050533567
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 26
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 27
+      globalPosition:
+        x: -0.31361124
+        y: 0.47711658
+        z: -0.05053359
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 27
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 28
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000022925779
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 28
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 29
+      globalPosition:
+        x: 0.5000001
+        y: 0.50000024
+        z: 0.000000022925779
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 29
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 30
+      globalPosition:
+        x: 0.44923422
+        y: 0.44923437
+        z: 0.000000019077167
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 30
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 31
+      globalPosition:
+        x: 0.44923422
+        y: 0.44923437
+        z: 0.000000019077167
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 31
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 32
+      globalPosition:
+        x: 0.44923422
+        y: 0.44923437
+        z: 0.000000019077167
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 32
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 33
+      globalPosition:
+        x: 0.48805624
+        y: 0.42205977
+        z: 0.000000083419465
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 33
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 34
+      globalPosition:
+        x: 0.38539273
+        y: 0.44164038
+        z: -0.0035945692
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 34
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 35
+      globalPosition:
+        x: 0.45103094
+        y: 0.41563892
+        z: 0.00000009305363
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 35
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 36
+      globalPosition:
+        x: 0.45103094
+        y: 0.41563892
+        z: 0.00000009305363
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 36
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 37
+      globalPosition:
+        x: 0.35469392
+        y: 0.4967518
+        z: -0.009078494
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 37
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 38
+      globalPosition:
+        x: 0.37558895
+        y: 0.45192623
+        z: -0.004878373
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 38
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 39
+      globalPosition:
+        x: 0.37558895
+        y: 0.45192623
+        z: -0.004878373
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 39
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 40
+      globalPosition:
+        x: -0.49219114
+        y: -0.42827582
+        z: -0.004084735
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 40
+  - vertexHandleData:
+      vertexID:
+        meshID: -52672
+        vertexID: 41
+      globalPosition:
+        x: -0.43949214
+        y: -0.49999988
+        z: -0.00000017570838
+      dirty: 0
+    addresses:
+    - meshID: -52672
+      vertexIndex: 41
+  edges:
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 1
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -52672
+      vertexID: 40
+    positionB:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+  - meshID: -52672
+    edgeID: 2
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 2
+    positionA:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    vertexIDB:
+      meshID: -52672
+      vertexID: 22
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 3
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 29
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 4
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 1
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 12
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+  - meshID: -52672
+    edgeID: 5
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 31
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 32
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 6
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 14
+    positionB:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 5
+    positionA:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 33
+    positionB:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+  - meshID: -52672
+    edgeID: 7
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 6
+    positionA:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDB:
+      meshID: -52672
+      vertexID: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 6
+    positionA:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDB:
+      meshID: -52672
+      vertexID: 34
+    positionB:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+  - meshID: -52672
+    edgeID: 8
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 7
+    positionA:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+    vertexIDB:
+      meshID: -52672
+      vertexID: 24
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 7
+    positionA:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 9
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 8
+    positionA:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -52672
+      vertexID: 26
+    positionB:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 8
+    positionA:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 8
+    positionA:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -52672
+      vertexID: 27
+    positionB:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+  - meshID: -52672
+    edgeID: 10
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 9
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 15
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 9
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 16
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 11
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 17
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 18
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 19
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 12
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 11
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDB:
+      meshID: -52672
+      vertexID: 20
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 11
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDB:
+      meshID: -52672
+      vertexID: 21
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 13
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 12
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -52672
+      vertexID: 9
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 12
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 14
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -52672
+      vertexID: 9
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 15
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 14
+    positionA:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    vertexIDB:
+      meshID: -52672
+      vertexID: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 14
+    positionA:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 16
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 15
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 41
+    positionB:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 15
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+  - meshID: -52672
+    edgeID: 17
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 16
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 36
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 16
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 16
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 15
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 18
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 12
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+  - meshID: -52672
+    edgeID: 19
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 18
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 18
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 14
+    positionB:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 18
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -52672
+    edgeID: 20
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 9
+    positionB:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 12
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -52672
+    edgeID: 21
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 20
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 1
+    positionB:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 20
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 17
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 22
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 17
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 14
+    positionB:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+  - meshID: -52672
+    edgeID: 23
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 7
+    positionB:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -52672
+    edgeID: 24
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 23
+    positionA:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+    vertexIDB:
+      meshID: -52672
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 23
+    positionA:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -52672
+    edgeID: 25
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 37
+    positionB:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+  - meshID: -52672
+    edgeID: 26
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 39
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 24
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 27
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 26
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 2
+    positionB:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 26
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 22
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 26
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+  - meshID: -52672
+    edgeID: 28
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 27
+    positionA:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 7
+    positionB:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 27
+    positionA:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 27
+    positionA:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 22
+    positionB:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 29
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 24
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 30
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 29
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 29
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 31
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 15
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -52672
+    edgeID: 32
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 31
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 31
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 31
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 33
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 32
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 32
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 32
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 16
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 34
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 33
+    positionA:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 33
+    positionA:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 33
+    positionA:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDB:
+      meshID: -52672
+      vertexID: 32
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 35
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 34
+    positionA:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 34
+    positionA:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 34
+    positionA:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDB:
+      meshID: -52672
+      vertexID: 31
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 36
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 16
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 37
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 36
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 36
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 32
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 36
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+  - meshID: -52672
+    edgeID: 38
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 37
+    positionA:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    vertexIDB:
+      meshID: -52672
+      vertexID: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 37
+    positionA:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 39
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+  - meshID: -52672
+    edgeID: 40
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 39
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 39
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 31
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 39
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+  - meshID: -52672
+    edgeID: 41
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 40
+    positionA:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 40
+    positionA:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  - meshID: -52672
+    edgeID: 42
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 41
+    positionA:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    vertexIDB:
+      meshID: -52672
+      vertexID: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+  - meshID: -52672
+    edgeID: 0
+    dirty: 0
+    vertexIDA:
+      meshID: -52672
+      vertexID: 41
+    positionA:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+  triangles:
+  - triangleID: 0
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 3
+    vertexIndexA: 3
+    positionA:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 37
+    vertexIndexC: 37
+    positionC:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    center:
+      x: 0.15789376
+      y: 1.0204587
+      z: -0.16839866
+  - triangleID: 1
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 0
+    vertexIndexA: 0
+    positionA:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 41
+    vertexIndexC: 41
+    positionC:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    center:
+      x: -0.057529945
+      y: 0.67920583
+      z: 0.05102393
+  - triangleID: 2
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 34
+    vertexIndexC: 34
+    positionC:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    center:
+      x: 0.15023081
+      y: 0.99435157
+      z: -0.15937178
+  - triangleID: 3
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 33
+    vertexIndexC: 33
+    positionC:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    center:
+      x: 0.16866063
+      y: 0.9995491
+      z: -0.17710893
+  - triangleID: 4
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 33
+    vertexIndexB: 33
+    positionB:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDC:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16270344
+      y: 0.9910881
+      z: -0.17110057
+  - triangleID: 5
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexA: 4
+    positionA:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDB:
+      meshID: -52672
+      vertexID: 34
+    vertexIndexB: 34
+    positionB:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDC:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.15023082
+      y: 0.99435157
+      z: -0.15937178
+  - triangleID: 6
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 7
+    vertexIndexA: 7
+    positionA:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexB: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDC:
+      meshID: -52672
+      vertexID: 27
+    vertexIndexC: 27
+    positionC:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    center:
+      x: -0.14829749
+      y: 1.0105292
+      z: 0.104185365
+  - triangleID: 7
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexA: 8
+    positionA:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -52672
+      vertexID: 23
+    vertexIndexC: 23
+    positionC:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+    center:
+      x: -0.14728849
+      y: 0.9781354
+      z: 0.10605216
+  - triangleID: 8
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 7
+    vertexIndexA: 7
+    positionA:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+    vertexIDB:
+      meshID: -52672
+      vertexID: 27
+    vertexIndexB: 27
+    positionB:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDC:
+      meshID: -52672
+      vertexID: 22
+    vertexIndexC: 22
+    positionC:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    center:
+      x: -0.14829747
+      y: 1.0105292
+      z: 0.104185365
+  - triangleID: 9
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexB: 16
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.17557181
+      y: 0.53288466
+      z: -0.18407951
+  - triangleID: 10
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 18
+    vertexIndexB: 18
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 14
+    vertexIndexC: 14
+    positionC:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    center:
+      x: 0.1758792
+      y: 0.53664285
+      z: -0.18438946
+  - triangleID: 11
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 19
+    vertexIndexB: 19
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 12
+    vertexIndexC: 12
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    center:
+      x: 0.17594928
+      y: 0.5228614
+      z: -0.18446018
+  - triangleID: 12
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 21
+    vertexIndexB: 21
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexC: 17
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.1758792
+      y: 0.5267541
+      z: -0.18438947
+  - triangleID: 13
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 12
+    vertexIndexA: 12
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexB: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexC: 17
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.1758792
+      y: 0.5247229
+      z: -0.18438947
+  - triangleID: 14
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexA: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 18
+    vertexIndexC: 18
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17550175
+      y: 0.68702936
+      z: -0.18400879
+  - triangleID: 15
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 9
+    vertexIndexA: 9
+    positionA:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexB: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDC:
+      meshID: -52672
+      vertexID: 19
+    vertexIndexC: 19
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17550175
+      y: 0.5347461
+      z: -0.18400879
+  - triangleID: 16
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexA: 10
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 14
+    vertexIndexB: 14
+    positionB:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    vertexIDC:
+      meshID: -52672
+      vertexID: 21
+    vertexIndexC: 21
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    center:
+      x: 0.17594929
+      y: 0.5368127
+      z: -0.18446016
+  - triangleID: 17
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 15
+    vertexIndexA: 15
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 35
+    vertexIndexB: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexC: 16
+    positionC:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.170273
+      y: 0.6736066
+      z: -0.17873518
+  - triangleID: 18
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexA: 16
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 36
+    vertexIndexB: 36
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16431582
+      y: 0.8318122
+      z: -0.17272685
+  - triangleID: 19
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 15
+    vertexIndexA: 15
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexB: 16
+    positionB:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 9
+    vertexIndexC: 9
+    positionC:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+    center:
+      x: 0.17601936
+      y: 0.521
+      z: -0.18453087
+  - triangleID: 20
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexA: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 11
+    vertexIndexB: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDC:
+      meshID: -52672
+      vertexID: 20
+    vertexIndexC: 20
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    center:
+      x: 0.17594929
+      y: 0.5269239
+      z: -0.18446015
+  - triangleID: 21
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 12
+    vertexIndexA: 12
+    positionA:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    vertexIDB:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexB: 17
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.17594929
+      y: 0.5228614
+      z: -0.18446016
+  - triangleID: 22
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 18
+    vertexIndexA: 18
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 14
+    vertexIndexC: 14
+    positionC:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    center:
+      x: 0.17594929
+      y: 0.68706465
+      z: -0.18446016
+  - triangleID: 23
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexA: 13
+    positionA:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDB:
+      meshID: -52672
+      vertexID: 18
+    vertexIndexB: 18
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexC: 10
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17543168
+      y: 0.53660756
+      z: -0.1839381
+  - triangleID: 24
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 19
+    vertexIndexA: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexB: 10
+    positionB:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDC:
+      meshID: -52672
+      vertexID: 12
+    vertexIndexC: 12
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.1845309
+    center:
+      x: 0.1758792
+      y: 0.5247229
+      z: -0.18438947
+  - triangleID: 25
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 19
+    vertexIndexA: 19
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexB: 13
+    positionB:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    vertexIDC:
+      meshID: -52672
+      vertexID: 10
+    vertexIndexC: 10
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17543168
+      y: 0.53660756
+      z: -0.1839381
+  - triangleID: 26
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexA: 17
+    positionA:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    vertexIDB:
+      meshID: -52672
+      vertexID: 20
+    vertexIndexB: 20
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 1
+    vertexIndexC: 1
+    positionC:
+      x: 0.17601937
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.17594929
+      y: 0.5248927
+      z: -0.18446016
+  - triangleID: 27
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 21
+    vertexIndexA: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 11
+    vertexIndexB: 11
+    positionB:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    vertexIDC:
+      meshID: -52672
+      vertexID: 17
+    vertexIndexC: 17
+    positionC:
+      x: 0.17580912
+      y: 0.52658427
+      z: -0.18431875
+    center:
+      x: 0.17594929
+      y: 0.5269239
+      z: -0.18446016
+  - triangleID: 28
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 21
+    vertexIndexA: 21
+    positionA:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453087
+    vertexIDB:
+      meshID: -52672
+      vertexID: 14
+    vertexIndexB: 14
+    positionB:
+      x: 0.17601937
+      y: 0.5567601
+      z: -0.18453085
+    vertexIDC:
+      meshID: -52672
+      vertexID: 11
+    vertexIndexC: 11
+    positionC:
+      x: 0.17601937
+      y: 0.5270937
+      z: -0.18453084
+    center:
+      x: 0.17601937
+      y: 0.5369825
+      z: -0.18453085
+  - triangleID: 29
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 22
+    vertexIndexA: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexB: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDC:
+      meshID: -52672
+      vertexID: 26
+    vertexIndexC: 26
+    positionC:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    center:
+      x: -0.13614334
+      y: 1.0099378
+      z: 0.093449324
+  - triangleID: 30
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexA: 8
+    positionA:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDB:
+      meshID: -52672
+      vertexID: 23
+    vertexIndexB: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+    vertexIDC:
+      meshID: -52672
+      vertexID: 26
+    vertexIndexC: 26
+    positionC:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    center:
+      x: -0.13651149
+      y: 0.99977237
+      z: 0.09464285
+  - triangleID: 31
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 24
+    vertexIndexA: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 38
+    vertexIndexB: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexC: 25
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: -0.062019017
+      y: 1.0063308
+      z: 0.02797331
+  - triangleID: 32
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexA: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 39
+    vertexIndexB: 39
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.043454707
+      y: 1.0011984
+      z: -0.065194406
+  - triangleID: 33
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 24
+    vertexIndexA: 24
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexB: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDC:
+      meshID: -52672
+      vertexID: 7
+    vertexIndexC: 7
+    positionC:
+      x: -0.15827331
+      y: 1.0110146
+      z: 0.11299726
+    center:
+      x: -0.15827335
+      y: 1.0110146
+      z: 0.11299727
+  - triangleID: 34
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 22
+    vertexIndexA: 22
+    positionA:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 26
+    vertexIndexB: 26
+    positionB:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDC:
+      meshID: -52672
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.14829746
+      y: 1.0105293
+      z: 0.104185365
+  - triangleID: 35
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 26
+    vertexIndexA: 26
+    positionA:
+      x: -0.12834579
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 23
+    vertexIndexB: 23
+    positionB:
+      x: -0.15937772
+      y: 0.9805185
+      z: 0.11657785
+    vertexIDC:
+      meshID: -52672
+      vertexID: 2
+    vertexIndexC: 2
+    positionC:
+      x: -0.15827328
+      y: 1.0110147
+      z: 0.11299726
+    center:
+      x: -0.14866559
+      y: 1.0003638
+      z: 0.10537889
+  - triangleID: 36
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 27
+    vertexIndexA: 27
+    positionA:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexB: 25
+    positionB:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDC:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.13614337
+      y: 1.0099378
+      z: 0.093449324
+  - triangleID: 37
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 27
+    vertexIndexA: 27
+    positionA:
+      x: -0.1283458
+      y: 1.0095583
+      z: 0.08656156
+    vertexIDB:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexB: 8
+    positionB:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    vertexIDC:
+      meshID: -52672
+      vertexID: 22
+    vertexIndexC: 22
+    positionC:
+      x: -0.15827331
+      y: 1.0110148
+      z: 0.11299728
+    center:
+      x: -0.13614334
+      y: 1.0099378
+      z: 0.093449324
+  - triangleID: 38
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 38
+    vertexIndexC: 38
+    positionC:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    center:
+      x: 0.15488563
+      y: 1.0045267
+      z: -0.16437046
+  - triangleID: 39
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 3
+    vertexIndexB: 3
+    positionB:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 29
+    vertexIndexC: 29
+    positionC:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    center:
+      x: 0.17601937
+      y: 1.0210001
+      z: -0.1845309
+  - triangleID: 40
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 29
+    vertexIndexB: 29
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexC: 5
+    positionC:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    center:
+      x: 0.17601936
+      y: 1.0066167
+      z: -0.18453087
+  - triangleID: 41
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 35
+    vertexIndexC: 35
+    positionC:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    center:
+      x: 0.15835865
+      y: 0.99001795
+      z: -0.16671848
+  - triangleID: 42
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 0
+    vertexIndexB: 0
+    positionB:
+      x: -0.17601937
+      y: 0.521
+      z: 0.17053089
+    vertexIDC:
+      meshID: -52672
+      vertexID: 40
+    vertexIndexC: 40
+    positionC:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    center:
+      x: -0.0641974
+      y: 0.6911598
+      z: 0.056781754
+  - triangleID: 43
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexA: 31
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.041446652
+      y: 0.9831683
+      z: 0.0116909295
+  - triangleID: 44
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexA: 25
+    positionA:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    vertexIDB:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexB: 31
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 8
+    vertexIndexC: 8
+    positionC:
+      x: -0.121810935
+      y: 1.0092403
+      z: 0.080789134
+    center:
+      x: -0.040645503
+      y: 1.0052906
+      z: 0.009093518
+  - triangleID: 45
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexA: 32
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.16961466
+      y: 0.8433736
+      z: -0.17807116
+  - triangleID: 46
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexA: 16
+    positionA:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexB: 32
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 13
+    vertexIndexC: 13
+    positionC:
+      x: 0.17467679
+      y: 0.55665404
+      z: -0.18317677
+    center:
+      x: 0.16961463
+      y: 0.6910904
+      z: -0.17807116
+  - triangleID: 47
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 33
+    vertexIndexA: 33
+    positionA:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexC: 5
+    positionC:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    center:
+      x: 0.17461781
+      y: 0.9936266
+      z: -0.18311727
+  - triangleID: 48
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 33
+    vertexIndexA: 33
+    positionA:
+      x: 0.17181467
+      y: 0.9820299
+      z: -0.18029004
+    vertexIDB:
+      meshID: -52672
+      vertexID: 5
+    vertexIndexB: 5
+    positionB:
+      x: 0.17601937
+      y: 0.9778497
+      z: -0.18453087
+    vertexIDC:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.16866063
+      y: 0.9851656
+      z: -0.17710893
+  - triangleID: 49
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 34
+    vertexIndexA: 34
+    positionA:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 6
+    vertexIndexC: 6
+    positionC:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    center:
+      x: 0.043955926
+      y: 0.9773616
+      z: -0.06360666
+  - triangleID: 50
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 34
+    vertexIndexA: 34
+    positionA:
+      x: 0.13439682
+      y: 0.9918202
+      z: -0.14510362
+    vertexIDB:
+      meshID: -52672
+      vertexID: 6
+    vertexIndexB: 6
+    positionB:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    vertexIDC:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.043955933
+      y: 0.9773616
+      z: -0.06360666
+  - triangleID: 51
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 35
+    vertexIndexA: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 36
+    vertexIndexC: 36
+    positionC:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    center:
+      x: 0.1585695
+      y: 0.9844187
+      z: -0.16693114
+  - triangleID: 52
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 35
+    vertexIndexB: 35
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -52672
+      vertexID: 15
+    vertexIndexC: 15
+    positionC:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.16431583
+      y: 0.8318122
+      z: -0.17272682
+  - triangleID: 53
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 36
+    vertexIndexA: 36
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 32
+    vertexIndexC: 32
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.15835865
+      y: 0.99001795
+      z: -0.1667185
+  - triangleID: 54
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 35
+    vertexIndexA: 35
+    positionA:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDB:
+      meshID: -52672
+      vertexID: 36
+    vertexIndexB: 36
+    positionB:
+      x: 0.15878034
+      y: 0.9788195
+      z: -0.16714378
+    vertexIDC:
+      meshID: -52672
+      vertexID: 16
+    vertexIndexC: 16
+    positionC:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.16452667
+      y: 0.82621306
+      z: -0.17293948
+  - triangleID: 55
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 37
+    vertexIndexA: 37
+    positionA:
+      x: 0.12164253
+      y: 1.0193759
+      z: -0.1361342
+    vertexIDB:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexB: 28
+    positionB:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDC:
+      meshID: -52672
+      vertexID: 24
+    vertexIndexC: 24
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: 0.046462845
+      y: 1.0171303
+      z: -0.06922261
+  - triangleID: 56
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 38
+    vertexIndexA: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 39
+    vertexIndexC: 39
+    positionC:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    center:
+      x: 0.13970907
+      y: 0.9965145
+      z: -0.15021837
+  - triangleID: 57
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 28
+    vertexIndexA: 28
+    positionA:
+      x: 0.17601936
+      y: 1.0210001
+      z: -0.18453088
+    vertexIDB:
+      meshID: -52672
+      vertexID: 38
+    vertexIndexB: 38
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -52672
+      vertexID: 24
+    vertexIndexC: 24
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: 0.049411893
+      y: 1.0096594
+      z: -0.07120274
+  - triangleID: 58
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 39
+    vertexIndexA: 39
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 4
+    vertexIndexB: 4
+    positionB:
+      x: 0.15814783
+      y: 0.9956172
+      z: -0.16650584
+    vertexIDC:
+      meshID: -52672
+      vertexID: 31
+    vertexIndexC: 31
+    positionC:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    center:
+      x: 0.14892845
+      y: 0.99606586
+      z: -0.1583621
+  - triangleID: 59
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 38
+    vertexIndexA: 38
+    positionA:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDB:
+      meshID: -52672
+      vertexID: 39
+    vertexIndexB: 39
+    positionB:
+      x: 0.13048969
+      y: 0.99696314
+      z: -0.14207463
+    vertexIDC:
+      meshID: -52672
+      vertexID: 25
+    vertexIndexC: 25
+    positionC:
+      x: -0.15827337
+      y: 1.0110147
+      z: 0.11299728
+    center:
+      x: 0.03423534
+      y: 1.001647
+      z: -0.05705066
+  - triangleID: 60
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexA: 30
+    positionA:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDB:
+      meshID: -52672
+      vertexID: 40
+    vertexIndexB: 40
+    positionB:
+      x: -0.17472062
+      y: 0.5568621
+      z: 0.16632023
+    vertexIDC:
+      meshID: -52672
+      vertexID: 6
+    vertexIndexC: 6
+    positionC:
+      x: -0.16067682
+      y: 0.9446474
+      z: 0.12078951
+    center:
+      x: -0.059083212
+      y: 0.8323755
+      z: 0.040201295
+  - triangleID: 61
+    meshID: -52672
+    positionsDirty: 0
+    indicesDirty: 1
+    vertexIDA:
+      meshID: -52672
+      vertexID: 41
+    vertexIndexA: 41
+    positionA:
+      x: -0.15471826
+      y: 0.5210001
+      z: 0.14904676
+    vertexIDB:
+      meshID: -52672
+      vertexID: 30
+    vertexIndexB: 30
+    positionB:
+      x: 0.1581478
+      y: 0.9956172
+      z: -0.16650586
+    vertexIDC:
+      meshID: -52672
+      vertexID: 15
+    vertexIndexC: 15
+    positionC:
+      x: 0.17601934
+      y: 0.521
+      z: -0.18453088
+    center:
+      x: 0.05981629
+      y: 0.6792057
+      z: -0.067329995

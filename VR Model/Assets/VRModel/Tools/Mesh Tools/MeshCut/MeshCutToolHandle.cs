@@ -23,43 +23,11 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-		public Entity physicsEntity;
-
-		private int _rigidBodyIndex = -1;
-		public int rigidbodyIndex
-		{
-			get
-			{
-				if (_rigidBodyIndex == -1)
-				{
-					_rigidBodyIndex = World.Active.GetExistingSystem<BuildPhysicsWorld>().PhysicsWorld.GetRigidBodyIndex(physicsEntity);
-				}
-				return _rigidBodyIndex;
-			}
-		}
-		public Entity physicsEntityPrefab; // The converted entity, but with the prefab component still on it (used to prevent converting the prefabGameObject again)
-		public Transform physicsEntityTransform;
+		protected int rigidbodyIndex => handleShape.rigidbodyIndex;
 
 		private static Mesh previewMesh;
 		private static Material previewMaterial;
 		private List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
-
-		protected override void OnEnable()
-		{
-			base.OnEnable();
-
-			LoadPhysicsEntity();
-		}
-
-		protected override void OnDisable()
-		{
-			base.OnDisable();
-			if (physicsEntity != Entity.Null)
-			{
-				manager.DestroyEntity(physicsEntity);
-				physicsEntity = Entity.Null;
-			}
-		}
 
 		#region Action
 		protected AdditiveAction currentAction;
@@ -96,7 +64,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void Update()
 		{
-			UpdatePhysicsEntity();
 			edgecastHits = MeshCutTool.GetCutPoints(rigidbodyIndex);
 			DrawPreview(edgecastHits);
 		}
@@ -139,47 +106,5 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			return result;
 		}
-
-		#region Physics Entity
-		protected void LoadPhysicsEntity()
-		{
-			if (physicsEntity == Entity.Null)
-			{
-				if (physicsEntityPrefab == Entity.Null)
-				{
-					physicsEntityPrefab = GameObjectConversionUtility.ConvertGameObjectHierarchy(meshCutTool.physicsEntityPrefabObject, World.Active);
-					if (!manager.HasComponent<NonUniformScale>(physicsEntityPrefab))
-					{
-						manager.AddComponent<NonUniformScale>(physicsEntityPrefab);
-					}
-				}
-				physicsEntity = manager.Instantiate(physicsEntityPrefab);
-				manager.SetName(physicsEntity, $"Mesh Cut Physics Handle {rigidbodyIndex}");
-			}
-		}
-
-		protected void UpdatePhysicsEntity()
-		{
-			if (physicsEntity != Entity.Null)
-			{
-				manager.SetComponentData(physicsEntity, new Translation
-				{
-					Value = physicsEntityTransform.position
-				});
-
-				manager.SetComponentData(physicsEntity, new Rotation
-				{
-					Value = physicsEntityTransform.rotation
-				});
-
-				manager.SetComponentData(physicsEntity, new NonUniformScale
-				{
-					Value = physicsEntityTransform.lossyScale
-				});
-
-				manager.SetName(physicsEntity, $"Mesh Cut Physics Handle {rigidbodyIndex}");
-			}
-		}
-		#endregion
 	}
 }

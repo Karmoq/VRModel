@@ -7,9 +7,6 @@ namespace KAR.VRModel.Tools.Meshes
 {
 	public class MeshCutTool : MeshTool
 	{
-		public GameObject physicsEntityPrefabObject;
-
-
 		/// <summary> Cuts the mesh at the physics handle with the rigidbodyindex </summary>
 		public static List<int> Cut(int rigidbodyIndex)
 		{
@@ -39,7 +36,5 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			return result;
 		}
-
-
 	}
 }

@@ -17,6 +17,8 @@ MonoBehaviour:
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
   toolHandlePrefab: {fileID: 7238172693672372196, guid: 012f075108b592e45abcd56c39cd27d0,
     type: 3}
 --- !u!114 &-3092281658870903709
@@ -29,14 +31,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1aa08122ca0e900468c355b904070985, type: 3}
-  m_Name: TransformTool
+  m_Name: MeshTransformTool
   m_EditorClassIdentifier: 
   color:
     value: {r: 1, g: 0, b: 0, a: 1}
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
-  toolHandlePrefab: {fileID: 2345396265844539464, guid: fca1ea1ffb5e3e54c9a03db72fa6dc14,
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  toolHandlePrefab: {fileID: 3535781966071354459, guid: e55bdecc652e57641a8abc0c2f81d916,
     type: 3}
   previousHandleMode:
     actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
@@ -50,11 +54,11 @@ MonoBehaviour:
   colliderSetting:
     leftSetting:
       scale: {x: 0.37546676, y: 0.37546676, z: 0.37546676}
-      colliderType: 1
+      handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
       scale: {x: 0.23343986, y: 0.23343986, z: 0.23343986}
-      colliderType: 1
+      handleShape: 0
       colliderMesh: {fileID: 0}
 --- !u!114 &-2888186462993193464
 MonoBehaviour:
@@ -73,7 +77,9 @@ MonoBehaviour:
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
-  toolHandlePrefab: {fileID: 8277590459444856042, guid: f13d7f3fdd074ef4aba8b86d7d3658c4,
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  toolHandlePrefab: {fileID: 6655118821836808765, guid: f13d7f3fdd074ef4aba8b86d7d3658c4,
     type: 3}
   previousHandleMode:
     actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
@@ -87,11 +93,11 @@ MonoBehaviour:
   colliderSetting:
     leftSetting:
       scale: {x: 0.3, y: 0.3, z: 0.3}
-      colliderType: 1
+      handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
       scale: {x: 0.16253245, y: 0.16253245, z: 0.16253245}
-      colliderType: 1
+      handleShape: 0
       colliderMesh: {fileID: 0}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -131,7 +137,9 @@ MonoBehaviour:
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
-  toolHandlePrefab: {fileID: 3936987955504524751, guid: 67256c6145fcd5a41ac270447d459185,
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  toolHandlePrefab: {fileID: 5900624894037933711, guid: 2b958da1f9e52dd41b9f183bba7d3e62,
     type: 3}
   previousHandleMode:
     actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
@@ -145,14 +153,12 @@ MonoBehaviour:
   colliderSetting:
     leftSetting:
       scale: {x: 0.54710203, y: 0.54710203, z: 0.54710203}
-      colliderType: 4
+      handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
       scale: {x: 0.43715456, y: 0.43715456, z: 0.43715456}
-      colliderType: 4
+      handleShape: 0
       colliderMesh: {fileID: 0}
-  physicsEntityPrefabObject: {fileID: 3663658594135874377, guid: 7c10152747811f342a595a570362f9b1,
-    type: 3}
 --- !u!114 &7543798918691015563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,7 +176,9 @@ MonoBehaviour:
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
-  toolHandlePrefab: {fileID: 2955194224404611369, guid: f6a0d97067dd809408b51ae5bf6160c3,
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  toolHandlePrefab: {fileID: 4791398239192350913, guid: 30f9a0cdcfd25bb4f9a45b1279e72a63,
     type: 3}
   previousHandleMode:
     actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
@@ -184,11 +192,9 @@ MonoBehaviour:
   colliderSetting:
     leftSetting:
       scale: {x: 0.01, y: 0.01, z: 0.01}
-      colliderType: 4
+      handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
       scale: {x: 0.304418, y: 0.304418, z: 0.304418}
-      colliderType: 4
+      handleShape: 0
       colliderMesh: {fileID: 0}
-  physicsEntityPrefabObject: {fileID: 3663658594135874377, guid: 7c10152747811f342a595a570362f9b1,
-    type: 3}

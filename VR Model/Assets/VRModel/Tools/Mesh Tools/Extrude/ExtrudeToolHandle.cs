@@ -11,9 +11,13 @@ namespace KAR.VRModel.Tools.Meshes
 	{
 		public AdditiveAction currentAction;
 		public HashSet<int> currentMeshIDs = new HashSet<int>(); // The currently affected meshIDs
+
+
+
+
 		protected override void BeginAction()
 		{
-			selectedEntities = GetEntitiesInCollider();
+			selectedEntities = handleShape.GetEntitiesInCollider();
 			currentMeshIDs = GetMeshIDsFromEntities(selectedEntities);
 
 			currentAction = AdditiveAction.CreateInstance<AdditiveAction>();
@@ -49,7 +53,7 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				selectedEntities = GetEntitiesInCollider();
+				selectedEntities = handleShape.GetEntitiesInCollider();
 			}
 			UpdateSelectStates();
 		}

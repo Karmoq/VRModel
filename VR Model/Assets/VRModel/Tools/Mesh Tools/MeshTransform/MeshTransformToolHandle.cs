@@ -16,7 +16,7 @@ namespace KAR.VRModel.Tools.Meshes
 		public MeshTransformAction currentAction;
 		protected override void BeginAction()
 		{
-			selectedEntities = GetEntitiesInCollider();
+			selectedEntities = handleShape.GetEntitiesInCollider();
 
 			currentAction = ScriptableObject.CreateInstance<MeshTransformAction>();
 			if (currentAction != null)
@@ -68,7 +68,7 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				selectedEntities = GetEntitiesInCollider();
+				selectedEntities = handleShape.GetEntitiesInCollider();
 			}
 			UpdateSelectStates();
 		}

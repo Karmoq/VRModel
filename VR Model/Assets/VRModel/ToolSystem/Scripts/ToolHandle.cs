@@ -7,10 +7,10 @@ namespace KAR.VRModel.Tools
 {
 
 	/// <summary> Controls the runtime values </summary>
-	public abstract class ToolHandle : MonoBehaviour
+	public class ToolHandle : MonoBehaviour
 	{
 		public VRToolController toolController { get; private set; }
-		protected SteamVR_Input_Sources inputSource
+		public SteamVR_Input_Sources inputSource
 		{
 			get
 			{
@@ -29,9 +29,12 @@ namespace KAR.VRModel.Tools
 			this.toolController = toolController;
 		}
 
-		public virtual void OnLoad() { }
+		public virtual void OnLoad()
+		{
 
-		protected abstract void Update();
+		}
+
+		protected virtual void Update() { }
 
 		protected virtual void LateUpdate()
 		{
@@ -58,8 +61,6 @@ namespace KAR.VRModel.Tools
 		{
 			tool.activateAction.RemoveOnChangeListener(OnActivateChange, inputSource);
 		}
-
-
 
 		protected abstract void BeginAction();
 		protected abstract void EndAction();

@@ -1,42 +1,51 @@
 ﻿Shader "VRModel/ToolHandleShader"
 {
-    Properties
-    {
-        _Color ("Color", Color) = (1,1,1,1)
-    }
-    SubShader
-    {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
-        LOD 200
-		Cull Off
+	Properties
+	{
+		_Color("Color", Color) = (1, 1, 1, 1)
+	}
+	SubShader
+	{
+		LOD 100
 		ZWrite Off
-        CGPROGRAM
-        // Physically based Standard lighting model, and enable shadows on all light types
-        #pragma surface surf Standard fullforwardshadows
 
-        // Use shader model 3.0 target, to get nicer looking lighting
-        #pragma target 3.0
+		Pass
+		{
+			Tags {"RenderType"="Transparent" "Queue"="Transparent"}
 
-        sampler2D _MainTex;
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			#include "UnityCG.cginc"
 
-        struct Input
-        {
-            float2 uv_MainTex;
-        };
+			struct appdata
+			{
+				float4 vertex : POSITION;
+			};
 
-        fixed4 _Color;
+			struct v2f
+			{
+				float4 vertex : SV_POSITION;
+			};
 
-        UNITY_INSTANCING_BUFFER_START(Props)
-            // put more per-instance properties here
-        UNITY_INSTANCING_BUFFER_END(Props)
+		
+			v2f vert(appdata v)
+			{
+				v2f o;
 
-        void surf (Input IN, inout SurfaceOutputStandard o)
-        {
-            fixed4 c = _Color;
-            o.Albedo = c.rgb;
-            o.Alpha = c.a;
-        }
-        ENDCG
-    }
-    FallBack "Diffuse"
+				
+				o.vertex = UnityObjectToClipPos(v.vertex);
+				return o;
+			}
+		
+			fixed4 _Color;
+
+			fixed4 frag(v2f i) : SV_Target
+			{
+				float4 col = _Color;
+				return col;
+			}
+			ENDCG
+		}
+	}
 }

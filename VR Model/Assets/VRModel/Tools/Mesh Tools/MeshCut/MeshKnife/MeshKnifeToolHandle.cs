@@ -25,7 +25,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void Update()
 		{
-			UpdatePhysicsEntity();
 			if (active)
 			{
 				UpdateEdgecastHits();

@@ -9,8 +9,6 @@
 		LOD 100
 		ZWrite On
 
-
-
 		Pass
 		{
 			Tags {"RenderType"="Opaque"}

@@ -4,7 +4,6 @@ using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.Mathematics;
 using Unity.Physics;
 using UnityEngine;
 using Valve.VR;
@@ -12,6 +11,7 @@ using Valve.VR;
 namespace KAR.VRModel.Tools.Meshes
 {
 	[RequireComponent(typeof(ToolScale))]
+	[RequireComponent(typeof(ToolHandleShape))]
 	public abstract class MeshToolHandle : ToolHandle<MeshTool>
 	{
 		private MeshTool _meshTool;
@@ -25,16 +25,24 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 
+
+		protected ToolHandleShape handleShape;
+
 		protected EntityManager manager => World.Active?.EntityManager;
 		protected List<Entity> selectedEntities = new List<Entity>();
-		protected ColliderType colliderType => tool.colliderSetting.GetSetting(inputSource).colliderType;
-		protected Mesh colliderMesh => tool.colliderSetting.GetSetting(inputSource).colliderMesh;
 		protected MeshRenderer colliderRenderer;
+
+
 
 		// This might be set in a toolHandleBehaviour later on
 		public bool lockPosition = false;
 		public bool lockRotation = false;
 		public bool lockScale = false;
+
+		protected virtual void Start()
+		{
+			handleShape = GetComponent<ToolHandleShape>();
+		}
 
 		protected override void OnEnable()
 		{
@@ -187,136 +195,7 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 		#endregion
 
-		#region Collider
-		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
-		public float maxRange = 1; // The maximum range for the distance measuring
-		public unsafe List<Entity> GetEntitiesInCollider()
-		{
-			List<Entity> result = new List<Entity>();
-
-			var physicsWorldSystem = World.Active.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
-			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
-
-			ecsCollider = CreateCollider();
-
-			ColliderDistanceInput input = new ColliderDistanceInput()
-			{
-				Collider = (Unity.Physics.Collider*)ecsCollider.GetUnsafePtr(),
-				MaxDistance = maxRange,
-				Transform = new RigidTransform(transform.rotation, transform.position)
-			};
-
-			NativeList<DistanceHit> hitInfos = new NativeList<DistanceHit>(Allocator.Temp);
-
-			physicsWorldSystem.PhysicsWorld.CalculateDistance(input, ref hitInfos);
-
-			foreach (var hitInfo in hitInfos.ToArray())
-			{
-				if (hitInfo.Distance <= 0)
-				{
-					Entity entity = physicsWorldSystem.PhysicsWorld.Bodies[hitInfo.RigidBodyIndex].Entity;
-
-					if (Handles.mode == HandleMode.Vertices && manager.HasComponent<VertexHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Edges && manager.HasComponent<EdgeHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Triangles && manager.HasComponent<TriangleHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-				}
-			}
-
-			hitInfos.Dispose();
-			return result;
-		}
-
-		[System.Flags]
-		private enum CollisionMask
-		{
-			Vertices = 1, // 0000 0001
-			Edges = 2, // 0000 0010
-			Triangles = 4, // 0000 0100
-			Quads = 8 // 0000 1000
-		}
-
-		private BlobAssetReference<Unity.Physics.Collider> CreateCollider()
-		{
-			BlobAssetReference<Unity.Physics.Collider> result;
-
-			CollisionMask collisionMask;
-			switch (Handles.mode)
-			{
-				case HandleMode.Vertices:
-					collisionMask = CollisionMask.Vertices;
-					break;
-				case HandleMode.Edges:
-					collisionMask = CollisionMask.Edges;
-					break;
-				case HandleMode.Triangles:
-					collisionMask = CollisionMask.Triangles;
-					break;
-				default:
-					collisionMask = CollisionMask.Vertices;
-					break;
-			}
-
-			CollisionFilter filter = new CollisionFilter()
-			{
-				BelongsTo = 64u,
-				CollidesWith = (uint)collisionMask,
-				GroupIndex = 0
-			};
-
-			if (colliderType == ColliderType.Mesh)
-			{
-				var vertices = colliderMesh.vertices;
-				var triangles = colliderMesh.triangles;
-
-				NativeArray<float3> vertexArray = new NativeArray<float3>(vertices.Length, Allocator.Temp);
-				for (int i = 0; i < vertices.Length; i++)
-				{
-					Vector3 vertex = (Vector3)vertices[i];
-					vertexArray[i] = vertex;
-				}
-
-				NativeArray<int> triangleArray = new NativeArray<int>(triangles, Allocator.Temp);
-
-				result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
-
-				vertexArray.Dispose();
-				triangleArray.Dispose();
-
-				float3 extents = result.Value.CalculateAabb().Extents;
-				maxRange = Mathf.Max(extents.x, extents.y, extents.z);
-			}
-			else if (colliderType == ColliderType.Sphere)
-			{
-				SphereGeometry sphereGeometry = new SphereGeometry()
-				{
-					Center = Vector3.zero,
-					Radius = transform.lossyScale.x * 0.5f
-				};
-				result = Unity.Physics.SphereCollider.Create(sphereGeometry, filter);
-				maxRange = sphereGeometry.Radius * 1.05f;
-			}
-			else
-			{
-				Debug.LogError("Collider type not designated");
-			}
-
-			return result;
-		}
-
-		#endregion
-
-
 		#region Utility
-
 		public HashSet<int> GetMeshIDsFromEntities(List<Entity> entities)
 		{
 			HashSet<int> result = new HashSet<int>();
