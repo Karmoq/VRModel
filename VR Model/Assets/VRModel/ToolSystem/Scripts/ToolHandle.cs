@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using KAR.VRModel.UI;
 using UnityEngine;
 using Valve.VR;
 
@@ -68,15 +69,29 @@ namespace KAR.VRModel.Tools
 		#region Activation
 		private void OnActivateChange(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
 		{
-			active = newState;
-			if (active)
+
+			if (newState == true)
 			{
-				BeginAction();
+				if (VRUI.visible)
+				{
+
+				}
+				else
+				{
+					active = true;
+					BeginAction();
+				}
 			}
-			else
+			else // newState == false
 			{
-				EndAction();
+				if (active)
+				{
+					active = false;
+					EndAction();
+				}
 			}
+
+
 		}
 		#endregion
 	}

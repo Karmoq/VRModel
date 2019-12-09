@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5900624894037933707}
   - component: {fileID: 5900624894037933706}
   - component: {fileID: 5900624894037933709}
+  - component: {fileID: 4790702407277740441}
   m_Layer: 0
   m_Name: MeshCut Toolhandle
   m_TagString: Untagged
@@ -73,3 +74,16 @@ MonoBehaviour:
   lockPosition: 0
   lockRotation: 0
   lockScale: 0
+--- !u!135 &4790702407277740441
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5900624894037933711}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.05
+  m_Center: {x: 0, y: 0, z: 0}

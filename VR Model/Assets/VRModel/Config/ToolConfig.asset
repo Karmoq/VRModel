@@ -53,12 +53,12 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      scale: {x: 0.37546676, y: 0.37546676, z: 0.37546676}
+      scale: {x: 0.16445836, y: 0.16445836, z: 0.16445836}
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.23343986, y: 0.23343986, z: 0.23343986}
-      handleShape: 0
+      scale: {x: 0.109378465, y: 0.109378465, z: 0.109378465}
+      handleShape: 3
       colliderMesh: {fileID: 0}
 --- !u!114 &-2888186462993193464
 MonoBehaviour:
@@ -92,7 +92,7 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      scale: {x: 0.3, y: 0.3, z: 0.3}
+      scale: {x: 0.06634016, y: 0.06634016, z: 0.06634016}
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
@@ -153,10 +153,10 @@ MonoBehaviour:
   colliderSetting:
     leftSetting:
       scale: {x: 0.54710203, y: 0.54710203, z: 0.54710203}
-      handleShape: 0
+      handleShape: 1
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.43715456, y: 0.43715456, z: 0.43715456}
+      scale: {x: 0.20175, y: 0.20175, z: 0.20175}
       handleShape: 0
       colliderMesh: {fileID: 0}
 --- !u!114 &7543798918691015563
@@ -191,10 +191,10 @@ MonoBehaviour:
     needsReinit: 0
   colliderSetting:
     leftSetting:
-      scale: {x: 0.01, y: 0.01, z: 0.01}
+      scale: {x: 0.08109539, y: 0.08109539, z: 0.08109539}
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.304418, y: 0.304418, z: 0.304418}
+      scale: {x: 0.07126672, y: 0.07126672, z: 0.07126672}
       handleShape: 0
       colliderMesh: {fileID: 0}

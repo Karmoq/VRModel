@@ -22,5 +22,5 @@ MonoBehaviour:
   hoveredHandleColor: {r: 1, g: 0.76862746, b: 0, a: 1}
   selectedHandleColor: {r: 1, g: 1, b: 0, a: 1}
   backgroundHandleColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 0.5019608}
-  vertexHandleSize: 0.002
+  vertexHandleSize: 0.005
   edgeHandleSize: 0.001

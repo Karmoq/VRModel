@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using KAR.VRModel.Core;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Tools.Meshes;
 using Unity.Collections;
@@ -8,6 +9,7 @@ using Unity.Mathematics;
 using Unity.Physics;
 using Unity.Physics.Extensions;
 using Unity.Physics.Systems;
+using Unity.Rendering;
 using Unity.Transforms;
 using UnityEngine;
 
@@ -62,10 +64,12 @@ namespace KAR.VRModel.Tools
 		#region Enums
 		public enum HandleShape
 		{
-			Sphere,
-			Cube,
-			Quad,
-			Custom,
+			Sphere, // Simple Sphere Collider
+			Cube, // Simple Cube Collider
+			Quad, // Simple Quad collider
+			IcoSphere, // Same as the sphere, but uses a meshCollider
+
+			Custom, // Uses colliderMesh for the collider
 		}
 
 		[System.Flags]
@@ -119,6 +123,26 @@ namespace KAR.VRModel.Tools
 			{
 				Value = ecsCollider
 			});
+
+			RenderMesh renderMesh = entityManager.GetSharedComponentData<RenderMesh>(physicsEntity);
+			renderMesh.mesh = GetMeshFromHandleShape(handleShape);
+			entityManager.SetSharedComponentData<RenderMesh>(physicsEntity, renderMesh);
+		}
+
+		public static Mesh GetMeshFromHandleShape(HandleShape handleShape)
+		{
+			switch (handleShape)
+			{
+				case HandleShape.Cube:
+					return Primitives.Cube;
+				case HandleShape.Sphere:
+					return Primitives.Sphere;
+				case HandleShape.IcoSphere:
+					return Primitives.IcoSphere;
+				case HandleShape.Quad:
+					return Primitives.Quad;
+			}
+			return null;
 		}
 
 		public unsafe List<Entity> GetEntitiesInCollider()
@@ -198,21 +222,41 @@ namespace KAR.VRModel.Tools
 				GroupIndex = 0
 			};
 
-			if (handleShape == HandleShape.Custom)
+			if (handleShape == HandleShape.Custom || handleShape == HandleShape.IcoSphere)
 			{
-				var vertices = colliderMesh.vertices;
-				var triangles = colliderMesh.triangles;
+				Vector3[] vertices;
+				int[] triangles;
+				if (handleShape == HandleShape.IcoSphere)
+				{
+					vertices = Primitives.IcoSphere.vertices;
+					triangles = Primitives.IcoSphere.triangles;
+				}
+				else
+				{
+					vertices = colliderMesh.vertices;
+					triangles = colliderMesh.triangles;
+				}
 
 				NativeArray<float3> vertexArray = new NativeArray<float3>(vertices.Length, Allocator.Temp);
 				for (int i = 0; i < vertices.Length; i++)
 				{
 					Vector3 vertex = (Vector3)vertices[i];
+					vertex.x *= transform.lossyScale.x;
+					vertex.y *= transform.lossyScale.y;
+					vertex.z *= transform.lossyScale.z;
 					vertexArray[i] = vertex;
 				}
 
 				NativeArray<int> triangleArray = new NativeArray<int>(triangles, Allocator.Temp);
 
-				result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
+				ConvexHullGenerationParameters convexGen = new ConvexHullGenerationParameters()
+				{
+					BevelRadius = 0,
+					MinimumAngle = 10,
+					SimplificationTolerance = 0
+				};
+				result = Unity.Physics.ConvexCollider.Create(vertexArray, convexGen, filter);
+				// result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
 
 				vertexArray.Dispose();
 				triangleArray.Dispose();
@@ -232,19 +276,40 @@ namespace KAR.VRModel.Tools
 			}
 			else if (handleShape == HandleShape.Quad)
 			{
-				float3 vertex0 = new float3(-0.5f * transform.localScale.x, 0.5f * transform.localScale.y, 0);
-				float3 vertex1 = new float3(0.5f * transform.localScale.x, 0.5f * transform.localScale.y, 0);
-				float3 vertex2 = new float3(0.5f * transform.localScale.x, -0.5f * transform.localScale.y, 0);
-				float3 vertex3 = new float3(-0.5f * transform.localScale.x, -0.5f * transform.localScale.y, 0);
+				float3 vertex0 = new float3(-0.5f * transform.lossyScale.x, 0.5f * transform.lossyScale.y, 0);
+				float3 vertex1 = new float3(0.5f * transform.lossyScale.x, 0.5f * transform.lossyScale.y, 0);
+				float3 vertex2 = new float3(0.5f * transform.lossyScale.x, -0.5f * transform.lossyScale.y, 0);
+				float3 vertex3 = new float3(-0.5f * transform.lossyScale.x, -0.5f * transform.lossyScale.y, 0);
 				result = PolygonCollider.CreateQuad(vertex0, vertex1, vertex2, vertex3, filter);
 				distQueryMaxRange = Mathf.Max(transform.lossyScale.x, transform.lossyScale.y) * 0.7f;
+			}
+			else if (handleShape == HandleShape.Cube)
+			{
+				BoxGeometry geometry = new BoxGeometry()
+				{
+					Center = Vector3.zero,
+					Orientation = Quaternion.identity,
+					Size = transform.lossyScale,
+					BevelRadius = 0
+				};
+				result = Unity.Physics.BoxCollider.Create(geometry, filter);
+				distQueryMaxRange = Mathf.Max(transform.lossyScale.x, transform.lossyScale.y, transform.lossyScale.z) * 1.5f;
 			}
 			else
 			{
 				Debug.LogError("Collider type not designated");
 			}
-
 			return result;
+		}
+
+
+		public void OnTriggerEnter(UnityEngine.Collider other)
+		{
+			ToolHandleShapeSelector selector = other.GetComponent<ToolHandleShapeSelector>();
+			if (selector != null)
+			{
+				meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape = selector.shape;
+			}
 		}
 	}
 }

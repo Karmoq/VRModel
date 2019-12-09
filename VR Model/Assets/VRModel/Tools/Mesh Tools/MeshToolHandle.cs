@@ -24,8 +24,6 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-
-
 		protected ToolHandleShape handleShape;
 
 		protected EntityManager manager => World.Active?.EntityManager;

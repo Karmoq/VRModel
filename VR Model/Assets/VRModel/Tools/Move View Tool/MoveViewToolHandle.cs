@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel.Core;
+using KAR.VRModel.UI;
 using UnityEngine;
 using Valve.VR;
 
@@ -42,6 +43,8 @@ namespace KAR.VRModel.Tools
 				mainHandle = true;
 				otherHandle.mainHandle = false;
 			}
+
+			VRUI.Set(false);
 		}
 
 		protected override void OnEnable()

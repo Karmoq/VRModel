@@ -133,5 +133,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			return a.vertexID != b.vertexID || a.meshID != b.meshID;
 		}
+
+
+		public override string ToString()
+		{
+			return $"[{meshID} - {vertexID}]";
+		}
 	}
 }

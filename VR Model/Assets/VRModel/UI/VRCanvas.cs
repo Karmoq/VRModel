@@ -31,6 +31,11 @@ namespace KAR.VRModel.UI
 			VRUI.onToggleVisiblity -= OnToggleUI;
 		}
 
+		private void Start()
+		{
+			VRUI.Set(false);
+		}
+
 		#region Update
 		private void Update()
 		{
@@ -50,15 +55,6 @@ namespace KAR.VRModel.UI
 		public float maxAngle = 30;
 		private void UpdateHMDMode()
 		{
-			VRCameraController cameraController = VRCameraController.singleton;
-
-			Vector3 position = transform.position;
-
-			position.x = cameraController.transform.position.x;
-			position.z = cameraController.transform.position.z;
-			position.y = cameraController.transform.position.y;
-
-			transform.position = position;
 		}
 
 		private void UpdateTrackerMode()
@@ -80,6 +76,7 @@ namespace KAR.VRModel.UI
 				Vector3 rotation = transform.eulerAngles;
 				rotation.y = VRCameraController.singleton.transform.eulerAngles.y;
 				transform.eulerAngles = rotation;
+				transform.position = VRCameraController.singleton.transform.position;
 			}
 		}
 

@@ -15,7 +15,8 @@
         "Unity.Entities.Hybrid",
         "Unity.Transforms",
         "KARUtility",
-        "VRModel.ToolSystem"
+        "VRModel.ToolSystem",
+        "Unity.Rendering.Hybrid"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

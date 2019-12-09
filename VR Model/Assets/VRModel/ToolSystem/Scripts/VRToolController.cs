@@ -75,10 +75,6 @@ namespace KAR.VRModel.Tools
 
 		private void OnUIToggleVisibility(bool visible)
 		{
-			if (activeToolHandle != null)
-			{
-				activeToolHandle.gameObject.SetActive(!visible);
-			}
 		}
 
 		#region Tool loading

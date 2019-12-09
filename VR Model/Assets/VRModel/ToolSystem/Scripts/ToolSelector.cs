@@ -6,6 +6,7 @@ using KAR.VRModel.UI;
 namespace KAR.VRModel.Tools
 {
 	[RequireComponent(typeof(Collider), typeof(MeshFilter), typeof(MeshRenderer))]
+	[RequireComponent(typeof(Rigidbody))]
 	public class ToolSelector : MonoBehaviour
 	{
 		public Tool tool;

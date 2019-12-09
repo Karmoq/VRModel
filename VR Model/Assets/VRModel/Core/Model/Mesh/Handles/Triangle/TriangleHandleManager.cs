@@ -67,7 +67,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				triangleHandle.positionsDirty = true;
 				manager.SetComponentData(entity, triangleHandle);
 				manager.RemoveComponent<Prefab>(entity);
-				manager.SetName(entity, $"TriangleHandleData {triangleHandle.triangleID}");
+				manager.SetName(entity, $"TriangleHandleData [{triangleHandle.triangleID}]");
 				result.Add(triangleHandle);
 			}
 			entities.Dispose();

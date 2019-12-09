@@ -62,7 +62,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		private void LoadVertexAssets()
 		{
 			vertexMaterial = Resources.Load<Material>("VertexHandleMaterial");
-			vertexMesh = Resources.Load<Mesh>("VertexHandleMesh");
+			vertexMesh = Primitives.IcoSphere2;
 			vertexPropertyBlock = new MaterialPropertyBlock();
 		}
 
@@ -185,7 +185,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		private void LoadEdgeAssets()
 		{
 			edgeMaterial = Resources.Load<Material>("EdgeHandleMaterial");
-			edgeMesh = Resources.Load<Mesh>("EdgeHandleMesh");
+			edgeMesh = Primitives.Cube;
 			edgePropertyBlock = new MaterialPropertyBlock();
 		}
 

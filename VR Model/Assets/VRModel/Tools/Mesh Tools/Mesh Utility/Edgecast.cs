@@ -51,7 +51,6 @@ namespace KAR.VRModel.Tools.Meshes
 
 			return result;
 		}
-
 	}
 
 	/// <summary> Casts a ray along the given edgehandle in the edgecastInput </summary>

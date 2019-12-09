@@ -27,7 +27,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 		private static Mesh previewMesh;
 		private static Material previewMaterial;
-		private List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
+		public List<EdgecastHit> edgecastHits = new List<EdgecastHit>();
 
 		#region Action
 		protected AdditiveAction currentAction;
@@ -68,10 +68,9 @@ namespace KAR.VRModel.Tools.Meshes
 			DrawPreview(edgecastHits);
 		}
 
-
 		protected static void DrawPreview(List<EdgecastHit> edgecastHits)
 		{
-			if (previewMesh == null) previewMesh = Resources.Load<Mesh>("VertexHandleMesh");
+			if (previewMesh == null) previewMesh = Primitives.IcoSphere;
 			if (previewMaterial == null) previewMaterial = Resources.Load<Material>("MeshCut Handle");
 
 			List<Matrix4x4> matrices = new List<Matrix4x4>();
@@ -80,7 +79,11 @@ namespace KAR.VRModel.Tools.Meshes
 				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
 			}
 
-			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
+			for (int i = 0; i < matrices.Count; i += 1023)
+			{
+				int count = Mathf.Min(1023, matrices.Count - i);
+				Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices.GetRange(i, count));
+			}
 		}
 
 		protected static void DrawPreview(Dictionary<Entity, EdgecastHit> edgecastHits)
@@ -94,7 +97,11 @@ namespace KAR.VRModel.Tools.Meshes
 				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
 			}
 
-			Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices);
+			for (int i = 0; i < matrices.Count; i += 1023)
+			{
+				int count = Mathf.Min(1023, matrices.Count - i);
+				Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices.GetRange(i, count));
+			}
 		}
 
 		protected static HashSet<int> GetMeshIDs(List<EdgecastHit> edgeCastHits)

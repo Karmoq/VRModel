@@ -11,13 +11,18 @@ namespace KAR.VRModel.UI
 
 		static VRUI()
 		{
-			visible = false;
+			visible = true;
 		}
-
 
 		public static void Toggle()
 		{
 			visible = !visible;
+			onToggleVisiblity.Invoke(visible);
+		}
+
+		public static void Set(bool _visible)
+		{
+			visible = _visible;
 			onToggleVisiblity.Invoke(visible);
 		}
 

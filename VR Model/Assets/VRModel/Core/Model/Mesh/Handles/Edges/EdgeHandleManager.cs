@@ -68,7 +68,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				edgeHandle.dirty = true;
 				manager.SetComponentData(entity, edgeHandle);
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
-				manager.SetName(entity, $"EdgeHandle {edgeHandle.edgeID}");
+				manager.SetName(entity, $"EdgeHandle [{edgeHandle.edgeID}]");
 
 				result.Add(edgeHandle);
 			}

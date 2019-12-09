@@ -101,7 +101,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				}
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
 				manager.RemoveComponent<Prefab>(entity);
-				manager.SetName(entity, $"VertexHandle {vertexHandleData.vertexID}");
+				manager.SetName(entity, $"VertexHandle {vertexHandleData.vertexID.vertexID}");
 				result.Add(vertexHandleData);
 			}
 			entities.Dispose();

@@ -63,7 +63,7 @@ namespace KAR.VRModel.Core
 
 			if (createNewMeshAsset) // Determine if we create a new Mesh Asset or overwrite the old one
 			{
-				mesh = Instantiate(mesh);
+				mesh = KAR.Utility.Meshes.MeshUtility.CopyMesh(mesh);
 
 				// Get/Create the folder that the mesh should be stored in
 				string meshFolder = model.saveFolder + "Meshes/";
