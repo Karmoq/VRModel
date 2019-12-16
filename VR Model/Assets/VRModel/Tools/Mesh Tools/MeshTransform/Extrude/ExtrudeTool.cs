@@ -1,17 +1,15 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
 using UnityEngine;
-using Valve.VR;
 
 namespace KAR.VRModel.Tools.Meshes
 {
 	[CreateAssetMenu(menuName = "VRModel/Tools/Extrude Tool")]
-	public class ExtrudeTool : MeshTool
+	public class ExtrudeTool : MeshTransformTool
 	{
 		/// <summary> Returns the mesh part extruded out of the main mesh </summary>
 		public static List<Entity> Extrude(List<Entity> entities)
@@ -42,8 +40,5 @@ namespace KAR.VRModel.Tools.Meshes
 			List<Entity> result = meshToSeparate.GetEntities(Handles.mode);
 			return result;
 		}
-
-
-
 	}
 }

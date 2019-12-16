@@ -25,12 +25,9 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 		protected ToolHandleShape handleShape;
-
 		protected EntityManager manager => World.Active?.EntityManager;
 		protected List<Entity> selectedEntities = new List<Entity>();
 		protected MeshRenderer colliderRenderer;
-
-
 
 		// This might be set in a toolHandleBehaviour later on
 		public bool lockPosition = false;
@@ -39,7 +36,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected virtual void Start()
 		{
-			handleShape = GetComponent<ToolHandleShape>();
+			if (handleShape == null) handleShape = GetComponent<ToolHandleShape>();
 		}
 
 		protected override void OnEnable()
@@ -69,129 +66,7 @@ namespace KAR.VRModel.Tools.Meshes
 			HistorySystem.History.Undo();
 		}
 
-		#region Update Entities
-		/// <summary>
-		/// Indirectly moves entities by sending their positions to the vertexHandleSystem
-		/// Called when active
-		/// </summary>
-		protected void MoveSelectedEntities()
-		{
-			List<VertexIDPosition> positions = new List<VertexIDPosition>();
-			if (Handles.mode == HandleMode.Vertices)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
-					Vector3 point = TransformPoint(data.globalPosition);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = point });
-					MeshUpdateSystem.SetMeshesDirty(data.meshID);
-				}
-			}
-			else if (Handles.mode == HandleMode.Edges)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
-					Vector3 pointA = TransformPoint(data.positionA);
-					Vector3 pointB = TransformPoint(data.positionB);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
-					MeshUpdateSystem.SetMeshesDirty(data.meshID);
-				}
-			}
-			else if (Handles.mode == HandleMode.Triangles)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-					Vector3 pointA = TransformPoint(data.positionA);
-					Vector3 pointB = TransformPoint(data.positionB);
-					Vector3 pointC = TransformPoint(data.positionC);
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
-					positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = pointC });
-					MeshUpdateSystem.SetMeshesDirty(data.meshID);
-				}
-			}
 
-			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
-		}
-
-		private Vector3 TransformPoint(Vector3 point)
-		{
-			if (!lockPosition) point = MovePoint(point, transform.position - lastFramePosition);
-
-			if (!lockRotation)
-			{
-				Quaternion deltaRotation = transform.rotation * (Quaternion.Inverse(lastFrameRotation));
-				point = RotatePointAround(point, deltaRotation, transform.position);
-			}
-			if (!lockScale)
-			{
-				Vector3 deltaScale = Vector3.one;
-				if (lastFrameScale.x > 0) deltaScale.x = transform.lossyScale.x / lastFrameScale.x;
-				if (lastFrameScale.y > 0) deltaScale.y = transform.lossyScale.y / lastFrameScale.y;
-				if (lastFrameScale.z > 0) deltaScale.z = transform.lossyScale.z / lastFrameScale.z;
-				point = ScalePoint(point, deltaScale, transform.position);
-			}
-			return point;
-		}
-
-		private Vector3 MovePoint(Vector3 point, Vector3 delta)
-		{
-			return point + delta;
-		}
-
-		private Vector3 RotatePointAround(Vector3 point, Quaternion deltaRotation, Vector3 origin)
-		{
-			Vector3 deltaVector = point - origin; // Calculate a local Vector between the origin and the point
-
-			deltaVector = deltaRotation * deltaVector;
-
-			point = origin + deltaVector; // Replace the point with the newly rotated Vector
-			return point;
-		}
-
-		private Vector3 ScalePoint(Vector3 point, Vector3 deltaScale, Vector3 origin)
-		{
-			Vector3 deltaVector = point - origin;
-			deltaVector.x *= deltaScale.x;
-			deltaVector.y *= deltaScale.y;
-			deltaVector.z *= deltaScale.z;
-			point = deltaVector + origin;
-			return point;
-		}
-
-		// Called when inactive
-		protected virtual void UpdateSelectStates()
-		{
-			var selected = new List<Entity>(selectedEntities);
-			var entityQuery = manager.CreateEntityQuery(typeof(SelectableData));
-
-			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
-			for (int i = 0; i < entityArray.Length; i++)
-			{
-				Entity entity = entityArray[i];
-				if (selected.Contains(entity))
-				{
-					if (active)
-					{
-						manager.SetComponentData(entity, new SelectableData(SelectState.Selected));
-					}
-					else
-					{
-						manager.SetComponentData(entity, new SelectableData(SelectState.Hovered));
-					}
-					selected.Remove(entity); // Remove the entity to reduce iteration time
-				}
-				else
-				{
-					manager.SetComponentData(entity, new SelectableData(SelectState.None));
-				}
-			}
-			entityArray.Dispose();
-		}
-		#endregion
 
 		#region Utility
 		public HashSet<int> GetMeshIDsFromEntities(List<Entity> entities)

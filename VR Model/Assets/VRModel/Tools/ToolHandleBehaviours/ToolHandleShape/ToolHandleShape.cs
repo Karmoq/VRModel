@@ -59,7 +59,7 @@ namespace KAR.VRModel.Tools
 
 		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
 		private float distQueryMaxRange = 1f; // The maxRange for distanceQueries
-
+		public float GetMaxRange() => distQueryMaxRange;
 
 		#region Enums
 		public enum HandleShape
@@ -80,6 +80,13 @@ namespace KAR.VRModel.Tools
 			Triangles = 4, // 0000 0100
 			Quads = 8 // 0000 1000
 		}
+
+		public static CollisionFilter Filter = new CollisionFilter
+		{
+			BelongsTo = ~0u,
+			CollidesWith = 64u, // The collision layer for tools
+			GroupIndex = 0
+		};
 		#endregion
 
 

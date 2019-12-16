@@ -19,12 +19,7 @@ namespace KAR.VRModel.Tools.Meshes
 			var physicsWorldSystem = World.Active.GetExistingSystem<BuildPhysicsWorld>();
 			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
 
-			CollisionFilter filter = new CollisionFilter
-			{
-				BelongsTo = ~0u,
-				CollidesWith = 64u, // The collision layer for tools
-				GroupIndex = 0
-			};
+			CollisionFilter filter = ToolHandleShape.Filter;
 
 			NativeArray<EdgecastInput> edgecastInputs = new NativeArray<EdgecastInput>(edges.Count, Allocator.TempJob);
 			for (int i = 0; i < edges.Count; i++)

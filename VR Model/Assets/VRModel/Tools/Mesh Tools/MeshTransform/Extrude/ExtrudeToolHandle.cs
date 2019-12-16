@@ -6,14 +6,10 @@ using UnityEngine;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	[RequireComponent(typeof(HandleModeSelector))]
-	public class ExtrudeToolHandle : MeshToolHandle
+	public class ExtrudeToolHandle : MeshTransformToolHandle
 	{
-		public AdditiveAction currentAction;
+		protected new AdditiveAction currentAction;
 		public HashSet<int> currentMeshIDs = new HashSet<int>(); // The currently affected meshIDs
-
-
-
 
 		protected override void BeginAction()
 		{
