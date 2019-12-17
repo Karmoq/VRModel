@@ -33,10 +33,12 @@ namespace KAR.VRModel.HistorySystem
 			}
 		}
 
-		public static History Create(string path, Model model)
+		public static History Create(Model model)
 		{
 			History history = CreateInstance<History>();
 			history.model = model;
+			string path = AssetDatabase.GetAssetPath(model);
+			path = path.Substring(0, path.LastIndexOf('/'));
 
 			if (!Directory.Exists(path)) Directory.CreateDirectory(path);
 

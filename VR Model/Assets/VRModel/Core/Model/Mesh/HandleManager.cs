@@ -7,7 +7,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	{
 		public MeshController meshController;
 		public int meshID => meshController.meshID;
-		public SubModel submodel => meshController.subModelController.submodel;
 
 		protected EntityManager manager => World.Active.EntityManager;
 

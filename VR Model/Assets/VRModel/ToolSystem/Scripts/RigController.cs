@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using KAR.VRModel.Core;
 using KAR.VRModel.Tools;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using Valve.VR;
 
@@ -36,10 +37,15 @@ namespace KAR.VRModel.Tools
 
 		private void Start()
 		{
-			if (PrefabModeController.singleton != null)
+			if (VRMController.singleton.mode == VRMController.Mode.PrefabMode)
 			{
-				Bounds bounds = PrefabModeController.singleton.modelController.GetBounds();
-				RigController.singleton.FitToBounds(bounds);
+				Bounds bounds = new Bounds(Vector3.zero, Vector3.one * 2);
+				GameObject prefab = PrefabModeController.singleton.prefabInstance;
+				foreach (var meshRenderer in prefab.GetComponentsInChildren<MeshRenderer>())
+				{
+					bounds.Encapsulate(meshRenderer.bounds);
+				}
+				FitToBounds(bounds);
 			}
 		}
 	}

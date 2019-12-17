@@ -55,7 +55,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public List<EdgeHandleData> Load(Transform transform)
 		{
 			EntityManager manager = World.Active.EntityManager;
-			var edgeHandles = submodel.edges;
+			var edgeHandles = meshController.edges;
 
 			List<EdgeHandleData> result = new List<EdgeHandleData>();
 			NativeArray<Entity> entities = new NativeArray<Entity>(edgeHandles.Count, Allocator.Temp);
@@ -117,7 +117,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					entity = entity,
 					meshID = meshID,
-					edgeID = meshController.subModel.GetNewEdgeID(),
+					edgeID = meshController.GetNewEdgeID(),
 					dirty = true,
 				};
 				manager.SetComponentData(entity, edgeHandleData);
@@ -144,7 +144,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				entity = newEntity,
 				meshID = vertexHandleA.meshID,
-				edgeID = meshController.subModel.GetNewEdgeID(),
+				edgeID = meshController.GetNewEdgeID(),
 				positionA = vertexHandleA.globalPosition,
 				positionB = vertexHandleB.globalPosition,
 				vertexIDA = vertexHandleA.vertexID,
@@ -171,7 +171,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			{
 				entity = newEntity,
 				meshID = original.meshID,
-				edgeID = meshController.subModel.GetNewEdgeID(),
+				edgeID = meshController.GetNewEdgeID(),
 				positionA = original.positionA,
 				positionB = original.positionB,
 				vertexIDA = original.vertexIDA,
@@ -205,7 +205,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					entity = newEntity,
 					meshID = originalData.meshID,
-					edgeID = meshController.subModel.GetNewEdgeID(),
+					edgeID = meshController.GetNewEdgeID(),
 					positionA = originalData.positionA,
 					positionB = originalData.positionB,
 					vertexIDA = originalData.vertexIDA,

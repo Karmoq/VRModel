@@ -38,6 +38,8 @@ namespace KAR.VRModel
 
 		public string prefabScenePath = "Asset/VRModel/Scenes/Default Prefab Scene.unity";
 
+		public string workspaceFolder = "Assets/VRModel Workspace/";
+
 
 		#region Meshes
 		public bool disableMeshRenderers;

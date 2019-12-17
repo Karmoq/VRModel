@@ -21,6 +21,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
+
+		public AdditiveActionFactory actionFactory = new AdditiveActionFactory();
 		private Dictionary<Entity, EdgecastHit> edgecastHits = new Dictionary<Entity, EdgecastHit>();
 
 		protected override void Update()
@@ -40,21 +42,14 @@ namespace KAR.VRModel.Tools.Meshes
 		protected override void EndAction()
 		{
 
-			currentAction = AdditiveAction.CreateInstance<AdditiveAction>();
 			currentMeshIDs = GetMeshIDs(edgecastHits.Values.ToList());
-			currentAction.SetPreStates(currentMeshIDs);
+
+			actionFactory.SetPreStates(currentMeshIDs);
 
 			MeshKnifeTool.Cut(edgecastHits.Values.ToList());
 
-			currentAction.SetPostStates(currentMeshIDs);
-			if (currentAction.hasData)
-			{
-				PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
-			}
-			else
-			{
-				Destroy(currentAction);
-			}
+			actionFactory.SetPostStates(currentMeshIDs);
+			actionFactory.AddToHistory();
 
 			edgecastHits.Clear();
 		}

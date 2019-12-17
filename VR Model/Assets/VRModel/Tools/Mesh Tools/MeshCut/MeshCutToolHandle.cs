@@ -23,6 +23,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
+		public AdditiveActionFactory actionFactory = new AdditiveActionFactory();
+
 		protected int rigidbodyIndex => handleShape.rigidbodyIndex;
 
 		private static Mesh previewMesh;
@@ -36,29 +38,15 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			currentMeshIDs = GetMeshIDs(edgecastHits);
 
-			currentAction = AdditiveAction.CreateInstance<AdditiveAction>();
-			currentAction.SetPreStates(currentMeshIDs);
+			actionFactory.SetPreStates(currentMeshIDs);
 
 			MeshCutTool.Cut(rigidbodyIndex);
 		}
 
 		protected override void EndAction()
 		{
-			if (currentAction != null)
-			{
-				currentAction.SetPostStates(currentMeshIDs);
-
-				if (currentAction.hasData)
-				{
-					PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
-				}
-				else
-				{
-					Destroy(currentAction);
-				}
-				currentMeshIDs = null;
-				currentAction = null;
-			}
+			actionFactory.SetPostStates(currentMeshIDs);
+			actionFactory.AddToHistory();
 		}
 		#endregion
 

@@ -2,10 +2,8 @@
 using UnityEngine;
 using KAR.VRModel.Core.Meshes.Handles;
 using System.Linq;
-using System;
 using System.Collections;
 using Sirenix.OdinInspector;
-using System.IO;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,12 +12,9 @@ namespace KAR.VRModel.Core.Meshes
 {
 	public class MeshController : MonoBehaviour
 	{
-		public SubModelController subModelController;
-		public SubModel subModel => subModelController.submodel;
-		private Model model => subModelController?.submodel?.model;
-		private GameObject instanceObject => subModelController?.instanceObject;
-		public Mesh mesh; // The mesh that we can edit
-
+		public ModelController modelController;
+		private GameObject instanceObject => modelController?.instanceObject;
+		public Mesh mesh => modelController.modelMesh.mesh; // The mesh that we can edit
 		private MeshRenderer meshRenderer; // The Mesh Renderer of this submodel
 		private MeshFilter meshFilter; // The Mesh filter of this submodel
 
@@ -28,9 +23,18 @@ namespace KAR.VRModel.Core.Meshes
 
 		#region HandleManagers
 		public VertexHandleManager vertexHandleManager; // Controlls all vertex handles on the mesh of the submodel
+		public List<VertexHandleWithAddresses> vertices => modelController.modelMesh.vertices;
 		public EdgeHandleManager edgeHandleManager; // Controls all edge handles on the mesh of the submodel
+		public List<EdgeHandleData> edges => modelController.modelMesh.edges;
 		public TriangleHandleManager triangleHandleManager; // Controls all triangle handles on the mesh of the submodel
+		public List<TriangleHandleData> triangles => modelController.modelMesh.triangles;
 		#endregion
+
+
+		public int GetNewVertexID() => modelController.modelMesh.GetNewVertexID();
+		public int GetNewEdgeID() => modelController.modelMesh.GetNewEdgeID();
+		public int GetNewTriangleID() => modelController.modelMesh.GetNewTriangleID();
+
 
 		#region Unity Functions
 		public void OnDestroy()
@@ -40,7 +44,7 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 		#region Public Methods
-		public int meshID => subModel.meshID;
+		public int meshID => modelController.modelMesh.meshID;
 		public Mesh GetMesh()
 		{
 			return mesh;
@@ -67,12 +71,10 @@ namespace KAR.VRModel.Core.Meshes
 		/// <summary> A dictionary for easy access to a meshcontroller with a meshID (meshID -> MeshController) </summary>
 		private static Dictionary<int, MeshController> indexedControllers = new Dictionary<int, MeshController>();
 
-		/// <summary> Creates and initializes a MeshController for the submodelcontroller </summary>
-		public static MeshController Create(SubModelController subModelController)
+		public static MeshController Create(ModelController modelController)
 		{
-			MeshController result = subModelController.gameObject.AddComponent<MeshController>();
-			subModelController.meshController = result;
-			result.subModelController = subModelController;
+			MeshController result = modelController.gameObject.AddComponent<MeshController>();
+			result.modelController = modelController;
 			return result;
 		}
 
@@ -117,11 +119,9 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			meshRenderer = instanceObject.GetComponent<MeshRenderer>();
 			meshFilter = instanceObject.GetComponent<MeshFilter>();
-			mesh = subModel.mesh;
 
 			indexedControllers.Add(meshID, this);
 
-			subModelController.meshRendererEnabled = meshRenderer.enabled; // This is not optimal, this should happen in submodelcontroller
 			EnableRenderer(!VRModelConfig.singleton.disableMeshRenderers);
 
 			StartCoroutine(LoadMesh());

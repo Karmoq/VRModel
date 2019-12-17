@@ -28,9 +28,6 @@ namespace KAR.VRModel.Core
 			EditorApplication.playModeStateChanged += OnPlayModeStateChange;
 		}
 
-
-		public List<Model> allModels = new List<Model>();
-
 		public Mode mode;
 		public enum Mode
 		{
@@ -44,7 +41,6 @@ namespace KAR.VRModel.Core
 			if (!EditorApplication.isPlaying)
 			{
 				mode = Mode.EditMode;
-				RefreshModels();
 			}
 			EditorApplication.playModeStateChanged -= OnPlayModeStateChange;
 			EditorApplication.playModeStateChanged += OnPlayModeStateChange;
@@ -52,17 +48,10 @@ namespace KAR.VRModel.Core
 
 		#region Modes
 		#region Prefab Mode
-		public void LaunchPrefabMode(Model model)
+		public void LaunchPrefabMode(GameObject prefab)
 		{
-			if (model.IsValid())
-			{
-				PrefabModeController.Launch(model);
-				mode = Mode.PrefabMode;
-			}
-			else
-			{
-				Debug.LogError("Could not load model " + model + ". Validation failed");
-			}
+			PrefabModeController.Launch(prefab);
+			mode = Mode.PrefabMode;
 		}
 		#endregion
 
@@ -96,12 +85,6 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 		#endregion
-
-
-		private void RefreshModels()
-		{
-			allModels = KAR.Utility.ScriptableObjectUtility.FindAll<Model>();
-		}
 	}
 }
 #endif

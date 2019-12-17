@@ -22,14 +22,17 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 
-		public Model model;
-		public ModelController modelController;
+		public GameObject prefab;
+		public GameObject prefabInstance;
 		public Vector3 prefabSpawnPosition;
+
+		public List<Model> models = new List<Model>();
+		public List<ModelController> modelControllers = new List<ModelController>();
 
 
 		#region Flow
 		/// <summary> Launches the prefab mode from outside playmode </summary>
-		public static void Launch(Model _model)
+		public static void Launch(GameObject prefab)
 		{
 			SceneAsset prefabSceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(VRModelConfig.singleton.prefabScenePath);
 			if (prefabSceneAsset == null)
@@ -43,7 +46,7 @@ namespace KAR.VRModel.Core
 			{
 				new GameObject().AddComponent<PrefabModeController>().name = "VR Model Prefab Controller";
 			}
-			PrefabModeController.singleton.model = _model; // Set the model to be edited
+			PrefabModeController.singleton.prefab = prefab; // Set the prefab to be edited
 
 			EditorApplication.isPlaying = true;
 		}
@@ -51,9 +54,20 @@ namespace KAR.VRModel.Core
 		/// <summary> Loads the model from the modelfield </summary>
 		private void Start()
 		{
-			if (model != null)
+			prefabInstance = GameObject.Instantiate(prefab);
+
+			foreach (var meshRenderer in prefabInstance.GetComponentsInChildren<MeshRenderer>())
 			{
-				modelController = model.Load();
+				MeshFilter meshFilter = meshRenderer.GetComponent<MeshFilter>();
+				if (meshFilter != null)
+				{
+					Model model = WorkspaceController.GetModelMesh(meshRenderer);
+					ModelController modelController = ModelController.Create(model, meshRenderer.gameObject);
+					models.Add(model);
+					modelControllers.Add(modelController);
+
+					modelController.Load();
+				}
 			}
 		}
 
@@ -69,9 +83,10 @@ namespace KAR.VRModel.Core
 		{
 			Debug.Log("VRModel/Prefab Controller: Quitting prefabMode");
 
-			model?.Save();
-			model = null;
-			modelController = null;
+			foreach (var modelController in modelControllers)
+			{
+				modelController.Save();
+			}
 		}
 
 		public static void OnEnterEditMode()
@@ -79,8 +94,10 @@ namespace KAR.VRModel.Core
 			ResetToPreviousScenes();
 			if (singleton != null)
 			{
-				singleton.model = null;
-				singleton.modelController = null;
+				singleton.prefab = null;
+				singleton.prefabInstance = null;
+				singleton.modelControllers.Clear();
+				singleton.models.Clear();
 			}
 		}
 		#endregion
@@ -89,12 +106,15 @@ namespace KAR.VRModel.Core
 		#region Control Panel
 		public void OnControlPanelGUI()
 		{
-			if (GUILayout.Button(model.name))
+			if (GUILayout.Button(prefab.name))
 			{
-				Selection.activeObject = model;
+				Selection.activeObject = prefab;
 			}
 
-			modelController?.OnControlPanelGUI();
+			if (GUILayout.Button(prefabInstance.name))
+			{
+				Selection.activeObject = prefabInstance;
+			}
 
 
 			GUILayout.FlexibleSpace();

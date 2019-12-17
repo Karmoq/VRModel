@@ -1,221 +1,271 @@
-﻿using System.Collections.Generic;
-using UnityEditor;
+﻿using System.Collections;
+using System.Collections.Generic;
+using KAR.VRModel.Core.Meshes;
+using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
-#if UNITY_EDITOR
-using UnityEditor.Callbacks;
+using Unity.Entities;
+using UnityEditor;
 using UnityEngine;
-#endif
+
 
 namespace KAR.VRModel.Core
 {
+	/// <summary>
+	/// A VRModel asset that is defined by its mesh, independent of a VRModel
+	/// </summary>
 	public class Model : ScriptableObject
 	{
-		#region Files
-		public GameObject prefab; // Prefab that can be used in scene
-		public GameObject originalPrefab;
-		public History history; // The current history of this file
-		public List<SubModel> submodels = new List<SubModel>();
+		public Mesh mesh;
+		public int meshID => mesh.GetInstanceID();
+		public List<Material> materials = new List<Material>();
+		public History history;
 
-		/// <summary> Returns the save folder of the Model with the trailing '/' </summary>
-		public string saveFolder
+		#region Static
+		public static Model Create(MeshRenderer meshRenderer, bool importImmediately = false)
 		{
-			get
+			Model result = Model.CreateInstance<Model>();
+			AssetDatabase.CreateAsset(result, $"{VRModelConfig.singleton.workspaceFolder}{meshRenderer.name}");
+
+			MeshFilter meshFilter = meshRenderer.GetComponent<MeshFilter>();
+			if (!meshFilter.sharedMesh.isReadable)
 			{
-				string path = AssetDatabase.GetAssetPath(this);
-				int index = path.LastIndexOf('/');
-				if (index == 0) throw new System.Exception("Path is not a valid folder path (no '/' found)");
-				return path.Substring(0, index + 1);
+				result.mesh = KAR.Utility.Meshes.MeshUtility.CopyMesh(meshFilter.sharedMesh);
+				AssetDatabase.AddObjectToAsset(result.mesh, result);
 			}
+			else
+			{
+				result.mesh = meshFilter.sharedMesh;
+			}
+
+			result.materials.AddRange(meshRenderer.sharedMaterials);
+
+			result.history = History.CreateInstance<History>();
+			AssetDatabase.AddObjectToAsset(result.history, result);
+
+			if (importImmediately)
+			{
+				result.Import();
+			}
+			return result;
 		}
 
-		[OnOpenAssetAttribute(1)]
-		public static bool OpenModel(int instanceID, int line)
+		#endregion
+
+		public List<VertexHandleWithAddresses> vertices = new List<VertexHandleWithAddresses>();
+		public List<EdgeHandleData> edges = new List<EdgeHandleData>();
+		public List<TriangleHandleData> triangles = new List<TriangleHandleData>();
+
+
+		#region HandleIDs
+		[SerializeField] private int nextVertexID = 0;
+		public int GetNewVertexID()
 		{
-			Model model = EditorUtility.InstanceIDToObject(instanceID) as Model;
-			if (model != null)
-			{
-				VRMController.singleton.LaunchPrefabMode(model);
-				return true;
-			}
-			return false;
+			return nextVertexID++;
 		}
 
-		public static Model CreateModel(GameObject originalPrefab, bool createNewPrefab = true, bool createNewMeshes = true)
+		[SerializeField] private int nextEdgeID = 0;
+		public int GetNewEdgeID()
 		{
-			string savePath = EditorUtility.SaveFilePanelInProject("Create new VR Model", originalPrefab.name, "asset", "Create a new VR Model file"); // Get the save location for the new VR Model file
-			if (savePath.Length == 0) return null; // Cancel if the path is invalid
-
-			Model model = CreateInstance<Model>(); // Create a new Scriptable Object instance
-			AssetDatabase.CreateAsset(model, savePath); // Create a new Asset out of it
-
-			model.originalPrefab = originalPrefab;
-			model.prefab = CreatePrefab(originalPrefab, model.saveFolder, originalPrefab.name);
-
-			foreach (var transform in model.prefab.GetComponentsInChildren<Transform>())
-			{
-				if (transform.GetComponent<MeshFilter>() == null || transform.GetComponent<MeshRenderer>() == null) continue;
-				Mesh mesh = transform.GetComponent<MeshFilter>().sharedMesh;
-
-				SubModel submodel = null;
-				foreach (var _submodel in model.submodels)
-				{
-					if (_submodel.mesh == mesh) submodel = _submodel;
-				}
-
-				if (submodel == null)
-				{
-					submodel = SubModel.Import(transform.gameObject, model, createNewMeshes);
-					model.submodels.Add(submodel);
-				}
-			}
-
-			AssetDatabase.SaveAssets();
-			return model;
+			return nextEdgeID++;
 		}
 
-		public static GameObject CreatePrefab(GameObject originalPrefab, string modelSaveFolder, string name)
+		[SerializeField] private int nextTriangleID = 0;
+		public int GetNewTriangleID()
 		{
-			// Validate the folder for the prefab
-			if (!AssetDatabase.IsValidFolder(modelSaveFolder + "Prefab"))
-			{
-				AssetDatabase.CreateFolder(modelSaveFolder.TrimEnd('/'), "Prefab");
-			}
-
-			Object prefabInstance = PrefabUtility.InstantiatePrefab(originalPrefab); // Create a temporary instance
-			GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(prefabInstance as GameObject, modelSaveFolder + "Prefab/" + name + ".prefab"); // Create the new prefab variant
-			DestroyImmediate(prefabInstance); // Cleanup the temporary instance
-			return newPrefab;
-		}
-
-		public void Recreate()
-		{
-			if (prefab != null) DestroyImmediate(prefab, true);
-			for (int i = 0; i < submodels.Count; i++)
-			{
-				SubModel submodel = (SubModel)submodels[i];
-				if (submodel.mesh != null) DestroyImmediate(submodel.mesh, true);
-				AssetDatabase.RemoveObjectFromAsset(submodel);
-			}
-			submodels.Clear();
-
-			if (history != null) DestroyImmediate(history, true);
-
-			prefab = CreatePrefab(originalPrefab, saveFolder, name);
-
-			foreach (var transform in prefab.GetComponentsInChildren<Transform>())
-			{
-				if (transform.GetComponent<MeshFilter>() == null || transform.GetComponent<MeshRenderer>() == null) continue;
-				Mesh mesh = transform.GetComponent<MeshFilter>().sharedMesh;
-
-				SubModel _submodel = null;
-				foreach (var submodel in submodels)
-				{
-					if (submodel.mesh == mesh) _submodel = submodel;
-				}
-
-				if (_submodel == null)
-				{
-					_submodel = SubModel.Import(transform.gameObject, this);
-					submodels.Add(_submodel);
-				}
-			}
-		}
-
-
-		public bool IsValid()
-		{
-			if (prefab == null) return false;
-			return true;
+			return nextTriangleID++;
 		}
 		#endregion
 
-		#region Runtime only
-		public ModelController modelController; // ModelController that holds all the controllers
-		public GameObject instance;
-		#endregion
 
-		#region Load/Save
-		public ModelController Load()
+		#region Import
+		public void Import()
 		{
-			instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab); // Create an instance of the model prefab
-			DisableBehaviourStates(); // Disable all behaviours that we do not want to run while editing
+			if (mesh == null) return;
 
-			modelController = ModelController.Create(this); // Create a modelController for editing
+			ImportVertices();
+			ImportEdges();
+			ImportTriangles();
+		}
 
-			// Create a new History if none is available
-			if (history == null)
+
+		private void ImportVertices()
+		{
+			Vector3[] positions = mesh.vertices;
+
+			#region Pregrouping
+			Dictionary<Vector3, List<int>> vertexGroups = new Dictionary<Vector3, List<int>>();
+			for (int i = 0; i < positions.Length; i++)
 			{
-				history = History.Create(saveFolder + "History/", this);
+				Vector3 position = positions[i];
+				if (vertexGroups.ContainsKey(position))
+				{
+					vertexGroups[position].Add(i);
+				}
+				else
+				{
+					vertexGroups.Add(position, new List<int> { i });
+				}
 			}
-			history.Load(); // Load the history
+			#endregion
 
-			modelController.Load(); // Load the controllers
-
-			return modelController;
-		}
-
-		public void Save()
-		{
-			modelController.Save(); // Save the submodels
-
-			// Cleanup the controller
-			DestroyImmediate(modelController.gameObject);
-			modelController = null;
-
-			ResetBehaviourStates(); // Reset the states of all behaviours that were disabled at load
-
-			PrefabUtility.ApplyPrefabInstance(instance, InteractionMode.AutomatedAction); // Apply all changes to the prefab of the model
-			EditorUtility.SetDirty(prefab); // Not sure if this is necessary or if "ApplyPrefabInstance()" does this for us, so im just making it sure
-
-			DestroyImmediate(instance); // Destroy the prefab instance for cleanup
-			instance = null; // Reset the gameobject for cleanup
-
-			AssetDatabase.SaveAssets(); // Save all Assets
-		}
-
-		public void ApplyToPrefab()
-		{
-			PrefabUtility.ApplyPrefabInstance(instance, InteractionMode.AutomatedAction); // Apply all changes to the prefab of the model
-			EditorUtility.SetDirty(prefab); // Not sure if this is necessary or if "ApplyPrefabInstance()" does this for us, so im just making it sure
-		}
-		#endregion
-
-		#region Behaviour States
-		private List<BehaviourState> behaviourStates = new List<BehaviourState>();
-		private void DisableBehaviourStates()
-		{
-			// Debug.Log("Disabled all Behaviours", gameObject);
-			// Save all the behaviour states and then set them to false
-			foreach (var behaviour in instance.GetComponentsInChildren<Behaviour>())
+			foreach (var group in vertexGroups)
 			{
-				BehaviourState state = new BehaviourState(); // Create a new behaviourstate
+				VertexHandleData vertexHandleData = new VertexHandleData
+				{
+					entity = Entity.Null,
+					vertexID = new VertexID(meshID, GetNewVertexID()),
+					globalPosition = group.Key,
+					dirty = true
+				};
 
-				// Save the state
-				state.behaviour = behaviour;
-				state.enabled = behaviour.enabled;
+				List<VertexAddress> addresses = new List<VertexAddress>();
+				foreach (var index in group.Value)
+				{
+					addresses.Add(new VertexAddress(meshID, index));
+				}
+				var vertexWithAddresses = new VertexHandleWithAddresses(
+					vertexHandleData,
+					addresses
+				);
 
-				behaviour.enabled = false; // Disable the behaviour
-
-				behaviourStates.Add(state); // Add it to the list
+				vertices.Add(vertexWithAddresses);
 			}
 		}
 
-		private void ResetBehaviourStates()
+		private void ImportEdges()
 		{
-			// reset the states to the before-editing-state
-			foreach (var state in behaviourStates)
+			Vector3[] vertices = mesh.vertices;
+			int[] triangles = mesh.triangles;
+
+			List<Edge> edges = new List<Edge>();
+			#region Preparation
+			for (int i = 0; i < triangles.Length; i += 3)
 			{
-				state.behaviour.enabled = state.enabled;
+				VertexAddress addressA = new VertexAddress(meshID, triangles[i]);
+				VertexAddress addressB = new VertexAddress(meshID, triangles[i + 1]);
+				VertexAddress addressC = new VertexAddress(meshID, triangles[i + 2]);
+
+				VertexID vertexA = GetVertexIDFromVertexAddress(addressA);
+				VertexID vertexB = GetVertexIDFromVertexAddress(addressB);
+				VertexID vertexC = GetVertexIDFromVertexAddress(addressC);
+
+				Edge edgeA = new Edge(vertexA, vertexB);
+				Edge edgeB = new Edge(vertexB, vertexC);
+				Edge edgeC = new Edge(vertexC, vertexA);
+
+				bool createEdgeA = true;
+				bool createEdgeB = true;
+				bool createEdgeC = true;
+
+				// Check for duplicates
+				foreach (var edge in edges)
+				{
+					if (edge.Equals(edgeA)) createEdgeA = false;
+					if (edge.Equals(edgeB)) createEdgeB = false;
+					if (edge.Equals(edgeC)) createEdgeC = false;
+					if (!createEdgeA && !createEdgeB && !createEdgeC)
+					{
+						break;
+					}
+				}
+
+				if (createEdgeA) edges.Add(edgeA);
+				if (createEdgeB) edges.Add(edgeB);
+				if (createEdgeC) edges.Add(edgeC);
+
 			}
-			behaviourStates.Clear(); // reset the list
+			#endregion
+
+			#region Entity Creation
+			for (int i = 0; i < edges.Count; i++)
+			{
+				Edge edge = edges[i];
+				EdgeHandleData newEdgeHandle = new EdgeHandleData()
+				{
+					meshID = meshID,
+					edgeID = GetNewEdgeID(),
+					dirty = true,
+					entity = Entity.Null,
+					vertexIDA = edge.vertexA,
+					vertexIDB = edge.vertexB,
+				};
+				this.edges.Add(newEdgeHandle);
+			}
+			#endregion
+		}
+
+		private struct Edge
+		{
+			public VertexID vertexA;
+			public VertexID vertexB;
+
+			public Edge(VertexID vertexA, VertexID vertexB)
+			{
+				this.vertexA = vertexA;
+				this.vertexB = vertexB;
+			}
+
+			public bool Equals(Edge other)
+			{
+				return (vertexA == other.vertexA && vertexB == other.vertexB)
+				|| (vertexA == other.vertexB && vertexB == other.vertexA);
+			}
+		}
+
+		private void ImportTriangles()
+		{
+			Vector3[] vertices = mesh.vertices;
+			int[] triangles = mesh.triangles;
+
+			for (int i = 0; i < triangles.Length; i += 3)
+			{
+				int entityIndex = (int)(i / 3);
+
+				VertexAddress addressA = new VertexAddress(meshID, triangles[i]);
+				VertexAddress addressB = new VertexAddress(meshID, triangles[i + 1]);
+				VertexAddress addressC = new VertexAddress(meshID, triangles[i + 2]);
+
+				VertexID vertexA = GetVertexIDFromVertexAddress(addressA);
+				VertexID vertexB = GetVertexIDFromVertexAddress(addressB);
+				VertexID vertexC = GetVertexIDFromVertexAddress(addressC);
+
+				TriangleHandleData triangleHandle = new TriangleHandleData()
+				{
+					entity = Entity.Null,
+					triangleID = GetNewTriangleID(),
+					positionsDirty = true,
+					indicesDirty = true,
+					meshID = meshID,
+					vertexIDA = vertexA,
+					vertexIndexA = addressA.vertexIndex,
+					vertexIDB = vertexB,
+					vertexIndexB = addressB.vertexIndex,
+					vertexIDC = vertexC,
+					vertexIndexC = addressC.vertexIndex
+				};
+				this.triangles.Add(triangleHandle);
+			}
+		}
+
+		#endregion
+
+
+		#region Utility
+		private VertexID GetVertexIDFromVertexAddress(VertexAddress vertexAddress)
+		{
+			foreach (var vertex in vertices)
+			{
+				// We dont have to check for the meshID as it should not be different
+				foreach (var address in vertex.addresses)
+				{
+					if (address.vertexIndex == vertexAddress.vertexIndex)
+					{
+						return vertex.vertexHandleData.vertexID;
+					}
+				}
+			}
+			return VertexID.Null;
 		}
 		#endregion
-	}
-
-	[System.Serializable]
-	public struct BehaviourState
-	{
-		public Behaviour behaviour; // the behaviour (duh!)
-		public bool enabled; // the state the behaviour had before editing
 	}
 }

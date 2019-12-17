@@ -55,7 +55,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			EntityManager manager = World.Active.EntityManager;
 			List<TriangleHandleData> result = new List<TriangleHandleData>();
-			var triangleHandles = submodel.triangles;
+			var triangleHandles = meshController.triangles;
 			NativeArray<Entity> entities = new NativeArray<Entity>(triangleHandles.Count, Allocator.Temp);
 
 			manager.Instantiate(triangleHandlePrefabEntity, entities);
@@ -98,7 +98,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				positionsDirty = true,
 				indicesDirty = true,
 				meshID = vertexDataA.vertexID.meshID,
-				triangleID = meshController.subModel.GetNewTriangleID(),
+				triangleID = meshController.GetNewTriangleID(),
 
 				vertexIDA = vertexDataA.vertexID,
 				vertexIndexA = bufferA[0].address.vertexIndex,
@@ -135,7 +135,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					entity = entity,
 					meshID = meshID,
-					triangleID = meshController.subModel.GetNewTriangleID(),
+					triangleID = meshController.GetNewTriangleID(),
 					indicesDirty = true,
 					positionsDirty = true,
 				};
@@ -163,7 +163,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				positionsDirty = true,
 				indicesDirty = true,
 				meshID = original.meshID,
-				triangleID = meshController.subModel.GetNewTriangleID(),
+				triangleID = meshController.GetNewTriangleID(),
 
 				vertexIDA = original.vertexIDA,
 				vertexIDB = original.vertexIDB,
@@ -199,7 +199,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			for (int i = 0; i < triangleHandleArray.Length; i++)
 			{
 				TriangleHandleData triangleHandle = triangleHandleArray[i];
-				if (triangleHandle.meshID != meshID) continue; // Continue if the edge does not belong to this submodel
+				if (triangleHandle.meshID != meshID) continue; // Continue if the edge does not belong to this model
 				result.Add(triangleHandle);
 			}
 			triangleHandleArray.Dispose();

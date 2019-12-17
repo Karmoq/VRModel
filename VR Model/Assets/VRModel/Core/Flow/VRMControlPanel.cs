@@ -113,30 +113,7 @@ namespace KAR.VRModel.Core
 		{
 			if (!EditorApplication.isPlaying)
 			{
-				if (selection is GameObject)
-				{
-					PrefabAssetType prefabType = PrefabUtility.GetPrefabAssetType(selection);
-
-					if (prefabType == PrefabAssetType.Model || prefabType == PrefabAssetType.Regular || prefabType == PrefabAssetType.Variant)
-					{
-						using (new EditorGUILayout.HorizontalScope())
-						{
-							if (GUILayout.Button("Create VR Model"))
-							{
-								Model.CreateModel(selection as GameObject);
-							}
-							createNewPrefab = GUILayout.Toggle(createNewPrefab, "Create new Prefab");
-						}
-					}
-				}
-				else if (selection is Model)
-				{
-					if (GUILayout.Button("Launch VR Model in Prefab Mode"))
-					{
-						VRMController.singleton.LaunchPrefabMode(selection as Model);
-					}
-				}
-				else if (selection is SceneAsset)
+				if (selection is SceneAsset)
 				{
 					if (GUILayout.Button("Launch scene in Scene Mode"))
 					{

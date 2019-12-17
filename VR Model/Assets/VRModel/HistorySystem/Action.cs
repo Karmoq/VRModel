@@ -10,7 +10,6 @@ namespace KAR.VRModel.HistorySystem
 	public abstract class Action : ScriptableObject
 	{
 		public Stream stream;
-		public Model model => stream?.history?.model;
 		public Action previousAction;
 		public Action nextAction;
 

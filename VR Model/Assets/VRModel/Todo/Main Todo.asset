@@ -17,6 +17,13 @@ MonoBehaviour:
     content: Create an editmode similar to VRMPrefabmode that allows the user to
       open a scene in VR and select the objects he wants to edit in the scene
     references: []
+  - name: Rethink the VRModel asset structure
+    content: Since we are not guaranteed to work with prefabs in the scene edit mode,
+      we should consider reworking the current asset structure to be prefab independent
+      and determine models on the meshes (as initially intended).
+    references:
+    - {fileID: 11500000, guid: df9d79551e6a63d4f9fa570b318cc7e1, type: 3}
+    - {fileID: 11500000, guid: 64043443ec42a1544bd1fa87cdd7c538, type: 3}
   todones:
   - name: Camerarig controller
     content: Create a camerarig controller that allows the user to move and scale

@@ -15,7 +15,7 @@ namespace KAR.VRModel.Tools.Meshes
 	[RequireComponent(typeof(ToolHandleFalloff))]
 	public class MeshTransformToolHandle : MeshToolHandle
 	{
-		protected MeshTransformAction currentAction;
+		private MeshTransformActionFactory actionFactory = new MeshTransformActionFactory();
 		protected ToolHandleFalloff handleFalloff;
 
 		protected List<FallOffPosition> fallOffPositions = new List<FallOffPosition>();
@@ -46,28 +46,14 @@ namespace KAR.VRModel.Tools.Meshes
 
 			fallOffPositions = GetFallOffPositions();
 
-			currentAction = ScriptableObject.CreateInstance<MeshTransformAction>();
-			if (currentAction != null)
-			{
-				currentAction.AddPrePosition(GetPositions(selectedEntities));
-			}
+			actionFactory.AddPrePosition(GetPositions(selectedEntities));
 		}
 
 		protected override void EndAction()
 		{
-			if (currentAction != null)
-			{
-				currentAction.AddPostPosition(GetPositions(selectedEntities));
-				if (currentAction.hasData)
-				{
-					PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
-				}
-				else
-				{
-					Destroy(currentAction);
-				}
-				currentAction = null;
-			}
+			actionFactory.AddPostPosition(GetPositions(selectedEntities));
+			actionFactory.AddToHistory(); // Automaticall searches for the models and adds new actions to their histories
+
 			selectedEntities.Clear();
 		}
 

@@ -150,6 +150,9 @@ namespace KAR.VRModel.Core
 		public float physicsStep = 0.1f;
 		public DateTime nextPhysicsStep = DateTime.Now;
 
+		public List<Model> models = new List<Model>();
+		public List<ModelController> modelControllers = new List<ModelController>();
+
 		public void Start()
 		{
 			Time.timeScale = 0;
@@ -185,6 +188,17 @@ namespace KAR.VRModel.Core
 					camera.gameObject.SetActive(false);
 				}
 			}
+		}
+
+		public ModelController LoadModel(MeshRenderer meshRenderer)
+		{
+			Model model = WorkspaceController.GetModelMesh(meshRenderer);
+
+			models.Add(model);
+
+			ModelController modelController = ModelController.Create(model, meshRenderer.gameObject);
+			modelControllers.Add(modelController);
+			return modelController;
 		}
 	}
 }

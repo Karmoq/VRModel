@@ -65,7 +65,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
 			if (meshController != null)
 			{
-				return meshController.subModel.GetNewVertexID();
+				return meshController.GetNewVertexID();
 			}
 
 			return -1;
@@ -77,7 +77,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public List<VertexHandleData> Load()
 		{
 			EntityManager manager = World.Active.EntityManager;
-			var vertexHandles = submodel.vertices;
+			var vertexHandles = meshController.vertices;
 			NativeArray<Entity> entities = new NativeArray<Entity>(vertexHandles.Count, Allocator.Temp);
 			List<VertexHandleData> result = new List<VertexHandleData>();
 
@@ -121,7 +121,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(meshID, meshController.subModel.GetNewVertexID()),
+				new VertexID(meshID, meshController.GetNewVertexID()),
 				globalPosition,
 				true
 			);
@@ -155,7 +155,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				Entity entity = entities[i];
 				VertexHandleData newHandle = new VertexHandleData(
 					entity,
-					new VertexID(meshID, meshController.subModel.GetNewVertexID()),
+					new VertexID(meshID, meshController.GetNewVertexID()),
 					Vector3.zero,
 					true
 				);
@@ -183,7 +183,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			VertexHandleData result = new VertexHandleData(
 				newEntity,
-				new VertexID(original.vertexHandleData.vertexID.meshID, meshController.subModel.GetNewVertexID()),
+				new VertexID(original.vertexHandleData.vertexID.meshID, meshController.GetNewVertexID()),
 				original.vertexHandleData.globalPosition,
 				true
 			);
@@ -219,7 +219,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 				VertexHandleData newData = new VertexHandleData(
 					newEntity,
-					new VertexID(original.vertexHandleData.vertexID.meshID, meshController.subModel.GetNewVertexID()),
+					new VertexID(original.vertexHandleData.vertexID.meshID, meshController.GetNewVertexID()),
 					original.vertexHandleData.globalPosition,
 					true
 				);
