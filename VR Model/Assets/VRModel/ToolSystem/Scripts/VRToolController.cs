@@ -32,12 +32,11 @@ namespace KAR.VRModel.Tools
 			}
 
 			if (UIModeCollider == null) UIModeCollider = GetComponent<Collider>();
+		}
 
-			if (activeTool != null)
-			{
-				LoadTool(activeTool);
-			}
 
+		private void Start()
+		{
 			if (inputSource == SteamVR_Input_Sources.LeftHand)
 			{
 				otherController = RigController.singleton.rightController;
@@ -46,6 +45,12 @@ namespace KAR.VRModel.Tools
 			{
 				otherController = RigController.singleton.leftController;
 			}
+
+			if (activeTool != null)
+			{
+				LoadTool(activeTool);
+			}
+
 		}
 
 		private void Update()

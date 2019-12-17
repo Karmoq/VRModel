@@ -8,15 +8,15 @@ using UnityEngine;
 namespace KAR.VRModel.Core
 {
 	[System.Serializable]
-	public class VRMPrefabModeController : MonoBehaviour
+	public class PrefabModeController : ModeController
 	{
 		#region Singleton
-		private static VRMPrefabModeController _singleton;
-		public static VRMPrefabModeController singleton
+		private static PrefabModeController _singleton;
+		public static PrefabModeController singleton
 		{
 			get
 			{
-				if (_singleton == null) _singleton = FindObjectOfType<VRMPrefabModeController>();
+				if (_singleton == null) _singleton = FindObjectOfType<PrefabModeController>();
 				return _singleton;
 			}
 		}
@@ -31,13 +31,19 @@ namespace KAR.VRModel.Core
 		/// <summary> Launches the prefab mode from outside playmode </summary>
 		public static void Launch(Model _model)
 		{
-			OpenPrefabScene(); // Open the prefab scene set in the config file
-
-			if (VRMPrefabModeController.singleton == null) // Guarantee the prefab mode controller
+			SceneAsset prefabSceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(VRModelConfig.singleton.prefabScenePath);
+			if (prefabSceneAsset == null)
 			{
-				new GameObject().AddComponent<VRMPrefabModeController>().name = "VR Model Prefab Controller";
+				Debug.LogError($"Prefab Scene Asset not found");
+				return;
 			}
-			VRMPrefabModeController.singleton.model = _model; // Set the model to be edited
+			OpenScene(prefabSceneAsset); // Open the prefab scene set in the config file
+
+			if (PrefabModeController.singleton == null) // Guarantee the prefab mode controller
+			{
+				new GameObject().AddComponent<PrefabModeController>().name = "VR Model Prefab Controller";
+			}
+			PrefabModeController.singleton.model = _model; // Set the model to be edited
 
 			EditorApplication.isPlaying = true;
 		}
@@ -79,40 +85,6 @@ namespace KAR.VRModel.Core
 		}
 		#endregion
 		#endregion
-
-		#region Scene
-		private static List<string> previousScenePaths => VRModelCache.singleton.previousScenePaths;
-		private static void OpenPrefabScene()
-		{
-			previousScenePaths.Clear();
-			for (int i = 0; i < EditorSceneManager.loadedSceneCount; i++)
-			{
-				previousScenePaths.Add(EditorSceneManager.GetSceneAt(i).path);
-			}
-			try
-			{
-				VRModelCache.singleton.prefabScenePath = EditorSceneManager.OpenScene(VRModelConfig.singleton.prefabScenePath, OpenSceneMode.Single).path;
-			}
-			catch (Exception e)
-			{
-				throw new PrefabModeException("VRModel: Could not find prefab scene at path " + VRModelCache.singleton.prefabScenePath + " \n " + e.ToString());
-			}
-		}
-
-		private static void ResetToPreviousScenes()
-		{
-			foreach (var scenePath in previousScenePaths)
-			{
-				EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
-			}
-			if (EditorSceneManager.loadedSceneCount > 1)
-			{
-				EditorSceneManager.CloseScene(EditorSceneManager.GetSceneByPath(VRModelCache.singleton.prefabScenePath), true);
-			}
-			previousScenePaths.Clear();
-		}
-		#endregion
-
 
 		#region Control Panel
 		public void OnControlPanelGUI()

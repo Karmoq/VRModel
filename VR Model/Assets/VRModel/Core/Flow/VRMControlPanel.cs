@@ -80,9 +80,9 @@ namespace KAR.VRModel.Core
 			if (showFullInfo) EditorGUILayout.LabelField("Controller: " + VRMController.singleton);
 			if (showFullInfo)
 			{
-				if (VRMPrefabModeController.singleton != null && GUILayout.Button("PrefabController: " + VRMPrefabModeController.singleton))
+				if (PrefabModeController.singleton != null && GUILayout.Button("PrefabController: " + PrefabModeController.singleton))
 				{
-					Selection.activeGameObject = VRMPrefabModeController.singleton.gameObject;
+					Selection.activeGameObject = PrefabModeController.singleton.gameObject;
 				}
 			}
 
@@ -136,6 +136,13 @@ namespace KAR.VRModel.Core
 						VRMController.singleton.LaunchPrefabMode(selection as Model);
 					}
 				}
+				else if (selection is SceneAsset)
+				{
+					if (GUILayout.Button("Launch scene in Scene Mode"))
+					{
+						VRMController.singleton.LaunchSceneMode(selection as SceneAsset);
+					}
+				}
 				else
 				{
 					GUILayout.Label("Select a prefab or a VRModel for more options");
@@ -152,13 +159,26 @@ namespace KAR.VRModel.Core
 
 			MeshController.OnControlPanelGUI();
 
-			VRMPrefabModeController.singleton.OnControlPanelGUI();
+			PrefabModeController.singleton.OnControlPanelGUI();
 
 			GUILayout.FlexibleSpace();
 		}
 		#endregion
 
-		private void ShowSceneMode() { }
+		private void ShowSceneMode()
+		{
+			GameObject instancedObject = Selection.activeGameObject;
+			if (instancedObject != null)
+			{
+				if (EditorApplication.isPlaying)
+				{
+					if (GUILayout.Button("Set Selected GameObject Dirty for caching"))
+					{
+						SceneChangeUtility.SetDirty(instancedObject);
+					}
+				}
+			}
+		}
 		#endregion
 	}
 }

@@ -1,6 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor.SceneManagement;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -54,7 +56,7 @@ namespace KAR.VRModel.Core
 		{
 			if (model.IsValid())
 			{
-				VRMPrefabModeController.Launch(model);
+				PrefabModeController.Launch(model);
 				mode = Mode.PrefabMode;
 			}
 			else
@@ -65,9 +67,10 @@ namespace KAR.VRModel.Core
 		#endregion
 
 		#region Scene Mode
-		public void LaunchSceneMode()
+		public void LaunchSceneMode(SceneAsset sceneAsset)
 		{
-			Debug.LogWarning("Sorry, this feature is not implemented yet");
+			SceneModeController.Launch(sceneAsset);
+			mode = Mode.SceneMode;
 		}
 		#endregion
 
@@ -82,7 +85,11 @@ namespace KAR.VRModel.Core
 			{
 				if (singleton.mode == Mode.PrefabMode)
 				{
-					VRMPrefabModeController.OnEnterEditMode();
+					PrefabModeController.OnEnterEditMode();
+				}
+				else if (singleton.mode == Mode.SceneMode)
+				{
+					SceneModeController.OnEnterEditMode();
 				}
 				singleton.mode = Mode.EditMode;
 			}

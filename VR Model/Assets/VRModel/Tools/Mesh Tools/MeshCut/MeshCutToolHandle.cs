@@ -50,7 +50,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 				if (currentAction.hasData)
 				{
-					VRMPrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
+					PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
 				}
 				else
 				{

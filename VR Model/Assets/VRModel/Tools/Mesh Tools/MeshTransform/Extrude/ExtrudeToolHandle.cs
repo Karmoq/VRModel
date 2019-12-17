@@ -8,7 +8,7 @@ namespace KAR.VRModel.Tools.Meshes
 {
 	public class ExtrudeToolHandle : MeshTransformToolHandle
 	{
-		protected new AdditiveAction currentAction;
+		protected AdditiveAction additiveAction;
 		public HashSet<int> currentMeshIDs = new HashSet<int>(); // The currently affected meshIDs
 
 		protected override void BeginAction()
@@ -16,8 +16,8 @@ namespace KAR.VRModel.Tools.Meshes
 			selectedEntities = handleShape.GetEntitiesInCollider();
 			currentMeshIDs = GetMeshIDsFromEntities(selectedEntities);
 
-			currentAction = AdditiveAction.CreateInstance<AdditiveAction>();
-			currentAction.SetPreStates(currentMeshIDs);
+			additiveAction = AdditiveAction.CreateInstance<AdditiveAction>();
+			additiveAction.SetPreStates(currentMeshIDs);
 
 			selectedEntities = ExtrudeTool.Extrude(selectedEntities);
 			active = true;
@@ -25,18 +25,18 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void EndAction()
 		{
-			if (currentAction != null)
+			if (additiveAction != null)
 			{
-				currentAction.SetPostStates(currentMeshIDs);
-				if (currentAction.hasData)
+				additiveAction.SetPostStates(currentMeshIDs);
+				if (additiveAction.hasData)
 				{
-					VRMPrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
+					PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(additiveAction);
 				}
 				else
 				{
-					Destroy(currentAction);
+					Destroy(additiveAction);
 				}
-				currentAction = null;
+				additiveAction = null;
 			}
 			selectedEntities.Clear();
 		}

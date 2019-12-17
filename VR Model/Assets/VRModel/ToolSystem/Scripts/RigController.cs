@@ -36,9 +36,9 @@ namespace KAR.VRModel.Tools
 
 		private void Start()
 		{
-			if (VRMPrefabModeController.singleton != null)
+			if (PrefabModeController.singleton != null)
 			{
-				Bounds bounds = VRMPrefabModeController.singleton.modelController.GetBounds();
+				Bounds bounds = PrefabModeController.singleton.modelController.GetBounds();
 				RigController.singleton.FitToBounds(bounds);
 			}
 		}

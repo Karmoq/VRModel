@@ -60,7 +60,7 @@ namespace KAR.VRModel.Tools.Meshes
 				currentAction.AddPostPosition(GetPositions(selectedEntities));
 				if (currentAction.hasData)
 				{
-					VRMPrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
+					PrefabModeController.singleton.modelController.model.history.mainStream.AddAction(currentAction);
 				}
 				else
 				{
