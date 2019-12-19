@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   keepOriginalPrefab: 1
   prefabScenePath: Assets/VRModel/Scenes/Default Prefab Scene.unity
-  disableMeshRenderers: 1
+  workspaceFolder: Assets/VRModel Workspace/
+  disableMeshRenderers: 0
   moduleConfigs:
   - {fileID: 11400000, guid: 1f65411fd914db24e9fc822f44173fb1, type: 2}
   - {fileID: 11400000, guid: fa95899ec2860f448b444baa320e11ae, type: 2}

@@ -113,16 +113,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					points[1] = ltWMatrix.MultiplyPoint(triangleData.positionB);
 					points[2] = ltWMatrix.MultiplyPoint(triangleData.positionC);
 
-					NativeArray<int> indices = new NativeArray<int>(3, Allocator.Temp);
-					indices[0] = 0;
-					indices[1] = 1;
-					indices[2] = 2;
-
-					collider = Unity.Physics.MeshCollider.Create(points, indices, filter);
+					collider = Unity.Physics.PolygonCollider.CreateTriangle(points[0], points[1], points[2], filter);
 					colliderData.Value = collider;
 
 					points.Dispose();
-					indices.Dispose();
 				}
 			}
 		}

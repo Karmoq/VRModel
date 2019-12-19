@@ -1,6 +1,8 @@
 ﻿// using UnityEngine;
 
 
+using Unity.Mathematics;
+
 namespace KAR.VRModel.Core.Meshes
 {
 	[System.Serializable]
@@ -9,11 +11,13 @@ namespace KAR.VRModel.Core.Meshes
 	{
 		[Unity.Collections.ReadOnly] public int meshID;
 		[Unity.Collections.ReadOnly] public int vertexIndex;
+		[Unity.Collections.ReadOnly] public float2 uv;
 
-		public VertexAddress(int meshID, int vertexIndex)
+		public VertexAddress(int meshID, int vertexIndex, float2 uv = default(float2))
 		{
 			this.meshID = meshID;
 			this.vertexIndex = vertexIndex;
+			this.uv = uv;
 		}
 
 		public override bool Equals(object obj)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
+using Sirenix.OdinInspector;
 using Unity.Entities;
 using UnityEditor;
 using UnityEngine;
@@ -24,7 +25,9 @@ namespace KAR.VRModel.Core
 		public static Model Create(MeshRenderer meshRenderer, bool importImmediately = false)
 		{
 			Model result = Model.CreateInstance<Model>();
-			AssetDatabase.CreateAsset(result, $"{VRModelConfig.singleton.workspaceFolder}{meshRenderer.name}");
+			string name = meshRenderer.name;
+			name = name.Replace('.', '_');
+			AssetDatabase.CreateAsset(result, $"{VRModelConfig.singleton.workspaceFolder}{meshRenderer.name}.asset");
 
 			MeshFilter meshFilter = meshRenderer.GetComponent<MeshFilter>();
 			if (!meshFilter.sharedMesh.isReadable)
@@ -91,6 +94,7 @@ namespace KAR.VRModel.Core
 		private void ImportVertices()
 		{
 			Vector3[] positions = mesh.vertices;
+			Vector2[] uvs = mesh.uv;
 
 			#region Pregrouping
 			Dictionary<Vector3, List<int>> vertexGroups = new Dictionary<Vector3, List<int>>();
@@ -121,7 +125,7 @@ namespace KAR.VRModel.Core
 				List<VertexAddress> addresses = new List<VertexAddress>();
 				foreach (var index in group.Value)
 				{
-					addresses.Add(new VertexAddress(meshID, index));
+					addresses.Add(new VertexAddress(meshID, index, uvs[index]));
 				}
 				var vertexWithAddresses = new VertexHandleWithAddresses(
 					vertexHandleData,
@@ -266,6 +270,12 @@ namespace KAR.VRModel.Core
 			}
 			return VertexID.Null;
 		}
+
+		[Button]
+		public void RecalculateNormals() => mesh.RecalculateNormals();
+
+		[Button]
+		public void RecalculateBounds() => mesh.RecalculateBounds();
 		#endregion
 	}
 }

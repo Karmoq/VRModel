@@ -3,7 +3,7 @@ using KAR.VRModel.Core.Meshes.Handles;
 
 namespace KAR.VRModel.Tools.Meshes
 {
-	public class MeshUtility
+	public static class MeshUtility
 	{
 		public static EntityManager manager => World.Active.EntityManager;
 

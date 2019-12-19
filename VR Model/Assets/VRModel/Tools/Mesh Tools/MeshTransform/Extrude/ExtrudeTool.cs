@@ -29,8 +29,6 @@ namespace KAR.VRModel.Tools.Meshes
 			MeshPart border = meshToSeparate.GetBorder(); // The ring of edges and vertices around the meshToSeparate
 			if (border == null) Debug.LogWarning("No border found");
 
-			Debug.Log($"Border {border.ToString()}");
-
 			meshToSeparate.Extrude(border);
 
 			meshToSeparate.ApplyChanges(manager);

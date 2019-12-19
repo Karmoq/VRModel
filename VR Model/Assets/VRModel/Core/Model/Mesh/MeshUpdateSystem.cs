@@ -48,7 +48,7 @@ namespace KAR.VRModel.Core.Meshes
 				{
 					foreach (var address in handle.addresses)
 					{
-						positions.Add(new VertexPosition(address.vertexIndex, handle.vertexHandleData.globalPosition));
+						positions.Add(new VertexPosition(address.vertexIndex, handle.vertexHandleData.globalPosition, address.uv));
 					}
 				}
 				var sortedPositions = positions.OrderBy(x => x.index);
@@ -67,9 +67,15 @@ namespace KAR.VRModel.Core.Meshes
 					triangles.Add(handle.vertexIndexC);
 				}
 
+				Vector2[] uvs = sortedPositions.Select(x => x.uv).ToArray();
+
 				mesh.Clear(); // Clear vertices and triangles
 				mesh.vertices = vertices;
 				mesh.triangles = triangles.ToArray();
+				mesh.uv = uvs;
+
+				mesh.RecalculateNormals();
+				mesh.RecalculateBounds();
 			}
 
 			dirtyMeshIDs.Clear();
@@ -81,11 +87,13 @@ namespace KAR.VRModel.Core.Meshes
 		{
 			public int index;
 			public Vector3 position;
+			public Vector2 uv;
 
-			public VertexPosition(int index, Vector3 position)
+			public VertexPosition(int index, Vector3 position, Vector2 uv)
 			{
 				this.index = index;
 				this.position = position;
+				this.uv = uv;
 			}
 		}
 	}

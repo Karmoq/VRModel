@@ -101,7 +101,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	public struct VertexID
 	{
 		public int meshID;
-		public int vertexID;
+		public int vertexID; // Not the index of any vertex! This is a runtime value used by edges and triangles for reference!
 
 		public static VertexID Null => new VertexID(-1, -1);
 		public VertexID(int meshID, int vertexID)

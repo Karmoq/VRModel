@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using KAR.VRModel.Core;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Tools.Meshes;
+using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Physics;
 using Unity.Physics.Extensions;
@@ -244,7 +246,9 @@ namespace KAR.VRModel.Tools
 					triangles = colliderMesh.triangles;
 				}
 
-				NativeArray<float3> vertexArray = new NativeArray<float3>(vertices.Length, Allocator.Temp);
+
+
+				NativeArray<float3> vertexArray = new NativeArray<float3>(vertices.Length, Allocator.TempJob);
 				for (int i = 0; i < vertices.Length; i++)
 				{
 					Vector3 vertex = (Vector3)vertices[i];
@@ -258,13 +262,26 @@ namespace KAR.VRModel.Tools
 
 				ConvexHullGenerationParameters convexGen = new ConvexHullGenerationParameters()
 				{
-					BevelRadius = 0,
-					MinimumAngle = 10,
+					BevelRadius = 0.1f,
+					MinimumAngle = 0,
 					SimplificationTolerance = 0
 				};
-				result = Unity.Physics.ConvexCollider.Create(vertexArray, convexGen, filter);
+
+				NativeArray<BlobAssetReference<Unity.Physics.Collider>> colliders = new NativeArray<BlobAssetReference<Unity.Physics.Collider>>(1, Allocator.TempJob);
+				var convexJob = new CreateConvexColliderJob()
+				{
+					collider = colliders,
+					vertexArray = vertexArray,
+					convexGenParams = convexGen,
+					filter = filter,
+				};
+				var convexJobHandle = convexJob.Schedule();
+				convexJobHandle.Complete();
+				result = convexJob.collider[0];
+
 				// result = Unity.Physics.MeshCollider.Create(vertexArray, triangleArray, filter);
 
+				colliders.Dispose();
 				vertexArray.Dispose();
 				triangleArray.Dispose();
 
@@ -309,6 +326,19 @@ namespace KAR.VRModel.Tools
 			return result;
 		}
 
+
+		[BurstCompile]
+		public struct CreateConvexColliderJob : IJob
+		{
+			public NativeArray<BlobAssetReference<Unity.Physics.Collider>> collider;
+			public NativeArray<float3> vertexArray;
+			public ConvexHullGenerationParameters convexGenParams;
+			public CollisionFilter filter;
+			public void Execute()
+			{
+				collider[0] = Unity.Physics.ConvexCollider.Create(vertexArray, convexGenParams, filter);
+			}
+		}
 
 		public void OnTriggerEnter(UnityEngine.Collider other)
 		{
