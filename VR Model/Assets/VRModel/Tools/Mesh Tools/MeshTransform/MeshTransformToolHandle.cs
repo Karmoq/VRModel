@@ -111,7 +111,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 				fallOffPositions[i] = fallOffPos;
 			}
-			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
+			World.DefaultGameObjectInjectionWorld.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
 
 			// if (Handles.mode == HandleMode.Vertices)
 			// {

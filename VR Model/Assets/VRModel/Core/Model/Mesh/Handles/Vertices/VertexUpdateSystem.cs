@@ -10,6 +10,8 @@ namespace KAR.VRModel.Core.Meshes
 	public class VertexUpdateSystem : JobComponentSystem
 	{
 
+		private static World world = World.DefaultGameObjectInjectionWorld;
+
 		protected override JobHandle OnUpdate(JobHandle inputDeps)
 		{
 			return inputDeps;
@@ -21,7 +23,8 @@ namespace KAR.VRModel.Core.Meshes
 		#region Utility Functions
 		public static VertexHandleData GetVertexDataFromVertexAddress(VertexAddress address)
 		{
-			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
+
+			var entityQuery = World.DefaultGameObjectInjectionWorld.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return VertexHandleData.Null;
 
 			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
@@ -32,7 +35,7 @@ namespace KAR.VRModel.Core.Meshes
 				VertexHandleData vertexData = vertexDataArray[i];
 				if (vertexData.vertexID.meshID == address.meshID)
 				{
-					var addressBuffer = World.Active.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+					var addressBuffer = World.DefaultGameObjectInjectionWorld.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
 					foreach (var entry in addressBuffer)
 					{
 						if (entry.address == address)
@@ -53,7 +56,7 @@ namespace KAR.VRModel.Core.Meshes
 		// TODO: Convert this into a paralleljob
 		public static Dictionary<VertexAddress, VertexHandleData> GetVertexDatasFromVertexAddresses(List<VertexAddress> addresses)
 		{
-			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
+			var entityQuery = World.DefaultGameObjectInjectionWorld.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return null;
 
 			Dictionary<VertexAddress, VertexHandleData> result = new Dictionary<VertexAddress, VertexHandleData>();
@@ -71,7 +74,7 @@ namespace KAR.VRModel.Core.Meshes
 					VertexHandleData vertexData = vertexDataArray[a];
 					if (vertexData.meshID == address.meshID)
 					{
-						var addressBuffer = World.Active.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+						var addressBuffer = World.DefaultGameObjectInjectionWorld.EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
 						foreach (var entry in addressBuffer)
 						{
 							if (entry.address == address)
@@ -118,7 +121,7 @@ namespace KAR.VRModel.Core.Meshes
 
 		public static VertexHandleData GetVertexDataFromVertexID(VertexID vertexID)
 		{
-			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
+			var entityQuery = World.DefaultGameObjectInjectionWorld.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return VertexHandleData.Null;
 
 			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
@@ -141,7 +144,7 @@ namespace KAR.VRModel.Core.Meshes
 
 		public static List<VertexHandleData> GetVertexDataFromVertexID(params VertexID[] vertexIDs)
 		{
-			var entityQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
+			var entityQuery = World.DefaultGameObjectInjectionWorld.EntityManager.CreateEntityQuery(typeof(VertexHandleData), typeof(VertexAddressBufferElement));
 			if (entityQuery == null) return null;
 
 			List<VertexHandleData> result = new List<VertexHandleData>();

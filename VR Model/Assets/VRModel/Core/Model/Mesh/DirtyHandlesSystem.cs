@@ -11,7 +11,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[AlwaysUpdateSystem]
 	public class DirtyHandlesSystem : JobComponentSystem
 	{
-		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
+		private VertexUpdateSystem vertexUpdateSystem => World.GetExistingSystem<VertexUpdateSystem>();
 
 		protected override void OnStartRunning()
 		{

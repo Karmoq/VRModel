@@ -192,22 +192,6 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 		#endregion
 
-		#region Utility
-		// public static Dictionary<int, int> GetMaxIndices()
-		// {
-		// 	EntityQuery vertexQuery = World.Active.EntityManager.CreateEntityQuery(typeof(VertexData), typeof(VertexAddressBufferElement));
-
-		// 	NativeArray<Entity> entityArray = vertexQuery.ToEntityArray(Allocator.TempJob);
-		// 	for (int i = 0; i < entityArray.Length; i++)
-		// 	{
-		// 		Entity entity = entityArray[i];
-
-		// 	}
-		// 	entityArray.Dispose();
-		// }
-
-
-		#endregion
 
 
 

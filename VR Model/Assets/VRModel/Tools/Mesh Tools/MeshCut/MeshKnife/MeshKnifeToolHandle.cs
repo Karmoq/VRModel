@@ -22,8 +22,8 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 
-		public AdditiveActionFactory actionFactory = new AdditiveActionFactory();
-		private Dictionary<Entity, EdgecastHit> edgecastHits = new Dictionary<Entity, EdgecastHit>();
+		public new AdditiveActionFactory actionFactory = new AdditiveActionFactory();
+		private new Dictionary<Entity, EdgecastHit> edgecastHits = new Dictionary<Entity, EdgecastHit>();
 
 		protected override void Update()
 		{

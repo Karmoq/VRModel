@@ -25,7 +25,7 @@ namespace KAR.VRModel.Tools.Meshes
 		#endregion
 
 		#region Utility
-		public static EntityManager manager => World.Active.EntityManager;
+		public static EntityManager manager => World.DefaultGameObjectInjectionWorld.EntityManager;
 
 		#region VertexIDs
 		/// <summary> Returns all vertices that are in the current selection </summary>

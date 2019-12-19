@@ -16,7 +16,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			List<EdgecastHit> result = new List<EdgecastHit>();
 
-			var physicsWorldSystem = World.Active.GetExistingSystem<BuildPhysicsWorld>();
+			var physicsWorldSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystem<BuildPhysicsWorld>();
 			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
 
 			CollisionFilter filter = ToolHandleShape.Filter;

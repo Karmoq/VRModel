@@ -63,7 +63,7 @@ namespace KAR.VRModel.HistorySystem
 		{
 			var existingVertices = VertexHandleManager.GetAllVertexHandlesWithAddresses(meshID);
 
-			EntityManager manager = World.Active.EntityManager;
+			EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
 			#region Synchronize the entity counts
 			int deltaCount = existingVertices.Count - vertices.Count;
@@ -104,7 +104,7 @@ namespace KAR.VRModel.HistorySystem
 		{
 			var existingEdges = EdgeHandleManager.GetAllEdgeHandles(meshID);
 
-			EntityManager manager = World.Active.EntityManager;
+			EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
 			#region Synchronize the entity counts
 			int deltaCount = existingEdges.Count - edges.Count;
@@ -138,7 +138,7 @@ namespace KAR.VRModel.HistorySystem
 		{
 			var existingTriangles = TriangleHandleManager.GetAllTriangleHandles(meshID);
 
-			EntityManager manager = World.Active.EntityManager;
+			EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
 			#region Synchronize the entity counts
 			int deltaCount = existingTriangles.Count - triangles.Count;

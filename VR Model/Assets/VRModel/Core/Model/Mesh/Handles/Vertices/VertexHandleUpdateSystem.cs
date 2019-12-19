@@ -77,11 +77,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			VertexIDPosition[] dirtyVertexPositions;
 			if (refreshAll)
 			{
-				dirtyVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
+				dirtyVertexPositions = World.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
 			}
 			else
 			{
-				dirtyVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
+				dirtyVertexPositions = World.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
 			}
 
 			NativeArray<VertexIDPosition> dirtyVertexPositionArray = new NativeArray<VertexIDPosition>(dirtyVertexPositions, Allocator.TempJob);

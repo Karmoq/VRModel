@@ -285,7 +285,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			MeshPart bridge = Bridge(pairsForBridge); // Create bridges between the separated part and the main mesh
 
-			bridge.ApplyChanges(World.Active.EntityManager); // Apply the bridge entities
+			bridge.ApplyChanges(World.DefaultGameObjectInjectionWorld.EntityManager); // Apply the bridge entities
 		}
 		#endregion
 
@@ -443,7 +443,7 @@ namespace KAR.VRModel.Tools.Meshes
 				vertexCounts[meshID] += 1; // Increment the vertexCount locally for the creation of the next for loop iteration
 
 				SplitEdge(edge, newVertex); // Split the edge with the
-				ApplyChanges(World.Active.EntityManager); // Apply the split changes, as we are changing data that we need in the next iteration
+				ApplyChanges(World.DefaultGameObjectInjectionWorld.EntityManager); // Apply the split changes, as we are changing data that we need in the next iteration
 
 				MeshUpdateSystem.SetMeshesDirty(meshID);
 			}

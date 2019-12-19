@@ -32,7 +32,7 @@ namespace KAR.VRModel.HistorySystem
 				VertexID vertexID = VertexUpdateSystem.GetVertexDataFromVertexAddress(vertexPosition.address).vertexID;
 				vertexIDPositions.Add(new VertexIDPosition { vertexID = vertexID, globalPosition = vertexPosition.position });
 			}
-			World.Active.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(vertexIDPositions.ToArray());
+			World.DefaultGameObjectInjectionWorld.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(vertexIDPositions.ToArray());
 		}
 	}
 

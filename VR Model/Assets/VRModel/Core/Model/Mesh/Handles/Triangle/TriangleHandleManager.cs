@@ -30,7 +30,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					if (triangleHandlePrefab != null)
 					{
-						_triangleHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, World.Active);
+						_triangleHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(triangleHandlePrefab, GameObjectConversionSettings.FromWorld(manager.World, new BlobAssetStore()));
 					}
 				}
 				return _triangleHandlePrefabEntity;
@@ -53,7 +53,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Load
 		public List<TriangleHandleData> Load(Transform transform)
 		{
-			EntityManager manager = World.Active.EntityManager;
 			List<TriangleHandleData> result = new List<TriangleHandleData>();
 			var triangleHandles = meshController.triangles;
 			NativeArray<Entity> entities = new NativeArray<Entity>(triangleHandles.Count, Allocator.Temp);
@@ -82,7 +81,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Create
 		public static TriangleHandleData Create(VertexHandleData vertexDataA, VertexHandleData vertexDataB, VertexHandleData vertexDataC)
 		{
-			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(triangleHandlePrefabEntity);
 
@@ -122,7 +120,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<TriangleHandleData> CreateEmpty(int count, int meshID)
 		{
 			List<TriangleHandleData> result = new List<TriangleHandleData>();
-			EntityManager manager = World.Active.EntityManager;
 
 			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
 			manager.Instantiate(triangleHandlePrefabEntity, entities);
@@ -151,7 +148,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		public static TriangleHandleData CreateCopy(TriangleHandleData original)
 		{
-			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(original.entity);
 
@@ -192,7 +188,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			List<TriangleHandleData> result = new List<TriangleHandleData>();
 
-			EntityManager manager = World.Active.EntityManager;
 			var query = manager.CreateEntityQuery(typeof(TriangleHandleData));
 			NativeArray<TriangleHandleData> triangleHandleArray = query.ToComponentDataArray<TriangleHandleData>(Allocator.TempJob);
 

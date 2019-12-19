@@ -46,7 +46,7 @@ namespace KAR.VRModel.Tools
 				Filter = ToolHandleShape.Filter
 			};
 
-			var physicsWorldSystem = World.Active.GetExistingSystem<BuildPhysicsWorld>();
+			var physicsWorldSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystem<BuildPhysicsWorld>();
 			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
 
 			Unity.Physics.RaycastHit hitInfo;

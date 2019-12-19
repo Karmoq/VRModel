@@ -32,7 +32,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					if (vertexHandlePrefab != null)
 					{
-						_vertexHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexHandlePrefab, World.Active);
+						_vertexHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(vertexHandlePrefab, GameObjectConversionSettings.FromWorld(manager.World, new BlobAssetStore()));
 					}
 				}
 				return _vertexHandlePrefabEntity;
@@ -76,7 +76,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Loads all vertices from the submodel and transforms them to match this instance </summary>
 		public List<VertexHandleData> Load()
 		{
-			EntityManager manager = World.Active.EntityManager;
 			var vertexHandles = meshController.vertices;
 			NativeArray<Entity> entities = new NativeArray<Entity>(vertexHandles.Count, Allocator.Temp);
 			List<VertexHandleData> result = new List<VertexHandleData>();
@@ -114,7 +113,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Create
 		public static VertexHandleData Create(Vector3 globalPosition, int meshID, params int[] vertexIndices)
 		{
-			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(vertexHandlePrefabEntity);
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
@@ -143,7 +141,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
 
-			EntityManager manager = World.Active.EntityManager;
 
 			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
 			manager.Instantiate(vertexHandlePrefabEntity, entities);
@@ -175,7 +172,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Creates a new entity with a copy of the original component (except for vertexID and entity). </summary>
 		public static VertexHandleData CreateCopy(VertexHandleWithAddresses original)
 		{
-			EntityManager manager = World.Active.EntityManager;
 
 			Entity newEntity = manager.Instantiate(original.vertexHandleData.entity);
 
@@ -206,7 +202,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<VertexHandleWithAddresses> CreateCopy(params VertexHandleWithAddresses[] originals)
 		{
 			List<VertexHandleWithAddresses> results = new List<VertexHandleWithAddresses>();
-			EntityManager manager = World.Active.EntityManager;
 
 			NativeArray<Entity> entities = new NativeArray<Entity>(originals.Length, Allocator.Temp); // Create a new Buffer array for the new entities
 			manager.Instantiate(vertexHandlePrefabEntity, entities); // Instantiate / Copy the prefabEntity into every entitiy in entities
@@ -247,7 +242,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<VertexHandleWithAddresses> GetAllVertexHandlesWithAddresses(int meshID)
 		{
 			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
-			EntityManager manager = World.Active.EntityManager;
 
 			var query = manager.CreateEntityQuery(typeof(VertexHandleData));
 			NativeArray<VertexHandleData> vertexHandleArray = query.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
@@ -271,7 +265,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<VertexHandleWithAddresses> GetAllVertexHandlesWithAddresses()
 		{
 			List<VertexHandleWithAddresses> result = new List<VertexHandleWithAddresses>();
-			EntityManager manager = World.Active.EntityManager;
 
 			var query = manager.CreateEntityQuery(typeof(VertexHandleData));
 			NativeArray<VertexHandleData> vertexHandleArray = query.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);

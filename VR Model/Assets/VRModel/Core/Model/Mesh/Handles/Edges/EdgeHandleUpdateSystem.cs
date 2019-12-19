@@ -106,11 +106,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			VertexIDPosition[] meshVertexPositions;
 			if (refreshAll)
 			{
-				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
+				meshVertexPositions = World.GetExistingSystem<VertexUpdateSystem>()?.GetAllVertexPositions().ToArray();
 			}
 			else
 			{
-				meshVertexPositions = World.Active.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
+				meshVertexPositions = World.GetExistingSystem<VertexUpdateSystem>()?.GetDirtyVertexPositions().ToArray();
 			}
 
 			NativeArray<VertexIDPosition> meshVertexPositionArray = new NativeArray<VertexIDPosition>(meshVertexPositions, Allocator.TempJob);

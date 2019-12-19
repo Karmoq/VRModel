@@ -23,6 +23,7 @@ namespace KAR.VRModel.Core
 			}
 		}
 
+
 		[MenuItem("VRModel/Control Panel")]
 		public static void Open()
 		{
@@ -108,7 +109,6 @@ namespace KAR.VRModel.Core
 
 
 		#region Selection
-		private bool createNewPrefab = true;
 		public void CheckSelection(UnityEngine.Object selection)
 		{
 			if (!EditorApplication.isPlaying)

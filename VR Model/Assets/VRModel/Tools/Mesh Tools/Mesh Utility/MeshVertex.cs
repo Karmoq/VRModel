@@ -70,7 +70,7 @@ namespace KAR.VRModel.Tools.Meshes
 			List<MeshVertex> result = new List<MeshVertex>();
 			NativeArray<Entity> entityArray = MeshUtility.VertexQuery.ToEntityArray(Allocator.TempJob);
 			NativeArray<VertexHandleData> vertexHandleDataArray = MeshUtility.VertexQuery.ToComponentDataArray<VertexHandleData>(Allocator.TempJob);
-			EntityManager manager = World.Active.EntityManager;
+			EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 			for (int i = 0; i < entityArray.Length; i++)
 			{
 				Entity entity = entityArray[i];

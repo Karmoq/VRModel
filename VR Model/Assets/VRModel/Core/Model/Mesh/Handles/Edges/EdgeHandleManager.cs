@@ -30,7 +30,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				{
 					if (edgeHandlePrefab != null)
 					{
-						_edgeHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgeHandlePrefab, World.Active);
+						_edgeHandlePrefabEntity = GameObjectConversionUtility.ConvertGameObjectHierarchy(edgeHandlePrefab, GameObjectConversionSettings.FromWorld(manager.World, new BlobAssetStore()));
 					}
 				}
 				return _edgeHandlePrefabEntity;
@@ -54,7 +54,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Loads all edgeHandles with new entities. Returns the updated edgehandledatas with their new entities </summary>
 		public List<EdgeHandleData> Load(Transform transform)
 		{
-			EntityManager manager = World.Active.EntityManager;
 			var edgeHandles = meshController.edges;
 
 			List<EdgeHandleData> result = new List<EdgeHandleData>();
@@ -83,8 +82,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Creates a new empty edgehandle entity </summary>
 		public static EdgeHandleData CreateEmpty(int meshID)
 		{
-			EntityManager manager = World.Active.EntityManager;
-
 			Entity newEntity = manager.Instantiate(edgeHandlePrefabEntity);
 			EdgeHandleData edgeHandleData = new EdgeHandleData()
 			{
@@ -102,8 +99,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<EdgeHandleData> CreateEmpty(int count, int meshID)
 		{
 			List<EdgeHandleData> result = new List<EdgeHandleData>();
-
-			EntityManager manager = World.Active.EntityManager;
 
 			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
 			manager.Instantiate(edgeHandlePrefabEntity, entities);
@@ -134,8 +129,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Creates a new EdgeHandle Entity between vertexHandleA and vertexHandleB </summary>
 		public static EdgeHandleData Create(VertexHandleData vertexHandleA, VertexHandleData vertexHandleB)
 		{
-			EntityManager manager = World.Active.EntityManager;
-
 			Entity newEntity = manager.Instantiate(edgeHandlePrefabEntity);
 
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(vertexHandleA.meshID);
@@ -162,8 +155,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		/// <summary> Creates a new entity with a copy of the original component </summary>
 		public static EdgeHandleData CreateCopy(EdgeHandleData original)
 		{
-			EntityManager manager = World.Active.EntityManager;
-
 			Entity newEntity = manager.Instantiate(original.entity);
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(original.meshID);
 
@@ -190,8 +181,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<EdgeHandleData> CreateCopy(params EdgeHandleData[] originals)
 		{
 			List<EdgeHandleData> results = new List<EdgeHandleData>();
-
-			EntityManager manager = World.Active.EntityManager;
 
 			NativeArray<Entity> entities = new NativeArray<Entity>(originals.Length, Allocator.Temp);
 			manager.Instantiate(edgeHandlePrefabEntity, entities);
@@ -232,7 +221,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static List<EdgeHandleData> GetAllEdgeHandles(int meshID)
 		{
 			List<EdgeHandleData> result = new List<EdgeHandleData>();
-			EntityManager manager = World.Active.EntityManager;
 			var query = manager.CreateEntityQuery(typeof(EdgeHandleData));
 			NativeArray<EdgeHandleData> edgeHandleArray = query.ToComponentDataArray<EdgeHandleData>(Allocator.TempJob);
 			for (int i = 0; i < edgeHandleArray.Length; i++)

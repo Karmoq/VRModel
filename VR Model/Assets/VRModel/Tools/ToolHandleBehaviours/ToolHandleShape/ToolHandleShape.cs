@@ -28,7 +28,7 @@ namespace KAR.VRModel.Tools
 				if (_physicsEntityPrefab == Entity.Null)
 				{
 					GameObject physicsPrefab = Resources.Load<GameObject>("ToolHandleShape");
-					_physicsEntityPrefab = GameObjectConversionUtility.ConvertGameObjectHierarchy(physicsPrefab, World.Active);
+					_physicsEntityPrefab = GameObjectConversionUtility.ConvertGameObjectHierarchy(physicsPrefab, GameObjectConversionSettings.FromWorld(entityManager.World, new BlobAssetStore()));
 					if (!entityManager.HasComponent<NonUniformScale>(_physicsEntityPrefab))
 					{
 						entityManager.AddComponent<NonUniformScale>(_physicsEntityPrefab);
@@ -47,14 +47,14 @@ namespace KAR.VRModel.Tools
 			{
 				if (_rigidbodyIndex == -1)
 				{
-					_rigidbodyIndex = World.Active.GetExistingSystem<BuildPhysicsWorld>().PhysicsWorld.GetRigidBodyIndex(physicsEntity);
+					_rigidbodyIndex = World.DefaultGameObjectInjectionWorld.GetExistingSystem<BuildPhysicsWorld>().PhysicsWorld.GetRigidBodyIndex(physicsEntity);
 				}
 				return _rigidbodyIndex;
 			}
 		}
 
 		public MeshToolHandle meshToolHandle => toolHandle as MeshToolHandle;
-		public EntityManager entityManager => World.Active.EntityManager;
+		public EntityManager entityManager => World.DefaultGameObjectInjectionWorld.EntityManager;
 		public HandleShape handleShape => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape;
 		public Mesh colliderMesh => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).colliderMesh;
 		public Color colliderColor => meshToolHandle.tool.color;
@@ -158,7 +158,7 @@ namespace KAR.VRModel.Tools
 		{
 			List<Entity> result = new List<Entity>();
 
-			var physicsWorldSystem = World.Active.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
+			var physicsWorldSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
 			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
 
 

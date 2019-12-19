@@ -8,7 +8,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public MeshController meshController;
 		public int meshID => meshController.meshID;
 
-		protected EntityManager manager => World.Active.EntityManager;
+		protected static EntityManager manager => World.DefaultGameObjectInjectionWorld.EntityManager;
 
 		[Sirenix.OdinInspector.ReadOnly] protected bool loaded = false;
 

@@ -15,7 +15,7 @@ namespace KAR.VRModel.Core.Meshes
 	[AlwaysUpdateSystem]
 	public class MeshUpdateSystem : JobComponentSystem
 	{
-		private VertexUpdateSystem vertexUpdateSystem => World.Active.GetExistingSystem<VertexUpdateSystem>();
+		private VertexUpdateSystem vertexUpdateSystem => World.GetExistingSystem<VertexUpdateSystem>();
 		private static HashSet<int> dirtyMeshIDs = new HashSet<int>();
 
 		public static void SetMeshesDirty(params int[] meshIDs)

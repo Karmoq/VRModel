@@ -25,7 +25,7 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 
 		protected ToolHandleShape handleShape;
-		protected EntityManager manager => World.Active?.EntityManager;
+		protected EntityManager manager => World.DefaultGameObjectInjectionWorld?.EntityManager;
 		protected List<Entity> selectedEntities = new List<Entity>();
 		protected MeshRenderer colliderRenderer;
 
