@@ -7,6 +7,7 @@ namespace KAR.VRModel.Core
 {
 	public class WorkspaceController
 	{
+		public static string workspacePath = "VRModel Workspace";
 		public static List<Model> GetAllModels()
 		{
 			List<Model> result = new List<Model>();

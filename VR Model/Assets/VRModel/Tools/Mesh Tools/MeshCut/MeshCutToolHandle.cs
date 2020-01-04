@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using KAR.VRModel.Core;
+using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
 using Unity.Entities;
 using Unity.Physics.Extensions;
@@ -50,6 +51,12 @@ namespace KAR.VRModel.Tools.Meshes
 		}
 		#endregion
 
+		protected override void Start()
+		{
+			base.Start();
+			handleShape.SetName("MeshCutToolHandle Entity");
+		}
+
 		protected override void Update()
 		{
 			edgecastHits = MeshCutTool.GetCutPoints(rigidbodyIndex);
@@ -64,13 +71,15 @@ namespace KAR.VRModel.Tools.Meshes
 			List<Matrix4x4> matrices = new List<Matrix4x4>();
 			foreach (var hit in edgecastHits)
 			{
-				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
+				Vector3 scale = Vector3.one * VRModelConfig.singleton.vertexHandleSize * HandleRenderSystem.handleSizeMultiplier;
+				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, scale));
 			}
 
 			for (int i = 0; i < matrices.Count; i += 1023)
 			{
 				int count = Mathf.Min(1023, matrices.Count - i);
-				Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, matrices.GetRange(i, count));
+				var tempMatrices = matrices.GetRange(i, count);
+				Graphics.DrawMeshInstanced(previewMesh, 0, previewMaterial, tempMatrices);
 			}
 		}
 
@@ -82,7 +91,7 @@ namespace KAR.VRModel.Tools.Meshes
 			List<Matrix4x4> matrices = new List<Matrix4x4>();
 			foreach (var hit in edgecastHits.Values)
 			{
-				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * VRModelConfig.singleton.vertexHandleSize));
+				matrices.Add(Matrix4x4.TRS(hit.hitInfo.Position, Quaternion.identity, Vector3.one * HandleRenderSystem.handleSizeMultiplier * VRModelConfig.singleton.vertexHandleSize));
 			}
 
 			for (int i = 0; i < matrices.Count; i += 1023)

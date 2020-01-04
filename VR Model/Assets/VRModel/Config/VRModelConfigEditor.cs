@@ -30,6 +30,7 @@ namespace KAR.VRModel
 				DrawMeshSettings();
 				DrawHandleSettings();
 
+				DrawFolderSettings();
 				if (check.changed)
 				{
 					EditorUtility.SetDirty(config);
@@ -41,7 +42,6 @@ namespace KAR.VRModel
 		{
 			AssetDatabase.SaveAssets();
 		}
-
 
 		private void DrawMeshSettings()
 		{
@@ -64,17 +64,21 @@ namespace KAR.VRModel
 			DrawVertexHandleSettings();
 			GUILayout.Space(5);
 			DrawEdgeHandleSettings();
-
 		}
+
+		private bool showHandleColors = false;
 		private void DrawHandleColors()
 		{
-			EditorGUILayout.LabelField("Handle Colors");
-			using (new EditorGUI.IndentLevelScope())
+			showHandleColors = EditorGUILayout.Foldout(showHandleColors, "Handle Colors");
+			if (showHandleColors)
 			{
-				config.defaultHandleColor = EditorGUILayout.ColorField("Default Handle Color", config.defaultHandleColor);
-				config.hoveredHandleColor = EditorGUILayout.ColorField("Hovered Handle Color", config.hoveredHandleColor);
-				config.selectedHandleColor = EditorGUILayout.ColorField("Selected Handle Color", config.selectedHandleColor);
-				config.backgroundHandleColor = EditorGUILayout.ColorField("Background Handle Color", config.backgroundHandleColor);
+				using (new EditorGUI.IndentLevelScope())
+				{
+					config.defaultHandleColor = EditorGUILayout.ColorField("Default Handle Color", config.defaultHandleColor);
+					config.hoveredHandleColor = EditorGUILayout.ColorField("Hovered Handle Color", config.hoveredHandleColor);
+					config.selectedHandleColor = EditorGUILayout.ColorField("Selected Handle Color", config.selectedHandleColor);
+					config.backgroundHandleColor = EditorGUILayout.ColorField("Background Handle Color", config.backgroundHandleColor);
+				}
 			}
 		}
 
@@ -99,7 +103,7 @@ namespace KAR.VRModel
 		#region Edge Handles
 		public void DrawEdgeHandleSettings()
 		{
-			EditorGUILayout.LabelField("Vertex Handle Settings");
+			EditorGUILayout.LabelField("Edge Handle Settings");
 			using (var check = new EditorGUI.ChangeCheckScope())
 			{
 				using (new EditorGUI.IndentLevelScope())
@@ -116,7 +120,14 @@ namespace KAR.VRModel
 		#endregion
 		#endregion
 
+		#region Folders
+		private void DrawFolderSettings()
+		{
+			config.workspaceFolder = EditorGUILayout.TextField("Workspace Path", config.workspaceFolder);
+		}
 
+
+		#endregion
 
 		#region Prefab Scene
 		private SceneAsset prefabScene;

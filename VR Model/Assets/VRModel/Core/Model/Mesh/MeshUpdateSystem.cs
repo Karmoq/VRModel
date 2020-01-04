@@ -2,9 +2,7 @@
 using KAR.VRModel.Core.Meshes.Handles;
 using Unity.Entities;
 using Unity.Jobs;
-using Unity.Collections;
 using UnityEngine;
-using Unity.Burst;
 using System.Linq;
 
 namespace KAR.VRModel.Core.Meshes
@@ -48,14 +46,19 @@ namespace KAR.VRModel.Core.Meshes
 				{
 					foreach (var address in handle.addresses)
 					{
-						positions.Add(new VertexPosition(address.vertexIndex, handle.vertexHandleData.globalPosition, address.uv));
+						positions.Add(new VertexPosition(
+							address.vertexIndex,
+							handle.vertexHandleData.globalPosition,
+							address.uv,
+							address.uv2,
+							address.normal,
+							(Vector4)address.tangent));
 					}
 				}
 				var sortedPositions = positions.OrderBy(x => x.index);
 
 				Vector3[] vertices = sortedPositions.Select(x => meshController.transform.worldToLocalMatrix.MultiplyPoint(x.position)).ToArray();
 				#endregion
-
 
 				var triangleHandles = TriangleHandleManager.GetAllTriangleHandles(meshID);
 
@@ -68,13 +71,18 @@ namespace KAR.VRModel.Core.Meshes
 				}
 
 				Vector2[] uvs = sortedPositions.Select(x => x.uv).ToArray();
+				Vector2[] uvs2 = sortedPositions.Select(x => x.uv2).ToArray();
+				Vector3[] normals = sortedPositions.Select(x => x.normal).ToArray();
+				Vector4[] tangents = sortedPositions.Select(x => x.tangent).ToArray();
 
 				mesh.Clear(); // Clear vertices and triangles
 				mesh.vertices = vertices;
 				mesh.triangles = triangles.ToArray();
 				mesh.uv = uvs;
+				mesh.uv2 = uvs2;
+				mesh.normals = normals;
+				mesh.tangents = tangents;
 
-				mesh.RecalculateNormals();
 				mesh.RecalculateBounds();
 			}
 
@@ -88,12 +96,18 @@ namespace KAR.VRModel.Core.Meshes
 			public int index;
 			public Vector3 position;
 			public Vector2 uv;
+			public Vector2 uv2;
+			public Vector3 normal;
+			public Vector4 tangent;
 
-			public VertexPosition(int index, Vector3 position, Vector2 uv)
+			public VertexPosition(int index, Vector3 position, Vector2 uv, Vector2 uv2, Vector3 normal, Vector4 tangent)
 			{
 				this.index = index;
 				this.position = position;
 				this.uv = uv;
+				this.uv2 = uv2;
+				this.normal = normal;
+				this.tangent = tangent;
 			}
 		}
 	}

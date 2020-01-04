@@ -64,6 +64,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public struct UpdateTransformJob : IJobForEach<EdgeHandleData, Translation, Rotation, NonUniformScale>
 		{
 			public float edgeHandleSize;
+			public float handleSizeMultiplier;
 			public void Execute(ref EdgeHandleData edgeData, ref Translation translation, ref Rotation rotation, ref NonUniformScale scale)
 			{
 				if (edgeData.dirty)
@@ -82,7 +83,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 					// Scale
 					float distance = Vector3.Distance(edgeData.positionA, edgeData.positionB);
-					scale.Value = new float3(edgeHandleSize, edgeHandleSize, distance);
+					scale.Value = new float3(edgeHandleSize * handleSizeMultiplier, edgeHandleSize * handleSizeMultiplier, distance);
 					edgeData.dirty = false;
 				}
 			}
@@ -125,7 +126,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			#region Update Transform
 			UpdateTransformJob transformJob = new UpdateTransformJob()
 			{
-				edgeHandleSize = VRModelConfig.singleton.edgeHandleSize
+				edgeHandleSize = VRModelConfig.singleton.edgeHandleSize,
+				handleSizeMultiplier = HandleRenderSystem.handleSizeMultiplier,
 			};
 			inputDeps = transformJob.Schedule(this, inputDeps);
 			#endregion

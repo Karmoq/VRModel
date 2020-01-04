@@ -23,6 +23,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public Color selectedColor;
 		public Color backgroundColor;
 
+		/// <summary> Reserved for RigController </summary>
+		public static float handleSizeMultiplier;
+
 		protected override void OnCreate()
 		{
 			CreateBatchBuffers();
@@ -161,7 +164,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				hoveredColor = hoveredColor,
 				selectedColor = selectedColor,
 				backgroundColor = backgroundColor,
-				handleSize = VRModelConfig.singleton.vertexHandleSize,
+				handleSize = VRModelConfig.singleton.vertexHandleSize * handleSizeMultiplier,
 				handleMode = Handles.mode,
 				matrices = matrices,
 				colors = colors
@@ -284,7 +287,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				backgroundColor = backgroundColor,
 				handleMode = Handles.mode,
 				matrices = matrices,
-				colors = colors
+				colors = colors,
 			};
 
 			JobHandle jobHandle = edgeJob.Schedule(this);

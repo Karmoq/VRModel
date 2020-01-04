@@ -34,10 +34,6 @@ namespace KAR.VRModel.Core
 
 			var controller = GameObject.Instantiate(controllerPrefab).GetComponent<SceneModeController>();
 
-			// LoadPrefabInfos(scene);
-
-			// Gather all the prefabs and instanceIDs to recognize them later
-
 			EditorApplication.isPlaying = true;
 		}
 
@@ -51,7 +47,7 @@ namespace KAR.VRModel.Core
 
 			ApplyCachedObjects();
 
-			ResetToPreviousScenes();
+			// ResetToPreviousScenes();
 		}
 
 		#region Apply Changes
@@ -86,8 +82,8 @@ namespace KAR.VRModel.Core
 			Undo.RecordObjects(new UnityEngine.Object[] { instance.transform, instance.GetComponent<MeshFilter>(), instance.GetComponent<MeshRenderer>() }, "Before Apply of  VRModel Scene Edit");
 
 			#region Transform
-			instance.transform.position = cachedGameObject.prefab.transform.position;
-			instance.transform.rotation = cachedGameObject.prefab.transform.rotation;
+			instance.transform.localPosition = cachedGameObject.prefab.transform.localPosition;
+			instance.transform.localRotation = cachedGameObject.prefab.transform.localRotation;
 			instance.transform.localScale = cachedGameObject.prefab.transform.localScale;
 			#endregion
 

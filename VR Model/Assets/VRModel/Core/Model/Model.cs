@@ -20,6 +20,7 @@ namespace KAR.VRModel.Core
 		public int meshID => mesh.GetInstanceID();
 		public List<Material> materials = new List<Material>();
 		public History history;
+		public bool imported = false;
 
 		#region Static
 		public static Model Create(MeshRenderer meshRenderer, bool importImmediately = false)
@@ -49,6 +50,8 @@ namespace KAR.VRModel.Core
 			{
 				result.Import();
 			}
+			meshFilter.mesh = result.mesh;
+			SceneChangeUtility.SetDirty(meshRenderer.gameObject);
 			return result;
 		}
 
@@ -81,20 +84,36 @@ namespace KAR.VRModel.Core
 
 
 		#region Import
+		[Button]
 		public void Import()
 		{
-			if (mesh == null) return;
+			if (mesh == null || imported) return;
+
+			ExtractMesh();
 
 			ImportVertices();
 			ImportEdges();
 			ImportTriangles();
+
+			imported = true;
 		}
 
+		private void ExtractMesh()
+		{
+			if (AssetDatabase.GetAssetPath(mesh) != AssetDatabase.GetAssetPath(this))
+			{
+				mesh = KAR.Utility.Meshes.MeshUtility.CopyMesh(mesh);
+				AssetDatabase.AddObjectToAsset(mesh, this);
+			}
+		}
 
 		private void ImportVertices()
 		{
 			Vector3[] positions = mesh.vertices;
 			Vector2[] uvs = mesh.uv;
+			Vector2[] uvs2 = mesh.uv2;
+			Vector3[] normals = mesh.normals;
+			Vector4[] tangents = mesh.tangents;
 
 			#region Pregrouping
 			Dictionary<Vector3, List<int>> vertexGroups = new Dictionary<Vector3, List<int>>();
@@ -125,7 +144,7 @@ namespace KAR.VRModel.Core
 				List<VertexAddress> addresses = new List<VertexAddress>();
 				foreach (var index in group.Value)
 				{
-					addresses.Add(new VertexAddress(meshID, index, uvs[index]));
+					addresses.Add(new VertexAddress(meshID, index, uvs[index], uvs2[index], normals[index], tangents[index]));
 				}
 				var vertexWithAddresses = new VertexHandleWithAddresses(
 					vertexHandleData,
@@ -250,7 +269,6 @@ namespace KAR.VRModel.Core
 				this.triangles.Add(triangleHandle);
 			}
 		}
-
 		#endregion
 
 
@@ -273,6 +291,9 @@ namespace KAR.VRModel.Core
 
 		[Button]
 		public void RecalculateNormals() => mesh.RecalculateNormals();
+
+		[Button]
+		public void RecalculateTangents() => mesh.RecalculateTangents();
 
 		[Button]
 		public void RecalculateBounds() => mesh.RecalculateBounds();

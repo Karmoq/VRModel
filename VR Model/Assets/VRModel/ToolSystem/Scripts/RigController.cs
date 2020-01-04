@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using KAR.VRModel.Core;
+using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Tools;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -26,12 +27,13 @@ namespace KAR.VRModel.Tools
 		public VRToolController leftController;
 		public VRToolController rightController;
 
+		public float scale;
+
 		public void FitToBounds(Bounds bounds)
 		{
 			Vector3 scale = bounds.size;
 			float maxScale = Mathf.Max(scale.x, scale.y, scale.z);
-			transform.localScale *= maxScale;
-
+			SetScale(maxScale);
 			transform.position = bounds.center + (Vector3.down * 0.9f);
 		}
 
@@ -47,6 +49,13 @@ namespace KAR.VRModel.Tools
 				}
 				FitToBounds(bounds);
 			}
+		}
+
+		public void SetScale(float scale)
+		{
+			this.scale = scale;
+			transform.localScale = Vector3.one * scale;
+			HandleRenderSystem.handleSizeMultiplier = scale;
 		}
 	}
 }

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -122,7 +124,16 @@ namespace KAR.VRModel.Core
 				}
 				else
 				{
-					GUILayout.Label("Select a prefab or a VRModel for more options");
+					Scene activeScene = EditorSceneManager.GetActiveScene();
+					if (activeScene != null)
+					{
+						if (GUILayout.Button("Launch current Scene in Scene Mode"))
+						{
+							string scenePath = activeScene.path;
+							SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath);
+							if (sceneAsset != null) VRMController.singleton.LaunchSceneMode(sceneAsset);
+						}
+					}
 				}
 			}
 		}

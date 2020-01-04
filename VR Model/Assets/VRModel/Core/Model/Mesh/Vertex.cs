@@ -9,15 +9,32 @@ namespace KAR.VRModel.Core.Meshes
 	/// <summary> A combination of a meshIndex and a vertex Index </summary>
 	public struct VertexAddress
 	{
-		[Unity.Collections.ReadOnly] public int meshID;
-		[Unity.Collections.ReadOnly] public int vertexIndex;
+		[Unity.Collections.ReadOnly] public int meshID; // Identifying member
+		[Unity.Collections.ReadOnly] public int vertexIndex; // Identifying member
 		[Unity.Collections.ReadOnly] public float2 uv;
+		[Unity.Collections.ReadOnly] public float2 uv2;
+		[Unity.Collections.ReadOnly] public float3 normal;
+		[Unity.Collections.ReadOnly] public float4 tangent;
 
-		public VertexAddress(int meshID, int vertexIndex, float2 uv = default(float2))
+		public VertexAddress(int meshID, int vertexIndex)
+		{
+			this.meshID = meshID;
+			this.vertexIndex = vertexIndex;
+
+			this.uv = default(float2);
+			this.uv2 = default(float2);
+			this.normal = default(float3);
+			this.tangent = default(float4);
+		}
+
+		public VertexAddress(int meshID, int vertexIndex, float2 uv, float2 uv2, float3 normal, float4 tangent)
 		{
 			this.meshID = meshID;
 			this.vertexIndex = vertexIndex;
 			this.uv = uv;
+			this.uv2 = uv2;
+			this.tangent = tangent;
+			this.normal = normal;
 		}
 
 		public override bool Equals(object obj)

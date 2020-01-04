@@ -348,5 +348,10 @@ namespace KAR.VRModel.Tools
 				meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape = selector.shape;
 			}
 		}
+
+		public void SetName(string name)
+		{
+			World.DefaultGameObjectInjectionWorld.EntityManager.SetName(physicsEntity, name);
+		}
 	}
 }

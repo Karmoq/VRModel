@@ -28,7 +28,7 @@ namespace KAR.VRModel.Core
 
 		protected static void ResetToPreviousScenes()
 		{
-			Debug.Log($"Resetting {previousScenePaths.Count} to previous Scenes");
+			Debug.Log($"Resetting to {previousScenePaths.Count} previous Scenes");
 
 			for (int i = 0; i < previousScenePaths.Count; i++)
 			{

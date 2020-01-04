@@ -115,7 +115,7 @@ namespace KAR.VRModel.Tools
 			float relativeScale = scale.x / RigController.singleton.transform.localScale.x;
 
 			RigController.singleton.transform.position = pivot + temp * relativeScale;
-			RigController.singleton.transform.localScale = scale;
+			RigController.singleton.SetScale(scale.x);
 		}
 
 		protected void RotateAround(Vector3 point, Quaternion deltaRotation)
