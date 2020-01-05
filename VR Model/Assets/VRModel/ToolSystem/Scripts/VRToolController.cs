@@ -101,6 +101,7 @@ namespace KAR.VRModel.Tools
 			if (activeTool != null || activeToolHandle != null)
 			{
 				Destroy(activeToolHandle?.gameObject);
+				activeTool = null;
 			}
 			return activeTool;
 		}

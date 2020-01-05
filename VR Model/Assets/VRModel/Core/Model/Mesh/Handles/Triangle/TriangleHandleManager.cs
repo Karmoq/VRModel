@@ -38,6 +38,10 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
+		private void Awake()
+		{
+			_triangleHandlePrefabEntity = Entity.Null;
+		}
 		public override void Enable()
 		{
 			if (!loaded)

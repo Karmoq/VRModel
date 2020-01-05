@@ -94,6 +94,8 @@ namespace KAR.VRModel.Tools
 
 		public void OnEnable()
 		{
+			ToolHandleShapeSystem.toolHandles.Add(this);
+
 			if (physicsEntity == Entity.Null)
 			{
 				physicsEntity = entityManager.Instantiate(physicsEntityPrefab);
@@ -102,6 +104,8 @@ namespace KAR.VRModel.Tools
 
 		public void OnDisable()
 		{
+			ToolHandleShapeSystem.toolHandles.Remove(this);
+
 			if (physicsEntity != Entity.Null)
 			{
 				entityManager.DestroyEntity(physicsEntity);

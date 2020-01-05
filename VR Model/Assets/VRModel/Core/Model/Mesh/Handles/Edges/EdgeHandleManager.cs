@@ -38,6 +38,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
+		private void Awake()
+		{
+			_edgeHandlePrefabEntity = Entity.Null;
+		}
+
 		public override void Enable()
 		{
 			if (!loaded)

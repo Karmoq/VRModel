@@ -41,6 +41,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		protected void Awake()
 		{
+			_vertexHandlePrefabEntity = Entity.Null;
 		}
 
 		public override void Enable()

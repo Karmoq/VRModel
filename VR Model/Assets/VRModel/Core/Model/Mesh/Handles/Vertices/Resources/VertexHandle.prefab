@@ -120,12 +120,13 @@ MonoBehaviour:
     m_BevelRadius: 0.05
     m_MinimumAngle: 2.5000002
   m_CustomMesh: {fileID: 0}
+  m_ForceUnique: 0
   m_Material:
     m_SupportsTemplate: 1
     m_Template: {fileID: 0}
     m_IsTrigger:
       m_Override: 0
-      m_Value: 0
+      m_Value: 1
     m_Friction:
       m_Override: 0
       m_Value:
@@ -138,16 +139,16 @@ MonoBehaviour:
         CombineMode: 2
     m_BelongsTo:
       m_Override: 0
-      m_Value: 0100000000000000000000000000000000000000000000000000000000000000
+      m_Value: 0101010101010101010101010101010101010101010101010101010101010101
     m_CollidesWith:
       m_Override: 0
-      m_Value: 0000000000000100000000000000000000000000000000000000000000000000
+      m_Value: 0101010101010101010101010101010101010101010101010101010101010101
     m_RaisesCollisionEvents:
       m_Override: 0
       m_Value: 1
     m_CustomTags:
       m_Override: 0
-      m_Value: 0000000000000000
+      m_Value: 0101010101010101
   m_ConvexRadius_Deprecated: -1
 --- !u!114 &4825049837940595322
 MonoBehaviour:

@@ -49,6 +49,11 @@ namespace KAR.VRModel.Tools
 				}
 				FitToBounds(bounds);
 			}
+			else if (VRMController.singleton.mode == VRMController.Mode.SceneMode)
+			{
+				transform.position = Vector3.up * 20;
+				SetScale(10);
+			}
 		}
 
 		public void SetScale(float scale)
