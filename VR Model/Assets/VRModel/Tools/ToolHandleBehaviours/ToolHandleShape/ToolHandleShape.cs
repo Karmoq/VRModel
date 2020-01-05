@@ -55,7 +55,7 @@ namespace KAR.VRModel.Tools
 		}
 
 		public MeshToolHandle meshToolHandle => toolHandle as MeshToolHandle;
-		public EntityManager entityManager => World.DefaultGameObjectInjectionWorld.EntityManager;
+		public EntityManager entityManager => World.DefaultGameObjectInjectionWorld?.EntityManager;
 		public HandleShape handleShape => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape;
 		public Mesh colliderMesh => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).colliderMesh;
 		public Color colliderColor => meshToolHandle.tool.color;
@@ -160,29 +160,6 @@ namespace KAR.VRModel.Tools
 			return null;
 		}
 
-
-		[BurstCompile]
-		public unsafe struct GatherEntitiesJob : IJob
-		{
-			[ReadOnly] public PhysicsWorld physicsWorld;
-
-			[ReadOnly] public NativeArray<BlobAssetReference<Unity.Physics.Collider>> collider;
-			[ReadOnly] public float maxDistance;
-			[ReadOnly] public RigidTransform transform;
-			public NativeList<DistanceHit> distanceHits;
-			public void Execute()
-			{
-				ColliderDistanceInput input = new ColliderDistanceInput()
-				{
-					Collider = (Unity.Physics.Collider*)collider[0].GetUnsafePtr(),
-					MaxDistance = maxDistance,
-					Transform = transform
-				};
-
-				physicsWorld.CalculateDistance(input, ref distanceHits);
-			}
-		}
-
 		public unsafe List<Entity> GetEntitiesInCollider()
 		{
 			List<Entity> result = new List<Entity>();
@@ -190,54 +167,24 @@ namespace KAR.VRModel.Tools
 			Stopwatch watch = new Stopwatch();
 			watch.Start();
 
-			var physicsWorldSystem = World.DefaultGameObjectInjectionWorld.GetExistingSystem<Unity.Physics.Systems.BuildPhysicsWorld>();
-			var collisionWorld = physicsWorldSystem.PhysicsWorld.CollisionWorld;
+			DynamicBuffer<HandleEntityBufferElement> handleEntityBuffer = entityManager.GetBuffer<HandleEntityBufferElement>(physicsEntity);
 
-			NativeList<DistanceHit> hitInfos = new NativeList<DistanceHit>(Allocator.TempJob);
-
-			NativeArray<BlobAssetReference<Unity.Physics.Collider>> collider = new NativeArray<BlobAssetReference<Unity.Physics.Collider>>(1, Allocator.TempJob);
-			collider[0] = ecsCollider;
-
-			GatherEntitiesJob gatherJob = new GatherEntitiesJob()
+			foreach (var entity in handleEntityBuffer)
 			{
-				transform = new RigidTransform(transform.rotation, transform.position),
-				maxDistance = distQueryMaxRange,
-				distanceHits = hitInfos,
-				physicsWorld = physicsWorldSystem.PhysicsWorld,
-				collider = collider,
-			};
-
-			var handle = gatherJob.Schedule();
-			handle.Complete();
-			collider.Dispose();
-
-			long gather = watch.ElapsedTicks;
-			watch.Restart();
-
-			foreach (var hitInfo in hitInfos.ToArray())
-			{
-				if (hitInfo.Distance <= 0)
+				if (Handles.mode == HandleMode.Vertices && entityManager.HasComponent<VertexHandleData>(entity))
 				{
-					Entity entity = physicsWorldSystem.PhysicsWorld.Bodies[hitInfo.RigidBodyIndex].Entity;
-
-					if (Handles.mode == HandleMode.Vertices && entityManager.HasComponent<VertexHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Edges && entityManager.HasComponent<EdgeHandleData>(entity))
-					{
-						result.Add(entity);
-					}
-					else if (Handles.mode == HandleMode.Triangles && entityManager.HasComponent<TriangleHandleData>(entity))
-					{
-						result.Add(entity);
-					}
+					result.Add(entity);
+				}
+				else if (Handles.mode == HandleMode.Edges && entityManager.HasComponent<EdgeHandleData>(entity))
+				{
+					result.Add(entity);
+				}
+				else if (Handles.mode == HandleMode.Triangles && entityManager.HasComponent<TriangleHandleData>(entity))
+				{
+					result.Add(entity);
 				}
 			}
 
-			UnityEngine.Debug.Log($"Gathering: {gather} ticks \n Analysing : {watch.ElapsedTicks}");
-
-			hitInfos.Dispose();
 			return result;
 		}
 

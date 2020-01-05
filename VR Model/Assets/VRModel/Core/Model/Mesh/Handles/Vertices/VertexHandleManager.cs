@@ -7,6 +7,9 @@ using Unity.Collections;
 using UnityEngine;
 using Unity.Mathematics;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Collections;
+using System.Linq;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
@@ -47,7 +50,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load();
+				StartCoroutine(Load());
 			}
 		}
 
@@ -74,13 +77,25 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		#region Load
 		/// <summary> Loads all vertices from the submodel and transforms them to match this instance </summary>
-		public List<VertexHandleData> Load()
+		public IEnumerator Load()
 		{
 			var vertexHandles = meshController.vertices;
-			NativeArray<Entity> entities = new NativeArray<Entity>(vertexHandles.Count, Allocator.Temp);
-			List<VertexHandleData> result = new List<VertexHandleData>();
+			NativeArray<Entity> entityArray = new NativeArray<Entity>(vertexHandles.Count, Allocator.Temp);
 
-			manager.Instantiate(vertexHandlePrefabEntity, entities);
+			Stopwatch watch = new Stopwatch();
+			watch.Start();
+
+			manager.Instantiate(vertexHandlePrefabEntity, entityArray);
+
+			Entity[] entities = entityArray.ToArray();
+			entityArray.Dispose();
+
+			if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+			{
+				yield return null;
+				watch.Restart();
+			}
+
 			int maxIndex = 0;
 			for (int i = 0; i < entities.Length; i++)
 			{
@@ -101,12 +116,16 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
 				manager.RemoveComponent<Prefab>(entity);
 				manager.SetName(entity, $"VertexHandle {vertexHandleData.vertexID.vertexID}");
-				result.Add(vertexHandleData);
+
+				if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+				{
+					yield return null;
+					watch.Restart();
+				}
 			}
-			entities.Dispose();
+
 			VertexHandleUpdateSystem.RefreshAll();
 			nextVertexID = maxIndex + 1;
-			return result;
 		}
 		#endregion
 

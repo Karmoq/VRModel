@@ -4,6 +4,8 @@ using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Transforms;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Collections;
 
 namespace KAR.VRModel.Core.Meshes.Handles
 {
@@ -42,7 +44,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(transform);
+				StartCoroutine(Load(transform));
 			}
 		}
 
@@ -52,13 +54,25 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 		#region Load
 		/// <summary> Loads all edgeHandles with new entities. Returns the updated edgehandledatas with their new entities </summary>
-		public List<EdgeHandleData> Load(Transform transform)
+		public IEnumerator Load(Transform transform)
 		{
 			var edgeHandles = meshController.edges;
 
-			List<EdgeHandleData> result = new List<EdgeHandleData>();
-			NativeArray<Entity> entities = new NativeArray<Entity>(edgeHandles.Count, Allocator.Temp);
-			manager.Instantiate(edgeHandlePrefabEntity, entities);
+			NativeArray<Entity> entityArray = new NativeArray<Entity>(edgeHandles.Count, Allocator.Temp);
+
+			Stopwatch watch = new Stopwatch();
+			watch.Start();
+			manager.Instantiate(edgeHandlePrefabEntity, entityArray);
+
+			Entity[] entities = entityArray.ToArray();
+			entityArray.Dispose();
+
+			if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+			{
+				yield return null;
+				watch.Restart();
+			}
+
 			for (int i = 0; i < entities.Length; i++)
 			{
 				Entity entity = entities[i];
@@ -69,11 +83,13 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				manager.AddComponentData<NonUniformScale>(entity, new NonUniformScale());
 				manager.SetName(entity, $"EdgeHandle [{edgeHandle.edgeID}]");
 
-				result.Add(edgeHandle);
+				if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+				{
+					yield return null;
+					watch.Restart();
+				}
 			}
-			entities.Dispose();
 			EdgeHandleUpdateSystem.RefreshAll();
-			return result;
 		}
 		#endregion
 

@@ -14,7 +14,6 @@ namespace KAR.VRModel.Core
 		protected static void OpenScene(SceneAsset sceneAsset)
 		{
 			previousScenePaths.Clear();
-			Debug.Log(EditorSceneManager.loadedSceneCount);
 
 			for (int i = 0; i < EditorSceneManager.loadedSceneCount; i++)
 			{

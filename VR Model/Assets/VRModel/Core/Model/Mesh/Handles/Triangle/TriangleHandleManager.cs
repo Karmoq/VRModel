@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using KAR.ECS.Colliders;
 using Unity.Collections;
 using Unity.Entities;
@@ -42,7 +44,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			if (!loaded)
 			{
-				Load(transform);
+				StartCoroutine(Load(transform));
 			}
 		}
 
@@ -51,13 +53,23 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		#region Load
-		public List<TriangleHandleData> Load(Transform transform)
+		public IEnumerator Load(Transform transform)
 		{
-			List<TriangleHandleData> result = new List<TriangleHandleData>();
 			var triangleHandles = meshController.triangles;
-			NativeArray<Entity> entities = new NativeArray<Entity>(triangleHandles.Count, Allocator.Temp);
+			NativeArray<Entity> entityArray = new NativeArray<Entity>(triangleHandles.Count, Allocator.Temp);
 
-			manager.Instantiate(triangleHandlePrefabEntity, entities);
+			Stopwatch watch = new Stopwatch();
+			watch.Start();
+			manager.Instantiate(triangleHandlePrefabEntity, entityArray);
+
+			Entity[] entities = entityArray.ToArray();
+			entityArray.Dispose();
+
+			if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+			{
+				yield return null;
+				watch.Restart();
+			}
 			for (int i = 0; i < triangleHandles.Count; i++)
 			{
 				Entity entity = entities[i];
@@ -67,13 +79,15 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				manager.SetComponentData(entity, triangleHandle);
 				manager.RemoveComponent<Prefab>(entity);
 				manager.SetName(entity, $"TriangleHandleData [{triangleHandle.triangleID}]");
-				result.Add(triangleHandle);
+				if (watch.ElapsedMilliseconds >= maxLoadFrameTimer)
+				{
+					yield return null;
+					watch.Restart();
+				}
 			}
-			entities.Dispose();
 
 			MeshUpdateSystem.SetMeshesDirty(meshController.meshID);
 			TriangleHandleUpdateSystem.RefreshAll();
-			return result;
 		}
 		#endregion
 
@@ -121,7 +135,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 			List<TriangleHandleData> result = new List<TriangleHandleData>();
 
-			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.Temp);
+			NativeArray<Entity> entities = new NativeArray<Entity>(count, Allocator.TempJob);
 			manager.Instantiate(triangleHandlePrefabEntity, entities);
 
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
