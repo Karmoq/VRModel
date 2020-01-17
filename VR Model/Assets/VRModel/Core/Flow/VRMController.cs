@@ -58,6 +58,8 @@ namespace KAR.VRModel.Core
 		#region Scene Mode
 		public void LaunchSceneMode(SceneAsset sceneAsset)
 		{
+			AssetDatabase.SaveAssets();
+			EditorSceneManager.SaveOpenScenes();
 			SceneModeController.Launch(sceneAsset);
 			mode = Mode.SceneMode;
 		}

@@ -78,9 +78,60 @@ MonoBehaviour:
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.109378465, y: 0.109378465, z: 0.109378465}
+      scale: {x: 0.29185578, y: 0.29185578, z: 0.29185578}
       handleShape: 3
       colliderMesh: {fileID: 0}
+  falloff:
+    leftSetting:
+      falloffCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    rightSetting:
+      falloffCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
 --- !u!114 &-2888186462993193464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,6 +171,21 @@ MonoBehaviour:
       scale: {x: 0.16253245, y: 0.16253245, z: 0.16253245}
       handleShape: 0
       colliderMesh: {fileID: 0}
+  falloff:
+    leftSetting:
+      falloffCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    rightSetting:
+      falloffCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

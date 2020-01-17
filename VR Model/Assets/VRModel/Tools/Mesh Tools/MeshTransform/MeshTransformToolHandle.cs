@@ -1,38 +1,25 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using KAR.VRModel.HistorySystem;
 using Unity.Entities;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Core.Meshes;
-using KAR.VRModel.Core;
-using KAR.VRModel.UI;
 using Unity.Collections;
+using static KAR.VRModel.Tools.ToolHandleFalloff;
 
 namespace KAR.VRModel.Tools.Meshes
 {
 	[RequireComponent(typeof(HandleModeSelector))]
 	[RequireComponent(typeof(ToolHandleFalloff))]
-	public class MeshTransformToolHandle : MeshToolHandle
+	public class MeshTransformToolHandle : MeshToolHandle, IFalloffSettingSource
 	{
+		public MeshTransformTool meshTransformTool => tool as MeshTransformTool;
+
 		private MeshTransformActionFactory actionFactory = new MeshTransformActionFactory();
+
 		protected ToolHandleFalloff handleFalloff;
 
-		protected List<FallOffPosition> fallOffPositions = new List<FallOffPosition>();
-
-		protected class FallOffPosition
-		{
-			public VertexID vertexID;
-			public Vector3 currentPosition;
-			public float fallOffValue = 1;
-
-			public FallOffPosition(VertexID vertexID, Vector3 originalPosition, float fallOffValue)
-			{
-				this.vertexID = vertexID;
-				this.currentPosition = originalPosition;
-				this.fallOffValue = fallOffValue;
-			}
-		}
+		protected List<FallOffPosition> falloffPositions = new List<FallOffPosition>();
 
 		protected override void Start()
 		{
@@ -44,7 +31,7 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			selectedEntities = handleShape.GetEntitiesInCollider();
 
-			fallOffPositions = GetFallOffPositions();
+			falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
 
 			actionFactory.AddPrePosition(GetPositions(selectedEntities));
 		}
@@ -95,108 +82,25 @@ namespace KAR.VRModel.Tools.Meshes
 		/// </summary>
 		protected void MoveSelectedEntities()
 		{
-			List<VertexIDPosition> positions = new List<VertexIDPosition>();
-			for (int i = 0; i < fallOffPositions.Count; i++)
+			if (handleFalloff.updateFallOffWhileMoving)
 			{
-				var fallOffPos = fallOffPositions[i];
+				falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
+			}
 
-				fallOffPos.currentPosition = TransformPoint(fallOffPos.currentPosition, fallOffPos.fallOffValue);
-				if (handleFalloff.updateFallOffWhileMoving)
-				{
-					fallOffPos.fallOffValue = handleFalloff.GetFallOffValue(fallOffPos.currentPosition, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-				}
+			List<VertexIDPosition> positions = new List<VertexIDPosition>();
+			for (int i = 0; i < falloffPositions.Count; i++)
+			{
+				var falloffPos = falloffPositions[i];
 
-				positions.Add(new VertexIDPosition(fallOffPos.vertexID, fallOffPos.currentPosition));
-				MeshUpdateSystem.SetMeshesDirty(fallOffPos.vertexID.meshID);
+				falloffPos.currentPosition = TransformPoint(falloffPos.currentPosition, falloffPos.falloffValueY);
 
-				fallOffPositions[i] = fallOffPos;
+				positions.Add(new VertexIDPosition(falloffPos.vertexID, falloffPos.currentPosition));
+				MeshUpdateSystem.SetMeshesDirty(falloffPos.vertexID.meshID);
 			}
 			World.DefaultGameObjectInjectionWorld.GetExistingSystem<VertexUpdateSystem>()?.SetVertexPositions(positions.ToArray());
-
-			// if (Handles.mode == HandleMode.Vertices)
-			// {
-			// 	foreach (var entity in selectedEntities)
-			// 	{
-			// 		VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
-
-			// 		Vector3 point = TransformPoint(data.globalPosition);
-
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexID, globalPosition = point });
-			// 		MeshUpdateSystem.SetMeshesDirty(data.meshID);
-			// 	}
-			// }
-			// else if (Handles.mode == HandleMode.Edges)
-			// {
-			// 	foreach (var entity in selectedEntities)
-			// 	{
-			// 		EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
-			// 		Vector3 pointA = TransformPoint(data.positionA);
-			// 		Vector3 pointB = TransformPoint(data.positionB);
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
-			// 		MeshUpdateSystem.SetMeshesDirty(data.meshID);
-			// 	}
-			// }
-			// else if (Handles.mode == HandleMode.Triangles)
-			// {
-			// 	foreach (var entity in selectedEntities)
-			// 	{
-			// 		TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-			// 		Vector3 pointA = TransformPoint(data.positionA);
-			// 		Vector3 pointB = TransformPoint(data.positionB);
-			// 		Vector3 pointC = TransformPoint(data.positionC);
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexIDA, globalPosition = pointA });
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexIDB, globalPosition = pointB });
-			// 		positions.Add(new VertexIDPosition { vertexID = data.vertexIDC, globalPosition = pointC });
-			// 		MeshUpdateSystem.SetMeshesDirty(data.meshID);
-			// 	}
-			// }
 		}
 
-		private List<FallOffPosition> GetFallOffPositions()
-		{
-			List<FallOffPosition> result = new List<FallOffPosition>();
-
-			if (Handles.mode == HandleMode.Vertices)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					VertexHandleData data = manager.GetComponentData<VertexHandleData>(entity);
-
-					float fallOff = handleFalloff.GetFallOffValue(data.globalPosition, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexID, data.globalPosition, fallOff));
-				}
-			}
-			else if (Handles.mode == HandleMode.Edges)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					EdgeHandleData data = manager.GetComponentData<EdgeHandleData>(entity);
-					float fallOffA = handleFalloff.GetFallOffValue(data.positionA, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexIDA, data.positionA, fallOffA));
-
-					float fallOffB = handleFalloff.GetFallOffValue(data.positionB, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexIDB, data.positionB, fallOffB));
-				}
-			}
-			else if (Handles.mode == HandleMode.Triangles)
-			{
-				foreach (var entity in selectedEntities)
-				{
-					TriangleHandleData data = manager.GetComponentData<TriangleHandleData>(entity);
-					float fallOffA = handleFalloff.GetFallOffValue(data.positionA, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexIDA, data.positionA, fallOffA));
-
-					float fallOffB = handleFalloff.GetFallOffValue(data.positionB, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexIDB, data.positionB, fallOffB));
-
-					float fallOffC = handleFalloff.GetFallOffValue(data.positionC, transform.position, handleShape.rigidbodyIndex, handleShape.GetMaxRange());
-					result.Add(new FallOffPosition(data.vertexIDC, data.positionC, fallOffC));
-				}
-			}
-			return result;
-		}
-
+		#region Transform Points
 		private Vector3 TransformPoint(Vector3 point, float falloffValue)
 		{
 			if (!lockPosition) point = MovePoint(point, (transform.position - lastFramePosition) * falloffValue);
@@ -242,6 +146,7 @@ namespace KAR.VRModel.Tools.Meshes
 			point = deltaVector + origin;
 			return point;
 		}
+		#endregion
 
 		// Called when inactive
 		protected virtual void UpdateSelectStates()
@@ -267,12 +172,16 @@ namespace KAR.VRModel.Tools.Meshes
 				}
 				else
 				{
-
 					manager.SetComponentData(entity, new SelectableData(SelectState.None));
 				}
 			}
 			entityArray.Dispose();
 		}
+
 		#endregion
+		public PerHandleFalloffCurveSetting GetFalloffSetting()
+		{
+			return meshTransformTool.falloff;
+		}
 	}
 }

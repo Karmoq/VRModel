@@ -9,5 +9,6 @@ namespace KAR.VRModel.Tools.Meshes
 {
 	public class MeshTransformTool : MeshTool
 	{
+		public PerHandleFalloffCurveSetting falloff;
 	}
 }
