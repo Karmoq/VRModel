@@ -29,19 +29,35 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void BeginAction()
 		{
-			selectedEntities = handleShape.GetEntitiesInCollider();
+			selectedEntities = handleShape.GetCurrentEntities();
 
 			falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
 
 			actionFactory.AddPrePosition(GetPositions(selectedEntities));
+
+			handleShape.onEntitiesEnter += OnEntitiesEnter;
+			handleShape.onEntitiesExit += OnEntitiesExit;
 		}
 
 		protected override void EndAction()
 		{
 			actionFactory.AddPostPosition(GetPositions(selectedEntities));
-			actionFactory.AddToHistory(); // Automaticall searches for the models and adds new actions to their histories
+			actionFactory.AddToHistory(); // Automagically searches for the models and adds new actions to their histories
+
+			handleShape.onEntitiesEnter -= OnEntitiesEnter;
+			handleShape.onEntitiesExit -= OnEntitiesExit;
 
 			selectedEntities.Clear();
+		}
+
+		protected void OnEntitiesEnter(List<Entity> entities)
+		{
+			actionFactory.AddPrePosition(GetPositions(entities));
+		}
+
+		protected void OnEntitiesExit(List<Entity> entities)
+		{
+			actionFactory.AddPostPosition(GetPositions(entities));
 		}
 
 		protected List<VertexAddressPosition> GetPositions(List<Entity> selectedEntities)
@@ -69,9 +85,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				selectedEntities = handleShape.GetEntitiesInCollider();
+				selectedEntities = handleShape.GetCurrentEntities();
 			}
-			UpdateSelectStates();
 		}
 
 
@@ -147,36 +162,6 @@ namespace KAR.VRModel.Tools.Meshes
 			return point;
 		}
 		#endregion
-
-		// Called when inactive
-		protected virtual void UpdateSelectStates()
-		{
-			var selected = new List<Entity>(selectedEntities);
-			var entityQuery = manager.CreateEntityQuery(typeof(SelectableData));
-
-			NativeArray<Entity> entityArray = entityQuery.ToEntityArray(Allocator.TempJob);
-			for (int i = 0; i < entityArray.Length; i++)
-			{
-				Entity entity = entityArray[i];
-				if (selected.Contains(entity))
-				{
-					if (active)
-					{
-						manager.SetComponentData(entity, new SelectableData(SelectState.Selected));
-					}
-					else
-					{
-						manager.SetComponentData(entity, new SelectableData(SelectState.Hovered));
-					}
-					selected.Remove(entity); // Remove the entity to reduce iteration time
-				}
-				else
-				{
-					manager.SetComponentData(entity, new SelectableData(SelectState.None));
-				}
-			}
-			entityArray.Dispose();
-		}
 
 		#endregion
 		public PerHandleFalloffCurveSetting GetFalloffSetting()

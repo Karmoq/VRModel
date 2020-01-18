@@ -21,6 +21,45 @@ MonoBehaviour:
   - actionSetPath: /actions/VRTools
   toolHandlePrefab: {fileID: 8864688386423903421, guid: f575047e72d75634f9d3968310bfa80a,
     type: 3}
+--- !u!114 &-4067607067471354395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df05b5618338c844d845612afb19dbc9, type: 3}
+  m_Name: DeleteTool
+  m_EditorClassIdentifier: 
+  color:
+    value: {r: 1, g: 0, b: 0, a: 1}
+  activateAction:
+    actionPath: /actions/VRTools/in/Activate
+    needsReinit: 0
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  toolHandlePrefab: {fileID: 6479766919057474960, guid: b72970feba965b94a8f919aac1295e70,
+    type: 3}
+  previousHandleMode:
+    actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
+    needsReinit: 0
+  nextHandleMode:
+    actionPath: /actions/VRTool_Mesh/in/NextHandleMode
+    needsReinit: 0
+  scaleZone:
+    actionPath: /actions/VRTool_Mesh/in/ScaleZone
+    needsReinit: 0
+  colliderSetting:
+    leftSetting:
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+      handleShape: 0
+      colliderMesh: {fileID: 0}
+    rightSetting:
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+      handleShape: 0
+      colliderMesh: {fileID: 0}
 --- !u!114 &-3914784703322065948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,7 +117,7 @@ MonoBehaviour:
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.29185578, y: 0.29185578, z: 0.29185578}
+      scale: {x: 0.11939972, y: 0.11939972, z: 0.11939972}
       handleShape: 3
       colliderMesh: {fileID: 0}
   falloff:
@@ -205,6 +244,7 @@ MonoBehaviour:
   - {fileID: 7543798918691015563}
   - {fileID: -3914784703322065948}
   - {fileID: -8791107837914083782}
+  - {fileID: -4067607067471354395}
   undoButton:
     actionPath: /actions/VRTools/in/Undo
     needsReinit: 0

@@ -46,8 +46,6 @@ namespace KAR.VRModel.Tools
 
 			EntityManager manager = World.DefaultGameObjectInjectionWorld.EntityManager;
 
-			Stopwatch watch = new Stopwatch();
-			watch.Start();
 			#region Gather Entity Positions
 			if (Handles.mode == HandleMode.Vertices)
 			{
@@ -79,8 +77,6 @@ namespace KAR.VRModel.Tools
 				}
 			}
 			#endregion
-			UnityEngine.Debug.Log($"Entity Gathering: {watch.ElapsedMilliseconds}");
-			watch.Restart();
 			// Calculate the X values by calculating the distance of the point and the length of the collider in the direction of that point
 
 			#region Execute Job
@@ -98,7 +94,6 @@ namespace KAR.VRModel.Tools
 			var jobHandle = job.Schedule(falloffPositions.Length, 64);
 			jobHandle.Complete();
 			#endregion
-			UnityEngine.Debug.Log($"Calculation: {watch.ElapsedMilliseconds}");
 
 			results = falloffPositions.ToList();
 			falloffPositions.Dispose();

@@ -47,6 +47,12 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Information Data
 		public float3 center;
 		#endregion
+
+
+		public bool Contains(VertexID vertexID)
+		{
+			return vertexIDA == vertexID || vertexIDB == vertexID || vertexIDC == vertexID;
+		}
 	}
 
 	public enum TriangleSide

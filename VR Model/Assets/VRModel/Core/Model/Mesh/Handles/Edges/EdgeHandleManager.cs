@@ -93,7 +93,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
-		#region
 		#region Create
 		/// <summary> Creates a new empty edgehandle entity </summary>
 		public static EdgeHandleData CreateEmpty(int meshID)
@@ -232,7 +231,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 
 		#endregion
-		#endregion
 
 		public static List<EdgeHandleData> GetAllEdgeHandles(int meshID)
 		{
@@ -246,6 +244,20 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				result.Add(edgeHandle);
 			}
 			edgeHandleArray.Dispose();
+			return result;
+		}
+
+		public static List<EdgeHandleData> GetEdgeHandles(VertexID vertexID)
+		{
+			List<EdgeHandleData> result = new List<EdgeHandleData>();
+
+			foreach (var edge in GetAllEdgeHandles(vertexID.meshID))
+			{
+				if (edge.vertexIDA == vertexID || edge.vertexIDB == vertexID)
+				{
+					result.Add(edge);
+				}
+			}
 			return result;
 		}
 	}

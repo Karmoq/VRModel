@@ -38,7 +38,7 @@ namespace KAR.VRModel.Tools
 				{
 					Collider = (Unity.Physics.Collider*)physicsCollider.Value.GetUnsafePtr(),
 					MaxDistance = toolHandleShapeData.maxDistance,
-					Transform = new RigidTransform(rotation.Value, translation.Value)
+					Transform = new RigidTransform(rotation.Value, translation.Value),
 				};
 
 				NativeList<DistanceHit> distanceHits = new NativeList<DistanceHit>(Allocator.Temp);

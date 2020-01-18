@@ -14,13 +14,13 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void BeginAction()
 		{
-			selectedEntities = handleShape.GetEntitiesInCollider();
+			selectedEntities = handleShape.GetCurrentEntities();
 			currentMeshIDs = GetMeshIDsFromEntities(selectedEntities);
 
 			actionFactory.SetPreStates(currentMeshIDs);
 
 			selectedEntities = ExtrudeTool.Extrude(selectedEntities);
-			active = true;
+			Debug.Log($"{selectedEntities.Count}");
 		}
 
 		protected override void EndAction()
@@ -38,9 +38,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				selectedEntities = handleShape.GetEntitiesInCollider();
+				selectedEntities = handleShape.GetCurrentEntities();
 			}
-			UpdateSelectStates();
 		}
 	}
 }

@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using KAR.VRModel.Core;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.Tools.Meshes;
@@ -20,6 +21,7 @@ namespace KAR.VRModel.Tools
 {
 	public class ToolHandleShape : ToolHandleBehaviour
 	{
+		#region PhysicsEntity
 		private static Entity _physicsEntityPrefab; // Cached entityPrefab for reuse in other toolHandleShapes
 		/// <summary> Returns a physics entity automatically generated from the prefab </summary>
 		public Entity physicsEntityPrefab
@@ -53,6 +55,7 @@ namespace KAR.VRModel.Tools
 				return _rigidbodyIndex;
 			}
 		}
+		#endregion
 
 		public MeshToolHandle meshToolHandle => toolHandle as MeshToolHandle;
 		public EntityManager entityManager => World.DefaultGameObjectInjectionWorld?.EntityManager;
@@ -63,6 +66,8 @@ namespace KAR.VRModel.Tools
 		private BlobAssetReference<Unity.Physics.Collider> ecsCollider; // The collider of this tool
 		private float distQueryMaxRange = 1f; // The maxRange for distanceQueries
 		public float GetMaxRange() => distQueryMaxRange;
+
+		protected List<Entity> currentEntities = new List<Entity>(); // The current Entities in the collider (depends on Handles.Mode)
 
 		#region Enums
 		public enum HandleShape
@@ -92,13 +97,13 @@ namespace KAR.VRModel.Tools
 		};
 		#endregion
 
-
 		public void OnEnable()
 		{
 			if (physicsEntity == Entity.Null)
 			{
 				physicsEntity = entityManager.Instantiate(physicsEntityPrefab);
 			}
+
 		}
 
 		public void OnDisable()
@@ -142,6 +147,8 @@ namespace KAR.VRModel.Tools
 			RenderMesh renderMesh = entityManager.GetSharedComponentData<RenderMesh>(physicsEntity);
 			renderMesh.mesh = GetMeshFromHandleShape(handleShape);
 			entityManager.SetSharedComponentData<RenderMesh>(physicsEntity, renderMesh);
+
+			UpdateEntitiesInCollider();
 		}
 
 		public static Mesh GetMeshFromHandleShape(HandleShape handleShape)
@@ -160,12 +167,56 @@ namespace KAR.VRModel.Tools
 			return null;
 		}
 
-		public unsafe List<Entity> GetEntitiesInCollider()
+		public List<Entity> GetCurrentEntities()
+		{
+			return currentEntities;
+		}
+
+
+		#region Events
+		#region On Enter
+		public delegate void OnEntityEnter(Entity entity);
+		public event OnEntityEnter onEntityEnter;
+
+		public delegate void OnEntitiesEnter(List<Entity> entities);
+		public event OnEntitiesEnter onEntitiesEnter;
+		#endregion
+
+		#region On Exit
+		public delegate void OnEntityExit(Entity entity);
+		public event OnEntityExit onEntityExit;
+
+		public delegate void OnEntitiesExit(List<Entity> entities);
+		public event OnEntitiesExit onEntitiesExit;
+		#endregion
+		#endregion
+
+
+		protected unsafe void UpdateEntitiesInCollider()
+		{
+			List<Entity> thisFrameEntities = GetEntitiesInCollider(); // The entities that are in the collider right now
+
+			List<Entity> enterEntities = thisFrameEntities.Except(currentEntities).ToList(); // All entities that are in the collider in this frame but not the last one
+
+			onEntitiesEnter?.Invoke(enterEntities);
+			foreach (var entity in enterEntities)
+			{
+				onEntityEnter?.Invoke(entity);
+			}
+
+			List<Entity> exitEntities = currentEntities.Except(thisFrameEntities).ToList(); // All the entities that were in the collider last frame but are not in this one
+			onEntitiesExit?.Invoke(exitEntities);
+			foreach (var entity in exitEntities)
+			{
+				onEntityExit?.Invoke(entity);
+			}
+
+			currentEntities = thisFrameEntities;
+		}
+
+		protected unsafe List<Entity> GetEntitiesInCollider()
 		{
 			List<Entity> result = new List<Entity>();
-
-			Stopwatch watch = new Stopwatch();
-			watch.Start();
 
 			DynamicBuffer<HandleEntityBufferElement> handleEntityBuffer = entityManager.GetBuffer<HandleEntityBufferElement>(physicsEntity);
 
@@ -188,6 +239,7 @@ namespace KAR.VRModel.Tools
 			return result;
 		}
 
+		#region Collider
 		private CollisionMask GetCollisionMask()
 		{
 			CollisionMask collisionMask = CollisionMask.Vertices;
@@ -327,6 +379,7 @@ namespace KAR.VRModel.Tools
 				collider[0] = Unity.Physics.ConvexCollider.Create(vertexArray, convexGenParams, filter);
 			}
 		}
+		#endregion
 
 		public void OnTriggerEnter(UnityEngine.Collider other)
 		{

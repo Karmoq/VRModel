@@ -214,5 +214,35 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			triangleHandleArray.Dispose();
 			return result;
 		}
+
+		/// <summary> Returns a list of triangles that contain vertexID </summary>
+		public static List<TriangleHandleData> GetTriangleHandleDatas(VertexID vertexID)
+		{
+			List<TriangleHandleData> result = new List<TriangleHandleData>();
+			foreach (var triangle in GetAllTriangleHandles(vertexID.meshID))
+			{
+				if (triangle.vertexIDA == vertexID
+				|| triangle.vertexIDB == vertexID
+				|| triangle.vertexIDC == vertexID)
+				{
+					result.Add(triangle);
+				}
+			}
+			return result;
+		}
+
+		public static List<TriangleHandleData> GetTriangleHandleDatas(VertexID vertexID1, VertexID vertexID2)
+		{
+			List<TriangleHandleData> result = new List<TriangleHandleData>();
+
+			foreach (var triangle in GetAllTriangleHandles(vertexID1.meshID))
+			{
+				if (triangle.Contains(vertexID1) && triangle.Contains(vertexID2))
+				{
+					result.Add(triangle);
+				}
+			}
+			return result;
+		}
 	}
 }
