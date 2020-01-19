@@ -18,6 +18,6 @@ namespace KAR.VRModel.HistorySystem
 			T action = ScriptableObject.CreateInstance<T>();
 		}
 
-		public abstract void AddToHistory();
+		public abstract void SendToHistory();
 	}
 }

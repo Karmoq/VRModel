@@ -61,7 +61,7 @@ namespace KAR.VRModel.Core
 				MeshFilter meshFilter = meshRenderer.GetComponent<MeshFilter>();
 				if (meshFilter != null)
 				{
-					Model model = WorkspaceController.GetModelMesh(meshRenderer);
+					Model model = WorkspaceController.GetModel(meshRenderer);
 					ModelController modelController = ModelController.Create(model, meshRenderer.gameObject);
 					models.Add(model);
 					modelControllers.Add(modelController);

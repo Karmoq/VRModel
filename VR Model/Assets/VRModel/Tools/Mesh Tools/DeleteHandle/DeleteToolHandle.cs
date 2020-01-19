@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
 using KAR.VRModel.HistorySystem;
 using Unity.Entities;
@@ -16,9 +17,10 @@ namespace KAR.VRModel.Tools.Meshes
 
 		private AdditiveActionFactory actionFactory = new AdditiveActionFactory();
 
-
+		private HashSet<int> editedMeshIDs = new HashSet<int>();
 		protected override void BeginAction()
 		{
+			var selectedEntities = handleShape.GetCurrentEntities();
 			actionFactory.SetPreStates(GetMeshIDsFromEntities(selectedEntities));
 
 			handleShape.onEntitiesEnter += OnEntitiesEnter;
@@ -28,16 +30,21 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected override void EndAction()
 		{
-			actionFactory.SetPostStates(GetMeshIDsFromEntities(selectedEntities));
+			actionFactory.SetPostStates(editedMeshIDs);
 
 			handleShape.onEntitiesEnter -= OnEntitiesEnter;
 
-			actionFactory.AddToHistory();
+			actionFactory.SendToHistory();
+			editedMeshIDs.Clear();
 		}
-
 
 		private void OnEntitiesEnter(List<Entity> entities)
 		{
+			foreach (var meshID in GetMeshIDsFromEntities(entities))
+			{
+				actionFactory.SetPreState(meshID);
+				editedMeshIDs.Add(meshID);
+			}
 			Delete(entities);
 		}
 
@@ -75,7 +82,11 @@ namespace KAR.VRModel.Tools.Meshes
 				manager.DestroyEntity(triangle.entity);
 			}
 
+			// This is not enough, we need to update all triangles that have indices after this vertex, since the indices of the vertices get updated.
+
 			manager.DestroyEntity(entity);
+
+			MeshUpdateSystem.SetMeshesDirty(vertexHandle.meshID);
 		}
 
 		private void DeleteEdge(Entity entity)
@@ -90,6 +101,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 
 			manager.DestroyEntity(entity);
+
+			MeshUpdateSystem.SetMeshesDirty(edgeHandle.meshID);
 		}
 
 		private void DeleteTriangle(Entity entity)
@@ -97,6 +110,8 @@ namespace KAR.VRModel.Tools.Meshes
 			TriangleHandleData triangleHandle = manager.GetComponentData<TriangleHandleData>(entity);
 
 			manager.DestroyEntity(triangleHandle.entity);
+
+			MeshUpdateSystem.SetMeshesDirty(triangleHandle.meshID);
 		}
 	}
 }

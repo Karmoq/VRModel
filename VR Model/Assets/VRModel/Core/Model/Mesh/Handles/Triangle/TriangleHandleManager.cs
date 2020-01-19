@@ -98,6 +98,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			Entity newEntity = manager.Instantiate(triangleHandlePrefabEntity);
 
+			if (vertexDataA.meshID != vertexDataB.meshID || vertexDataA.meshID != vertexDataC.meshID || vertexDataB.meshID != vertexDataC.meshID)
+			{
+				UnityEngine.Debug.LogWarning($"Trying to create a Triangle with from vertices with mismatching mesh IDs!");
+			}
+
 			var bufferA = manager.GetBuffer<VertexAddressBufferElement>(vertexDataA.entity);
 			var bufferB = manager.GetBuffer<VertexAddressBufferElement>(vertexDataB.entity);
 			var bufferC = manager.GetBuffer<VertexAddressBufferElement>(vertexDataC.entity);

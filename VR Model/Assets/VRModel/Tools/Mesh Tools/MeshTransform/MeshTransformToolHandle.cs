@@ -21,6 +21,8 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected List<FallOffPosition> falloffPositions = new List<FallOffPosition>();
 
+		protected List<Entity> selectedEntities = new List<Entity>();
+
 		protected override void Start()
 		{
 			base.Start();
@@ -42,7 +44,7 @@ namespace KAR.VRModel.Tools.Meshes
 		protected override void EndAction()
 		{
 			actionFactory.AddPostPosition(GetPositions(selectedEntities));
-			actionFactory.AddToHistory(); // Automagically searches for the models and adds new actions to their histories
+			actionFactory.SendToHistory(); // Automagically searches for the models and adds new actions to their histories
 
 			handleShape.onEntitiesEnter -= OnEntitiesEnter;
 			handleShape.onEntitiesExit -= OnEntitiesExit;

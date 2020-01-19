@@ -55,12 +55,38 @@ namespace KAR.VRModel.Core.Meshes
 							(Vector4)address.tangent));
 					}
 				}
-				var sortedPositions = positions.OrderBy(x => x.index);
+				List<VertexPosition> sortedPositions = positions.OrderBy(x => x.index).ToList();
+
+				// Update the triangle indices here
+				var triangleHandles = TriangleHandleManager.GetAllTriangleHandles(meshID);
+				for (int i = 0; i < triangleHandles.Count; i++)
+				{
+					TriangleHandleData handle = triangleHandles[i];
+					handle.vertexIndexA = sortedPositions.FindIndex(x => x.index == handle.vertexIndexA);
+					handle.vertexIndexB = sortedPositions.FindIndex(x => x.index == handle.vertexIndexB);
+					handle.vertexIndexC = sortedPositions.FindIndex(x => x.index == handle.vertexIndexC);
+
+					EntityManager.SetComponentData(handle.entity, handle); // Update the trianglehandle entity with the new index
+					triangleHandles[i] = handle; // Update the local handle list used for setting the mesh
+				}
+
+				// Compress the vertexhandles
+				foreach (var handle in vertexHandles)
+				{
+					var entity = handle.vertexHandleData.entity;
+					var buffer = EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+
+					for (int i = 0; i < buffer.Length; i++)
+					{
+						var element = buffer[i];
+						int newIndex = sortedPositions.FindIndex(x => x.index == element.address.vertexIndex);
+						element.address.vertexIndex = newIndex;
+						buffer[i] = element;
+					}
+				}
 
 				Vector3[] vertices = sortedPositions.Select(x => meshController.transform.worldToLocalMatrix.MultiplyPoint(x.position)).ToArray();
 				#endregion
-
-				var triangleHandles = TriangleHandleManager.GetAllTriangleHandles(meshID);
 
 				List<int> triangles = new List<int>();
 				foreach (var handle in triangleHandles)

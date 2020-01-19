@@ -49,7 +49,7 @@ namespace KAR.VRModel.Tools.Meshes
 			MeshKnifeTool.Cut(edgecastHits.Values.ToList());
 
 			actionFactory.SetPostStates(currentMeshIDs);
-			actionFactory.AddToHistory();
+			actionFactory.SendToHistory();
 
 			edgecastHits.Clear();
 		}

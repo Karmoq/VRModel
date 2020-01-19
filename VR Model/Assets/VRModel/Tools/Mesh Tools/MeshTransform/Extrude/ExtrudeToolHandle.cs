@@ -26,7 +26,7 @@ namespace KAR.VRModel.Tools.Meshes
 		protected override void EndAction()
 		{
 			actionFactory.SetPostStates(currentMeshIDs);
-			actionFactory.AddToHistory();
+			actionFactory.SendToHistory();
 			selectedEntities.Clear();
 		}
 

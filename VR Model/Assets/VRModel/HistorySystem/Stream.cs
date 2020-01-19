@@ -11,10 +11,10 @@ namespace KAR.VRModel.HistorySystem
 	public class Stream : ScriptableObject
 	{
 		public History history;
-		public Action parent;
 
 		[SerializeField] private List<Action> actions = new List<Action>();
 		public Action currentAction;
+		public int currentIndex => actions.IndexOf(currentAction);
 
 		public void AddAction(Action action)
 		{
@@ -23,10 +23,9 @@ namespace KAR.VRModel.HistorySystem
 			if (currentAction != null) currentAction.nextAction = action;
 			currentAction = action;
 			action.stream = this;
+			EditorUtility.SetDirty(action);
 
 			AssetDatabase.AddObjectToAsset(action, this);
-
-			History.globalHistory.Add(action);
 		}
 
 		public T AddAction<T>() where T : Action
@@ -38,8 +37,6 @@ namespace KAR.VRModel.HistorySystem
 			currentAction = action;
 			action.stream = this;
 			AssetDatabase.AddObjectToAsset(action, this);
-
-			History.globalHistory.Add(action);
 			return action;
 		}
 
@@ -49,15 +46,13 @@ namespace KAR.VRModel.HistorySystem
 			currentAction = currentAction.previousAction;
 		}
 
-		public static Stream CreateStream(string path, string name, bool save = true)
+		public static Stream CreateStream(History history, string name, bool save = true)
 		{
-			if (!Directory.Exists(path)) Directory.CreateDirectory(path);
-
 			Stream result = CreateInstance<Stream>();
 			result.name = name;
-			AssetDatabase.CreateAsset(result, path + name + ".asset");
-
-			AssetDatabase.SaveAssets();
+			result.history = history;
+			AssetDatabase.AddObjectToAsset(result, history);
+			if (save) AssetDatabase.SaveAssets();
 			return result;
 		}
 	}

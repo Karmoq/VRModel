@@ -63,7 +63,7 @@ namespace KAR.VRModel.HistorySystem
 			if (positions.Length > 0) hasData = true;
 		}
 
-		public override void AddToHistory()
+		public override void SendToHistory()
 		{
 			if (!hasData)
 			{

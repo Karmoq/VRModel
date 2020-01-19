@@ -188,7 +188,7 @@ namespace KAR.VRModel.Core
 
 		public ModelController LoadModel(MeshRenderer meshRenderer)
 		{
-			Model model = WorkspaceController.GetModelMesh(meshRenderer);
+			Model model = WorkspaceController.GetModel(meshRenderer);
 
 			models.Add(model);
 
