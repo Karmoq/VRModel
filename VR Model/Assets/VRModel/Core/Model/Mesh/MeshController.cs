@@ -135,6 +135,7 @@ namespace KAR.VRModel.Core.Meshes
 			yield return StartCoroutine(LoadEdgeHandles());
 			yield return null;
 			yield return StartCoroutine(LoadTriangleHandles());
+			HandleRenderSystem.RefreshHandleColors();
 		}
 		#endregion
 

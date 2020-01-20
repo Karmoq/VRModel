@@ -18,14 +18,11 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[ExecuteInEditMode]
 	public class HandleRenderSystem : ComponentSystem
 	{
-		public Color defaultColor;
-		public Color hoveredColor;
-		public Color selectedColor;
-		public Color backgroundColor;
-
 		/// <summary> Reserved for RigController </summary>
 		public static float handleSizeMultiplier;
+		private static bool refreshHandleColors = true;
 
+		public static void RefreshHandleColors() { refreshHandleColors = true; }
 		protected override void OnCreate()
 		{
 			CreateBatchBuffers();
@@ -37,12 +34,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		public static bool renderWithJobs = true;
 		protected override void OnUpdate()
 		{
-			defaultColor = VRModelConfig.singleton.defaultHandleColor;
-			selectedColor = VRModelConfig.singleton.selectedHandleColor;
-			hoveredColor = VRModelConfig.singleton.hoveredHandleColor;
-			backgroundColor = VRModelConfig.singleton.backgroundHandleColor;
-
-
 			if (!renderWithJobs)
 			{
 				RenderVertices();
@@ -55,6 +46,73 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				RenderEdgesWithJobs();
 				RenderTrianglesWithJobs();
 			}
+
+			if (refreshHandleColors)
+			{
+				// var vertexJob = new RefreshVertexHandleColorsJob()
+				// {
+				// 	defaultColor = SelectableData.defaultColor,
+				// 	backgroundColor = SelectableData.backgroundColor,
+				// 	handleMode = Handles.mode
+				// }.Schedule(this);
+
+				// var edgeJob = new RefreshEdgeHandleColorsJob()
+				// {
+				// 	defaultColor = SelectableData.defaultColor,
+				// 	backgroundColor = SelectableData.backgroundColor,
+				// 	handleMode = Handles.mode
+				// }.Schedule(this);
+
+				// var triangleJob = new RefreshTriangleHandleColorsJob()
+				// {
+				// 	defaultColor = SelectableData.defaultColor,
+				// 	backgroundColor = SelectableData.backgroundColor,
+				// 	handleMode = Handles.mode
+				// }.Schedule(this);
+
+				// vertexJob.Complete();
+				// edgeJob.Complete();
+				// triangleJob.Complete();
+
+				Entities.WithAll<SelectableData, VertexHandleData>().ForEach((Entity entity, ref SelectableData selectable) =>
+				{
+					if (Handles.mode == HandleMode.Vertices)
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.defaultColor));
+					}
+					else
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.backgroundColor));
+					}
+				});
+
+				Entities.WithAll<SelectableData, EdgeHandleData>().ForEach((Entity entity, ref SelectableData selectable) =>
+				{
+					if (Handles.mode == HandleMode.Edges)
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.defaultColor));
+					}
+					else
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.backgroundColor));
+					}
+				});
+
+				Entities.WithAll<SelectableData, TriangleHandleData>().ForEach((Entity entity, ref SelectableData selectable) =>
+				{
+					if (Handles.mode == HandleMode.Triangles)
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.defaultColor));
+					}
+					else
+					{
+						EntityManager.SetComponentData(entity, new SelectableData(SelectableData.backgroundColor));
+					}
+				});
+
+				refreshHandleColors = false;
+			}
+
 		}
 
 
@@ -75,25 +133,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			List<Matrix4x4> matrices = new List<Matrix4x4>();
 			Entities.WithAll<VertexHandleData, SelectableData>().ForEach((Entity entity, ref VertexHandleData vertexHandle, ref SelectableData selectable) =>
 			{
-				if (Handles.mode == HandleMode.Vertices)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors.Add(defaultColor);
-							break;
-						case SelectState.Hovered:
-							colors.Add(hoveredColor);
-							break;
-						case SelectState.Selected:
-							colors.Add(selectedColor);
-							break;
-					}
-				}
-				else
-				{
-					colors.Add(backgroundColor);
-				}
+				colors.Add(selectable.color);
 
 				var matrix = Matrix4x4.TRS(
 					vertexHandle.globalPosition,
@@ -109,14 +149,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		[BurstCompile]
 		public struct RenderVerticesJob : IJobForEachWithEntity<VertexHandleData, SelectableData>
 		{
-
-			#region Colors
-			[ReadOnly] public Vector4 defaultColor;
-			[ReadOnly] public Vector4 hoveredColor;
-			[ReadOnly] public Vector4 selectedColor;
-			[ReadOnly] public Vector4 backgroundColor;
-			#endregion
-
 			[ReadOnly] public float handleSize;
 			[ReadOnly] public HandleMode handleMode;
 			[WriteOnly] public NativeArray<Matrix4x4> matrices;
@@ -124,25 +156,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			public void Execute(Entity entity, int index, [ReadOnly] ref VertexHandleData vertexHandle, [ReadOnly]  ref SelectableData selectable)
 			{
-				if (handleMode == HandleMode.Vertices)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors[index] = defaultColor;
-							break;
-						case SelectState.Hovered:
-							colors[index] = hoveredColor;
-							break;
-						case SelectState.Selected:
-							colors[index] = selectedColor;
-							break;
-					}
-				}
-				else
-				{
-					colors[index] = backgroundColor;
-				}
+				colors[index] = selectable.color;
 
 				matrices[index] = Matrix4x4.TRS(
 					vertexHandle.globalPosition,
@@ -160,10 +174,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			NativeArray<Matrix4x4> matrices = new NativeArray<Matrix4x4>(vertexCount, Allocator.TempJob);
 			RenderVerticesJob vertexJob = new RenderVerticesJob()
 			{
-				defaultColor = defaultColor,
-				hoveredColor = hoveredColor,
-				selectedColor = selectedColor,
-				backgroundColor = backgroundColor,
 				handleSize = VRModelConfig.singleton.vertexHandleSize * handleSizeMultiplier,
 				handleMode = Handles.mode,
 				matrices = matrices,
@@ -199,25 +209,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			List<Matrix4x4> matrices = new List<Matrix4x4>();
 			Entities.WithAll<EdgeHandleData, SelectableData, NonUniformScale, Rotation>().ForEach((Entity entity, ref EdgeHandleData edgeHandle, ref SelectableData selectable, ref NonUniformScale scale, ref Rotation rotation) =>
 			{
-				if (Handles.mode == HandleMode.Edges)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors.Add(defaultColor);
-							break;
-						case SelectState.Hovered:
-							colors.Add(hoveredColor);
-							break;
-						case SelectState.Selected:
-							colors.Add(selectedColor);
-							break;
-					}
-				}
-				else
-				{
-					colors.Add(backgroundColor);
-				}
+				colors.Add(selectable.color);
 
 				var matrix = Matrix4x4.TRS(
 					edgeHandle.center,
@@ -233,37 +225,14 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		[BurstCompile]
 		public struct RenderEdgesJob : IJobForEachWithEntity<EdgeHandleData, SelectableData, NonUniformScale, Rotation>
 		{
-			#region Colors
-			[ReadOnly] public Vector4 defaultColor;
-			[ReadOnly] public Vector4 hoveredColor;
-			[ReadOnly] public Vector4 selectedColor;
-			[ReadOnly] public Vector4 backgroundColor;
-			#endregion
+
 			[ReadOnly] public HandleMode handleMode;
 			[WriteOnly] public NativeArray<Matrix4x4> matrices;
 			[WriteOnly] public NativeArray<Vector4> colors;
 
 			public void Execute(Entity entity, int index, [ReadOnly] ref EdgeHandleData edgeHandle, [ReadOnly]  ref SelectableData selectable, [ReadOnly]  ref NonUniformScale scale, [ReadOnly]  ref Rotation rotation)
 			{
-				if (handleMode == HandleMode.Edges)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors[index] = defaultColor;
-							break;
-						case SelectState.Hovered:
-							colors[index] = hoveredColor;
-							break;
-						case SelectState.Selected:
-							colors[index] = selectedColor;
-							break;
-					}
-				}
-				else
-				{
-					colors[index] = backgroundColor;
-				}
+				colors[index] = selectable.color;
 
 				matrices[index] = Matrix4x4.TRS(
 					edgeHandle.center,
@@ -281,10 +250,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			NativeArray<Matrix4x4> matrices = new NativeArray<Matrix4x4>(edgeCount, Allocator.TempJob);
 			RenderEdgesJob edgeJob = new RenderEdgesJob()
 			{
-				defaultColor = defaultColor,
-				hoveredColor = hoveredColor,
-				selectedColor = selectedColor,
-				backgroundColor = backgroundColor,
 				handleMode = Handles.mode,
 				matrices = matrices,
 				colors = colors,
@@ -329,25 +294,8 @@ namespace KAR.VRModel.Core.Meshes.Handles
 				positionsB.Add((Vector3)triangleData.positionB);
 				positionsC.Add((Vector3)triangleData.positionC);
 
-				if (Handles.mode == HandleMode.Triangles)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors.Add(defaultColor);
-							break;
-						case SelectState.Hovered:
-							colors.Add(hoveredColor);
-							break;
-						case SelectState.Selected:
-							colors.Add(selectedColor);
-							break;
-					}
-				}
-				else
-				{
-					colors.Add(backgroundColor);
-				}
+				colors.Add(selectable.color);
+
 				Vector3 center = triangleData.center;
 				Matrix4x4 matrix = Matrix4x4.TRS(center, Quaternion.identity, Vector3.one);
 				matrices.Add(matrix);
@@ -369,14 +317,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		[BurstCompile]
 		public struct RenderTrianglesJob : IJobForEachWithEntity<TriangleHandleData, SelectableData>
 		{
-
-			#region Colors
-			[ReadOnly] public Vector4 defaultColor;
-			[ReadOnly] public Vector4 hoveredColor;
-			[ReadOnly] public Vector4 selectedColor;
-			[ReadOnly] public Vector4 backgroundColor;
-			#endregion
-
 			[ReadOnly] public HandleMode handleMode;
 			[WriteOnly] public NativeArray<Matrix4x4> matrices;
 			[WriteOnly] public NativeArray<Vector4> colors;
@@ -387,25 +327,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 			public void Execute(Entity entity, int index, [ReadOnly] ref TriangleHandleData triangleHandle, [ReadOnly]  ref SelectableData selectable)
 			{
-				if (handleMode == HandleMode.Triangles)
-				{
-					switch (selectable.state)
-					{
-						case SelectState.None:
-							colors[index] = defaultColor;
-							break;
-						case SelectState.Hovered:
-							colors[index] = hoveredColor;
-							break;
-						case SelectState.Selected:
-							colors[index] = selectedColor;
-							break;
-					}
-				}
-				else
-				{
-					colors[index] = backgroundColor;
-				}
+				colors[index] = selectable.color;
 
 				matrices[index] = Matrix4x4.TRS(
 					triangleHandle.center,
@@ -430,10 +352,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			NativeArray<Vector4> positions2 = new NativeArray<Vector4>(triangleCount, Allocator.TempJob);
 			RenderTrianglesJob triangleJob = new RenderTrianglesJob()
 			{
-				defaultColor = defaultColor,
-				hoveredColor = hoveredColor,
-				selectedColor = selectedColor,
-				backgroundColor = backgroundColor,
 				handleMode = Handles.mode,
 				matrices = matrices,
 				colors = colors,
@@ -515,6 +433,66 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 			public string name;
 			public Vector4[] values;
+		}
+		#endregion
+
+		#region Refresh Color Jobs
+		[BurstCompile]
+		public struct RefreshVertexHandleColorsJob : IJobForEach<SelectableData, VertexHandleData>
+		{
+			public HandleMode handleMode;
+			public Color defaultColor;
+			public Color backgroundColor;
+			public void Execute([WriteOnly] ref SelectableData selectable, [ReadOnly] ref VertexHandleData vertexHandle)
+			{
+				if (handleMode == HandleMode.Vertices)
+				{
+					selectable.color = defaultColor;
+				}
+				else
+				{
+					selectable.color = backgroundColor;
+				}
+			}
+		}
+
+		[BurstCompile]
+		public struct RefreshEdgeHandleColorsJob : IJobForEach<SelectableData, EdgeHandleData>
+		{
+			public HandleMode handleMode;
+			public Color defaultColor;
+			public Color backgroundColor;
+			public void Execute([WriteOnly] ref SelectableData selectable, [ReadOnly] ref EdgeHandleData edgeHandle)
+			{
+				if (handleMode == HandleMode.Edges)
+				{
+					selectable.color = defaultColor;
+				}
+				else
+				{
+					selectable.color = backgroundColor;
+				}
+			}
+		}
+
+
+		[BurstCompile]
+		public struct RefreshTriangleHandleColorsJob : IJobForEach<SelectableData, TriangleHandleData>
+		{
+			public HandleMode handleMode;
+			public Color defaultColor;
+			public Color backgroundColor;
+			public void Execute([WriteOnly] ref SelectableData selectable, [ReadOnly] ref TriangleHandleData triangleHandle)
+			{
+				if (handleMode == HandleMode.Triangles)
+				{
+					selectable.color = defaultColor;
+				}
+				else
+				{
+					selectable.color = backgroundColor;
+				}
+			}
 		}
 		#endregion
 	}

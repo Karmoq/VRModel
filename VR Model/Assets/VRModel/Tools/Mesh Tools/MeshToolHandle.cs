@@ -33,9 +33,13 @@ namespace KAR.VRModel.Tools.Meshes
 		public bool lockRotation = false;
 		public bool lockScale = false;
 
-		protected virtual void Start()
+		protected virtual void Awake()
 		{
 			if (handleShape == null) handleShape = GetComponent<ToolHandleShape>();
+		}
+
+		protected virtual void Start()
+		{
 		}
 
 		protected override void OnEnable()

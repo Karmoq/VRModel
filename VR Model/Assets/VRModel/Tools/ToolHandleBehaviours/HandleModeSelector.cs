@@ -27,11 +27,13 @@ namespace KAR.VRModel.Tools.Meshes
 		protected void OnNextHandleMode(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
 		{
 			CycleHandleMode(1);
+			HandleRenderSystem.RefreshHandleColors();
 		}
 
 		protected void OnPreviousHandleMode(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
 		{
 			CycleHandleMode(-1);
+			HandleRenderSystem.RefreshHandleColors();
 		}
 
 		protected static void CycleHandleMode(int delta)

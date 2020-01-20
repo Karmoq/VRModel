@@ -14,16 +14,29 @@ namespace KAR.VRModel.Tools.Meshes
 	public class DeleteToolHandle : MeshToolHandle
 	{
 		public DeleteTool deleteTool => tool as DeleteTool;
-
 		private AdditiveActionFactory actionFactory = new AdditiveActionFactory();
-
 		private HashSet<int> editedMeshIDs = new HashSet<int>();
+
+
+		protected override void OnEnable()
+		{
+			base.OnEnable();
+			handleShape.onEntitiesEnter += OnEntitiesEnter;
+			handleShape.onEntitiesExit += OnEntitiesExit;
+		}
+
+		protected override void OnDisable()
+		{
+			base.OnDisable();
+			handleShape.onEntitiesEnter -= OnEntitiesEnter;
+			handleShape.onEntitiesExit -= OnEntitiesExit;
+		}
+
 		protected override void BeginAction()
 		{
 			var selectedEntities = handleShape.GetCurrentEntities();
 			actionFactory.SetPreStates(GetMeshIDsFromEntities(selectedEntities));
 
-			handleShape.onEntitiesEnter += OnEntitiesEnter;
 
 			Delete(selectedEntities);
 		}
@@ -32,7 +45,6 @@ namespace KAR.VRModel.Tools.Meshes
 		{
 			actionFactory.SetPostStates(editedMeshIDs);
 
-			handleShape.onEntitiesEnter -= OnEntitiesEnter;
 
 			actionFactory.SendToHistory();
 			editedMeshIDs.Clear();
@@ -40,14 +52,39 @@ namespace KAR.VRModel.Tools.Meshes
 
 		private void OnEntitiesEnter(List<Entity> entities)
 		{
-			foreach (var meshID in GetMeshIDsFromEntities(entities))
+			if (active)
 			{
-				actionFactory.SetPreState(meshID);
-				editedMeshIDs.Add(meshID);
+				foreach (var meshID in GetMeshIDsFromEntities(entities))
+				{
+					actionFactory.SetPreState(meshID);
+					editedMeshIDs.Add(meshID);
+				}
+				Delete(entities);
 			}
-			Delete(entities);
+			else
+			{
+				foreach (var entity in entities)
+				{
+					if (manager.HasComponent<SelectableData>(entity))
+					{
+						manager.SetComponentData<SelectableData>(entity, new SelectableData(deleteTool.hoverColor));
+					}
+				}
+			}
 		}
 
+		private void OnEntitiesExit(List<Entity> entities)
+		{
+			foreach (var entity in entities)
+			{
+				if (manager.HasComponent<SelectableData>(entity))
+				{
+					manager.SetComponentData<SelectableData>(entity, new SelectableData(SelectableData.defaultColor));
+				}
+			}
+		}
+
+		#region Delete
 		private void Delete(List<Entity> entities)
 		{
 			foreach (var entity in entities)
@@ -113,5 +150,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 			MeshUpdateSystem.SetMeshesDirty(triangleHandle.meshID);
 		}
+		#endregion
+
 	}
 }

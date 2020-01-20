@@ -102,7 +102,7 @@ namespace KAR.VRModel.Tools
 			for (int i = 0; i < results.Count; i++)
 			{
 				FallOffPosition pos = results[i];
-				pos.falloffValueY = falloffCurve.Evaluate(pos.falloffValueX);
+				pos.valueY = falloffCurve.Evaluate(pos.valueX);
 				results[i] = pos;
 			}
 			#endregion
@@ -140,18 +140,18 @@ namespace KAR.VRModel.Tools
 
 				if (hitInfo.RigidBodyIndex != rigidbodyIndex)
 				{
-					position.falloffValueX = 0;
+					position.valueX = 0;
 				}
 				else
 				{
 					float hitDistance = Vector3.Distance(hitInfo.Position, handlePosition);
 					if (hitDistance > 0)
 					{
-						position.falloffValueX = 1 - (distance / hitDistance);
+						position.valueX = 1 - (distance / hitDistance);
 					}
 					else
 					{
-						position.falloffValueX = 1;
+						position.valueX = 1;
 					}
 				}
 				positions[index] = position;
@@ -162,15 +162,15 @@ namespace KAR.VRModel.Tools
 		{
 			public VertexID vertexID;
 			public float3 currentPosition;
-			public float falloffValueX;
-			public float falloffValueY;
+			public float valueX;
+			public float valueY;
 
 			public FallOffPosition(VertexID vertexID, float3 currentPosition, float fallOffValue = -1)
 			{
 				this.vertexID = vertexID;
 				this.currentPosition = currentPosition;
-				this.falloffValueX = fallOffValue;
-				this.falloffValueY = 1;
+				this.valueX = fallOffValue;
+				this.valueY = 1;
 			}
 		}
 

@@ -48,17 +48,14 @@ namespace KAR.VRModel
 
 		#region Modules
 		public List<ModuleConfig> moduleConfigs = new List<ModuleConfig>();
-
-
 		#endregion
 
 
 		#region Tools
 		#region Handles
 		public Color defaultHandleColor;
-		public Color hoveredHandleColor;
-		public Color selectedHandleColor;
 		public Color backgroundHandleColor;
+		public Gradient falloffGradient;
 
 		#region Vertices
 		public float vertexHandleSize = 0.05f;

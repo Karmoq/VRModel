@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using KAR.VRModel.Core;
 using KAR.VRModel.Core.Meshes;
 using KAR.VRModel.Core.Meshes.Handles;
@@ -65,44 +66,48 @@ namespace KAR.VRModel.HistorySystem
 
 		public override void SendToHistory()
 		{
-			if (!hasData)
+			if (hasData)
 			{
+				Dictionary<int, MeshTransformAction> actions = new Dictionary<int, MeshTransformAction>();
+				foreach (var position in prePositions)
+				{
+					int meshID = position.address.meshID;
+
+					if (!actions.ContainsKey(meshID))
+					{
+						actions.Add(meshID, MeshTransformAction.CreateInstance<MeshTransformAction>());
+					}
+					actions[meshID].prePositions.Add(position);
+				}
+
+				foreach (var position in postPositions)
+				{
+					int meshID = position.address.meshID;
+
+					if (!actions.ContainsKey(meshID))
+					{
+						Debug.LogWarning($"Found a postState that does not have any preStates! MeshID: {meshID}");
+						actions.Add(meshID, MeshTransformAction.CreateInstance<MeshTransformAction>());
+					}
+					actions[meshID].postPositions.Add(position);
+				}
+
+				List<Model> models = WorkspaceController.GetAllModels();
+				foreach (var entry in actions)
+				{
+					var model = WorkspaceController.GetModel(entry.Key);
+					if (model != null)
+					{
+						entry.Value.name = $"MeshTransform Action {model.history.mainStream.currentIndex + 1}";
+						model.history.mainStream.AddAction(entry.Value);
+					}
+				}
 				hasData = false;
-				return;
+
+				History.AddToGlobalHistory(actions.Values.ToArray());
 			}
-
-			Dictionary<int, MeshTransformAction> actions = new Dictionary<int, MeshTransformAction>();
-			foreach (var position in prePositions)
-			{
-				int meshID = position.address.meshID;
-
-				if (!actions.ContainsKey(meshID))
-				{
-					actions.Add(meshID, MeshTransformAction.CreateInstance<MeshTransformAction>());
-				}
-				actions[meshID].prePositions.Add(position);
-			}
-
-			foreach (var position in postPositions)
-			{
-				int meshID = position.address.meshID;
-
-				if (!actions.ContainsKey(meshID))
-				{
-					actions.Add(meshID, MeshTransformAction.CreateInstance<MeshTransformAction>());
-				}
-				actions[meshID].postPositions.Add(position);
-			}
-
-			List<Model> models = WorkspaceController.GetAllModels();
-			foreach (var entry in actions)
-			{
-				var model = WorkspaceController.GetModel(entry.Key);
-				if (model != null)
-				{
-					model.history.mainStream.AddAction(entry.Value);
-				}
-			}
+			prePositions.Clear();
+			postPositions.Clear();
 			hasData = false;
 		}
 	}

@@ -9,26 +9,22 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[System.Serializable]
 	public struct SelectableData : IComponentData
 	{
-		public SelectState state;
+		public static Color defaultColor => VRModelConfig.singleton.defaultHandleColor;
+		public static Color backgroundColor => VRModelConfig.singleton.backgroundHandleColor;
+		public Color color;
 
-		public SelectableData(SelectState state) : this()
+		public SelectableData(Color color)
 		{
-			this.state = state;
+			this.color = color;
 		}
 	}
 
 	public class Selectable : MonoBehaviour, IConvertGameObjectToEntity
 	{
+		public Color color => SelectableData.defaultColor;
 		public void Convert(Entity entity, EntityManager dstManager, GameObjectConversionSystem conversionSystem)
 		{
-			dstManager.AddComponentData(entity, new SelectableData());
+			dstManager.AddComponentData(entity, new SelectableData(color));
 		}
-	}
-
-	public enum SelectState
-	{
-		None,
-		Selected,
-		Hovered,
 	}
 }

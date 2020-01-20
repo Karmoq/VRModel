@@ -23,10 +23,24 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected List<Entity> selectedEntities = new List<Entity>();
 
-		protected override void Start()
+		protected override void Awake()
 		{
-			base.Start();
+			base.Awake();
 			if (handleFalloff == null) handleFalloff = GetComponent<ToolHandleFalloff>();
+		}
+
+		protected override void OnEnable()
+		{
+			base.OnEnable();
+			handleShape.onEntitiesEnter += OnEntitiesEnter;
+			handleShape.onEntitiesExit += OnEntitiesExit;
+		}
+
+		protected override void OnDisable()
+		{
+			base.OnDisable();
+			handleShape.onEntitiesEnter -= OnEntitiesEnter;
+			handleShape.onEntitiesExit -= OnEntitiesExit;
 		}
 
 		protected override void BeginAction()
@@ -36,9 +50,6 @@ namespace KAR.VRModel.Tools.Meshes
 			falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
 
 			actionFactory.AddPrePosition(GetPositions(selectedEntities));
-
-			handleShape.onEntitiesEnter += OnEntitiesEnter;
-			handleShape.onEntitiesExit += OnEntitiesExit;
 		}
 
 		protected override void EndAction()
@@ -46,20 +57,28 @@ namespace KAR.VRModel.Tools.Meshes
 			actionFactory.AddPostPosition(GetPositions(selectedEntities));
 			actionFactory.SendToHistory(); // Automagically searches for the models and adds new actions to their histories
 
-			handleShape.onEntitiesEnter -= OnEntitiesEnter;
-			handleShape.onEntitiesExit -= OnEntitiesExit;
 
 			selectedEntities.Clear();
 		}
 
 		protected void OnEntitiesEnter(List<Entity> entities)
 		{
-			actionFactory.AddPrePosition(GetPositions(entities));
+			if (active)
+			{
+				actionFactory.AddPrePosition(GetPositions(entities));
+			}
 		}
 
 		protected void OnEntitiesExit(List<Entity> entities)
 		{
-			actionFactory.AddPostPosition(GetPositions(entities));
+			if (active)
+			{
+				actionFactory.AddPostPosition(GetPositions(entities));
+			}
+			foreach (var entity in entities)
+			{
+				manager.SetComponentData(entity, new SelectableData(SelectableData.defaultColor));
+			}
 		}
 
 		protected List<VertexAddressPosition> GetPositions(List<Entity> selectedEntities)
@@ -87,7 +106,8 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 			else
 			{
-				selectedEntities = handleShape.GetCurrentEntities();
+				falloffPositions = handleFalloff.CalculateFalloffPositions(handleShape.GetCurrentEntities());
+				UpdateSelectableColors();
 			}
 		}
 
@@ -102,6 +122,7 @@ namespace KAR.VRModel.Tools.Meshes
 			if (handleFalloff.updateFallOffWhileMoving)
 			{
 				falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
+				UpdateSelectableColors();
 			}
 
 			List<VertexIDPosition> positions = new List<VertexIDPosition>();
@@ -109,7 +130,7 @@ namespace KAR.VRModel.Tools.Meshes
 			{
 				var falloffPos = falloffPositions[i];
 
-				falloffPos.currentPosition = TransformPoint(falloffPos.currentPosition, falloffPos.falloffValueY);
+				falloffPos.currentPosition = TransformPoint(falloffPos.currentPosition, falloffPos.valueY);
 
 				positions.Add(new VertexIDPosition(falloffPos.vertexID, falloffPos.currentPosition));
 				MeshUpdateSystem.SetMeshesDirty(falloffPos.vertexID.meshID);
@@ -164,6 +185,79 @@ namespace KAR.VRModel.Tools.Meshes
 			return point;
 		}
 		#endregion
+
+
+		protected void UpdateSelectableColors()
+		{
+			Gradient gradient = VRModelConfig.singleton.falloffGradient;
+			foreach (var entity in handleShape.GetCurrentEntities())
+			{
+				if (Handles.mode == HandleMode.Vertices)
+				{
+					var vertexHandle = manager.GetComponentData<VertexHandleData>(entity);
+
+					foreach (var falloffPosition in falloffPositions)
+					{
+						if (falloffPosition.vertexID == vertexHandle.vertexID)
+						{
+							Color color = gradient.Evaluate(falloffPosition.valueY);
+							manager.SetComponentData(entity, new SelectableData(color));
+						}
+					}
+				}
+				else if (Handles.mode == HandleMode.Edges)
+				{
+					var edgeHandle = manager.GetComponentData<EdgeHandleData>(entity);
+
+					float falloffA = -1;
+					float falloffB = -1;
+					foreach (var falloffPosition in falloffPositions)
+					{
+						if (falloffA == -1 && falloffPosition.vertexID == edgeHandle.vertexIDA)
+						{
+							falloffA = falloffPosition.valueY;
+						}
+						else if (falloffB == -1 && falloffPosition.vertexID == edgeHandle.vertexIDB)
+						{
+							falloffB = falloffPosition.valueY;
+						}
+						if (falloffA != -1 && falloffB != -1) break;
+					}
+
+					float falloffCombined = (falloffA + falloffB) * 0.5f;
+					Color color = gradient.Evaluate(falloffCombined);
+					manager.SetComponentData(entity, new SelectableData(color));
+				}
+				else if (Handles.mode == HandleMode.Triangles)
+				{
+					var triangleHandle = manager.GetComponentData<TriangleHandleData>(entity);
+
+					float falloffA = -1;
+					float falloffB = -1;
+					float falloffC = -1;
+					foreach (var falloffPosition in falloffPositions)
+					{
+						if (falloffA == -1 && falloffPosition.vertexID == triangleHandle.vertexIDA)
+						{
+							falloffA = falloffPosition.valueY;
+						}
+						else if (falloffB == -1 && falloffPosition.vertexID == triangleHandle.vertexIDB)
+						{
+							falloffB = falloffPosition.valueY;
+						}
+						else if (falloffC == -1 && falloffPosition.vertexID == triangleHandle.vertexIDC)
+						{
+							falloffC = falloffPosition.valueY;
+						}
+						if (falloffA != -1 && falloffB != -1 && falloffC != -1) break;
+					}
+
+					float falloffCombined = (falloffA + falloffB + falloffC) / 3;
+					Color color = gradient.Evaluate(falloffCombined);
+					manager.SetComponentData(entity, new SelectableData(color));
+				}
+			}
+		}
 
 		#endregion
 		public PerHandleFalloffCurveSetting GetFalloffSetting()

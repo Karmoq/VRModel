@@ -75,9 +75,8 @@ namespace KAR.VRModel
 				using (new EditorGUI.IndentLevelScope())
 				{
 					config.defaultHandleColor = EditorGUILayout.ColorField("Default Handle Color", config.defaultHandleColor);
-					config.hoveredHandleColor = EditorGUILayout.ColorField("Hovered Handle Color", config.hoveredHandleColor);
-					config.selectedHandleColor = EditorGUILayout.ColorField("Selected Handle Color", config.selectedHandleColor);
 					config.backgroundHandleColor = EditorGUILayout.ColorField("Background Handle Color", config.backgroundHandleColor);
+					config.falloffGradient = EditorGUILayout.GradientField("Handle Falloff Colors", config.falloffGradient);
 				}
 			}
 		}

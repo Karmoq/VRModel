@@ -6,6 +6,6 @@ namespace KAR.VRModel.Tools.Meshes
 {
 	public class DeleteTool : MeshTool
 	{
-
+		public Color hoverColor = Color.red;
 	}
 }
