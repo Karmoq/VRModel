@@ -55,33 +55,37 @@ namespace KAR.VRModel.Core.Meshes
 							(Vector4)address.tangent));
 					}
 				}
-				List<VertexPosition> sortedPositions = positions.OrderBy(x => x.index).ToList();
+				List<VertexPosition> sortedPositions = positions.OrderBy(x => x.index).ToList(); // Sort the positions by their meshIndex
 
-				// Update the triangle indices here
-				var triangleHandles = TriangleHandleManager.GetAllTriangleHandles(meshID);
-				for (int i = 0; i < triangleHandles.Count; i++)
+				var triangleHandles = TriangleHandleManager.GetAllTriangleHandles(meshID); // Gather all triangles in the scene for the specified meshID
+
+				if (sortedPositions.Last().index >= positions.Count) // If the highest index is larger than the amount of positions, we need to compress and reassign the indices
 				{
-					TriangleHandleData handle = triangleHandles[i];
-					handle.vertexIndexA = sortedPositions.FindIndex(x => x.index == handle.vertexIndexA);
-					handle.vertexIndexB = sortedPositions.FindIndex(x => x.index == handle.vertexIndexB);
-					handle.vertexIndexC = sortedPositions.FindIndex(x => x.index == handle.vertexIndexC);
-
-					EntityManager.SetComponentData(handle.entity, handle); // Update the trianglehandle entity with the new index
-					triangleHandles[i] = handle; // Update the local handle list used for setting the mesh
-				}
-
-				// Compress the vertexhandles
-				foreach (var handle in vertexHandles)
-				{
-					var entity = handle.vertexHandleData.entity;
-					var buffer = EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
-
-					for (int i = 0; i < buffer.Length; i++)
+					// Update the triangle indices here
+					for (int i = 0; i < triangleHandles.Count; i++)
 					{
-						var element = buffer[i];
-						int newIndex = sortedPositions.FindIndex(x => x.index == element.address.vertexIndex);
-						element.address.vertexIndex = newIndex;
-						buffer[i] = element;
+						TriangleHandleData handle = triangleHandles[i];
+						handle.vertexIndexA = sortedPositions.FindIndex(x => x.index == handle.vertexIndexA);
+						handle.vertexIndexB = sortedPositions.FindIndex(x => x.index == handle.vertexIndexB);
+						handle.vertexIndexC = sortedPositions.FindIndex(x => x.index == handle.vertexIndexC);
+
+						EntityManager.SetComponentData(handle.entity, handle); // Update the trianglehandle entity with the new index
+						triangleHandles[i] = handle; // Update the local handle list used for setting the mesh
+					}
+
+					// Compress the vertexhandles
+					foreach (var handle in vertexHandles)
+					{
+						var entity = handle.vertexHandleData.entity;
+						var buffer = EntityManager.GetBuffer<VertexAddressBufferElement>(entity);
+
+						for (int i = 0; i < buffer.Length; i++)
+						{
+							var element = buffer[i];
+							int newIndex = sortedPositions.FindIndex(x => x.index == element.address.vertexIndex);
+							element.address.vertexIndex = newIndex;
+							buffer[i] = element;
+						}
 					}
 				}
 

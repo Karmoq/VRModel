@@ -13,7 +13,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	[AlwaysUpdateSystem]
 	public class TriangleHandleUpdateSystem : JobComponentSystem
 	{
-		private static bool refreshAll = false;
+		private static bool refreshAll = true;
 
 		public static void RefreshAll()
 		{
@@ -83,14 +83,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 					translation.Value = center;
 					triangleData.center = center;
 					#endregion
-
-					#region Rotation
-					Vector3 lookDirection = Vector3.Cross(posB - posA, posC - posA);
-					if (!lookDirection.Equals(Vector3.zero))
-					{
-						rotation.Value = Quaternion.LookRotation(lookDirection, Vector3.up);
-					}
-					#endregion
 				}
 			}
 		}
@@ -109,9 +101,9 @@ namespace KAR.VRModel.Core.Meshes.Handles
 
 					NativeArray<float3> points = new NativeArray<float3>(3, Allocator.Temp);
 
-					points[0] = ltWMatrix.MultiplyPoint(triangleData.positionA);
-					points[1] = ltWMatrix.MultiplyPoint(triangleData.positionB);
-					points[2] = ltWMatrix.MultiplyPoint(triangleData.positionC);
+					points[0] = triangleData.positionA - localToWorld.Position;
+					points[1] = triangleData.positionB - localToWorld.Position;
+					points[2] = triangleData.positionC - localToWorld.Position;
 
 					collider = Unity.Physics.PolygonCollider.CreateTriangle(points[0], points[1], points[2], filter);
 					colliderData.Value = collider;

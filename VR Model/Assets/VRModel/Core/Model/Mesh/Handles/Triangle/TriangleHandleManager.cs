@@ -87,6 +87,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			}
 
 			MeshUpdateSystem.SetMeshesDirty(meshController.meshID);
+			yield return null;
 			TriangleHandleUpdateSystem.RefreshAll();
 		}
 		#endregion

@@ -155,14 +155,24 @@ namespace KAR.VRModel.Core
 
 		private void ShowSceneMode()
 		{
-			GameObject instancedObject = Selection.activeGameObject;
-			if (instancedObject != null)
+			GameObject selectedObject = Selection.activeGameObject;
+			if (selectedObject != null)
 			{
 				if (EditorApplication.isPlaying)
 				{
 					if (GUILayout.Button("Set Selected GameObject Dirty for caching"))
 					{
-						SceneChangeUtility.SetDirty(instancedObject);
+						SceneChangeUtility.SetDirty(selectedObject);
+					}
+
+					var renderer = selectedObject.GetComponent<MeshRenderer>();
+					var filter = selectedObject.GetComponent<MeshFilter>();
+					if (renderer != null && filter != null)
+					{
+						if (GUILayout.Button("Load Renderer"))
+						{
+							SceneModeController.singleton.LoadModel(renderer);
+						}
 					}
 				}
 			}

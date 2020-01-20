@@ -144,7 +144,12 @@ namespace KAR.VRModel.Core
 				List<VertexAddress> addresses = new List<VertexAddress>();
 				foreach (var index in group.Value)
 				{
-					addresses.Add(new VertexAddress(meshID, index, uvs[index], uvs2[index], normals[index], tangents[index]));
+					Vector2 uv = uvs.Length > index ? uvs[index] : Vector2.zero;
+					Vector2 uv2 = uvs2.Length > index ? uvs2[index] : Vector2.zero;
+					Vector3 normal = normals.Length > index ? normals[index] : Vector3.zero;
+					Vector4 tangent = tangents.Length > index ? tangents[index] : Vector4.zero;
+
+					addresses.Add(new VertexAddress(meshID, index, uv, uv2, normal, tangent));
 				}
 				var vertexWithAddresses = new VertexHandleWithAddresses(
 					vertexHandleData,
