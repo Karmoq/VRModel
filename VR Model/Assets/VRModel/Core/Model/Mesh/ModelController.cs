@@ -9,8 +9,9 @@ namespace KAR.VRModel.Core
 {
 	public class ModelController : MonoBehaviour
 	{
-		public Model modelMesh { get; private set; }
+		public Model model { get; private set; }
 		private MeshController meshController;
+		public MeshController GetMeshController() => meshController;
 		public GameObject instanceObject;
 
 		public static ModelController Create(Model modelMesh, GameObject instance)
@@ -18,7 +19,7 @@ namespace KAR.VRModel.Core
 			ModelController result = new GameObject().AddComponent<ModelController>();
 			result.name = modelMesh.name;
 
-			result.modelMesh = modelMesh;
+			result.model = modelMesh;
 			result.instanceObject = instance;
 
 			result.meshController = MeshController.Create(result);
@@ -58,9 +59,9 @@ namespace KAR.VRModel.Core
 
 		private void SaveVertices()
 		{
-			modelMesh.vertices.Clear();
+			model.vertices.Clear();
 
-			var vertices = VertexHandleManager.GetAllVertexHandlesWithAddresses(modelMesh.meshID); // Get all vertexhandles with their addresses
+			var vertices = VertexHandleManager.GetAllVertexHandlesWithAddresses(model.meshID); // Get all vertexhandles with their addresses
 
 			for (int i = 0; i < vertices.Count; i++)
 			{
@@ -70,19 +71,19 @@ namespace KAR.VRModel.Core
 				vertices[i] = vertex;
 			}
 
-			modelMesh.vertices.AddRange(vertices);
+			model.vertices.AddRange(vertices);
 		}
 
 		private void SaveEdges()
 		{
-			modelMesh.edges.Clear();
-			modelMesh.edges.AddRange(EdgeHandleManager.GetAllEdgeHandles(modelMesh.meshID));
+			model.edges.Clear();
+			model.edges.AddRange(EdgeHandleManager.GetAllEdgeHandles(model.meshID));
 		}
 
 		private void SaveTriangles()
 		{
-			modelMesh.triangles.Clear();
-			modelMesh.triangles.AddRange(TriangleHandleManager.GetAllTriangleHandles(modelMesh.meshID));
+			model.triangles.Clear();
+			model.triangles.AddRange(TriangleHandleManager.GetAllTriangleHandles(model.meshID));
 		}
 		#endregion
 	}

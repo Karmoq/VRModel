@@ -109,7 +109,6 @@ namespace KAR.VRModel.Core
 			CheckSelection(Selection.activeObject);
 		}
 
-
 		#region Selection
 		public void CheckSelection(UnityEngine.Object selection)
 		{
@@ -173,6 +172,11 @@ namespace KAR.VRModel.Core
 						{
 							SceneModeController.singleton.LoadModel(renderer);
 						}
+					}
+
+					if (GUILayout.Button("Refresh Triangles"))
+					{
+						TriangleHandleUpdateSystem.RefreshAll();
 					}
 				}
 			}

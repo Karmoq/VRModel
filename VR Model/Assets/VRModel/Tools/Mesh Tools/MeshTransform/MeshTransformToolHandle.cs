@@ -21,7 +21,7 @@ namespace KAR.VRModel.Tools.Meshes
 
 		protected List<FallOffPosition> falloffPositions = new List<FallOffPosition>();
 
-		protected List<Entity> selectedEntities = new List<Entity>();
+		[SerializeField] protected List<Entity> selectedEntities = new List<Entity>();
 
 		protected override void Awake()
 		{
@@ -61,7 +61,7 @@ namespace KAR.VRModel.Tools.Meshes
 			selectedEntities.Clear();
 		}
 
-		protected void OnEntitiesEnter(List<Entity> entities)
+		protected virtual void OnEntitiesEnter(List<Entity> entities)
 		{
 			if (active)
 			{
@@ -69,7 +69,7 @@ namespace KAR.VRModel.Tools.Meshes
 			}
 		}
 
-		protected void OnEntitiesExit(List<Entity> entities)
+		protected virtual void OnEntitiesExit(List<Entity> entities)
 		{
 			if (active)
 			{

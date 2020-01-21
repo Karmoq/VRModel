@@ -59,7 +59,7 @@ namespace KAR.VRModel.Tools
 
 		public MeshToolHandle meshToolHandle => toolHandle as MeshToolHandle;
 		public EntityManager entityManager => World.DefaultGameObjectInjectionWorld?.EntityManager;
-		public HandleShape handleShape => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape;
+		public HandleShape type => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).handleShape;
 		public Mesh colliderMesh => meshToolHandle.tool.colliderSetting.GetSetting(inputSource).colliderMesh;
 		public Color colliderColor => meshToolHandle.tool.color;
 
@@ -67,7 +67,9 @@ namespace KAR.VRModel.Tools
 		private float distQueryMaxRange = 1f; // The maxRange for distanceQueries
 		public float GetMaxRange() => distQueryMaxRange;
 
-		protected List<Entity> currentEntities = new List<Entity>(); // The current Entities in the collider (depends on Handles.Mode)
+		[SerializeField] protected List<Entity> currentEntities = new List<Entity>(); // The current Entities in the collider (depends on Handles.Mode)
+
+
 
 		#region Enums
 		public enum HandleShape
@@ -145,7 +147,7 @@ namespace KAR.VRModel.Tools
 			});
 
 			RenderMesh renderMesh = entityManager.GetSharedComponentData<RenderMesh>(physicsEntity);
-			renderMesh.mesh = GetMeshFromHandleShape(handleShape);
+			renderMesh.mesh = GetMeshFromHandleShape(type);
 			entityManager.SetSharedComponentData<RenderMesh>(physicsEntity, renderMesh);
 
 			UpdateEntitiesInCollider();
@@ -272,11 +274,11 @@ namespace KAR.VRModel.Tools
 				GroupIndex = 0
 			};
 
-			if (handleShape == HandleShape.Custom || handleShape == HandleShape.IcoSphere)
+			if (type == HandleShape.Custom || type == HandleShape.IcoSphere)
 			{
 				Vector3[] vertices;
 				int[] triangles;
-				if (handleShape == HandleShape.IcoSphere)
+				if (type == HandleShape.IcoSphere)
 				{
 					vertices = Primitives.IcoSphere.vertices;
 					triangles = Primitives.IcoSphere.triangles;
@@ -329,7 +331,7 @@ namespace KAR.VRModel.Tools
 				float3 extents = result.Value.CalculateAabb().Extents;
 				distQueryMaxRange = Mathf.Max(extents.x, extents.y, extents.z);
 			}
-			else if (handleShape == HandleShape.Sphere)
+			else if (type == HandleShape.Sphere)
 			{
 				SphereGeometry sphereGeometry = new SphereGeometry()
 				{
@@ -339,7 +341,7 @@ namespace KAR.VRModel.Tools
 				result = Unity.Physics.SphereCollider.Create(sphereGeometry, filter);
 				distQueryMaxRange = sphereGeometry.Radius * 1.05f;
 			}
-			else if (handleShape == HandleShape.Quad)
+			else if (type == HandleShape.Quad)
 			{
 				float3 vertex0 = new float3(-0.5f * transform.lossyScale.x, 0.5f * transform.lossyScale.y, 0);
 				float3 vertex1 = new float3(0.5f * transform.lossyScale.x, 0.5f * transform.lossyScale.y, 0);
@@ -348,7 +350,7 @@ namespace KAR.VRModel.Tools
 				result = PolygonCollider.CreateQuad(vertex0, vertex1, vertex2, vertex3, filter);
 				distQueryMaxRange = Mathf.Max(transform.lossyScale.x, transform.lossyScale.y) * 0.7f;
 			}
-			else if (handleShape == HandleShape.Cube)
+			else if (type == HandleShape.Cube)
 			{
 				BoxGeometry geometry = new BoxGeometry()
 				{
@@ -380,6 +382,25 @@ namespace KAR.VRModel.Tools
 			}
 		}
 		#endregion
+
+
+		public static Primitives.Primitive GetPrimitive(HandleShape handleShape)
+		{
+			switch (handleShape)
+			{
+				case HandleShape.Cube:
+					return Primitives.singleton.cube;
+				case HandleShape.Sphere:
+					return Primitives.singleton.icosphere2;
+				case HandleShape.IcoSphere:
+					return Primitives.singleton.icosphere;
+				case HandleShape.Quad:
+					return Primitives.singleton.quad;
+				case HandleShape.Custom:
+					return null;
+			}
+			return null;
+		}
 
 		public void OnTriggerEnter(UnityEngine.Collider other)
 		{

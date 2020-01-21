@@ -46,17 +46,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		{
 		}
 
-		public override void Enable()
-		{
-			if (!loaded)
-			{
-				StartCoroutine(Load());
-			}
-		}
-
-		public override void Disable()
-		{
-		}
 
 		#region Vertex ID Counter
 		// Used to create unique vertexIDs
@@ -132,7 +121,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Create
 		public static VertexHandleData Create(Vector3 globalPosition, int meshID, params int[] vertexIndices)
 		{
-
 			Entity newEntity = manager.Instantiate(vertexHandlePrefabEntity);
 			MeshController meshController = MeshController.GetMeshControllerFromMeshID(meshID);
 

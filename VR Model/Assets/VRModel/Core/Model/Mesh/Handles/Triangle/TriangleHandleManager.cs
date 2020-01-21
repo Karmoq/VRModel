@@ -40,17 +40,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
-		public override void Enable()
-		{
-			if (!loaded)
-			{
-				StartCoroutine(Load(transform));
-			}
-		}
-
-		public override void Disable()
-		{
-		}
 
 		#region Load
 		public IEnumerator Load(Transform transform)
@@ -96,7 +85,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		#region Create
 		public static TriangleHandleData Create(VertexHandleData vertexDataA, VertexHandleData vertexDataB, VertexHandleData vertexDataC)
 		{
-
 			Entity newEntity = manager.Instantiate(triangleHandlePrefabEntity);
 
 			if (vertexDataA.meshID != vertexDataB.meshID || vertexDataA.meshID != vertexDataC.meshID || vertexDataB.meshID != vertexDataC.meshID)

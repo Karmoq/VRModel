@@ -40,17 +40,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 		}
 		#endregion
 
-		public override void Enable()
-		{
-			if (!loaded)
-			{
-				StartCoroutine(Load(transform));
-			}
-		}
-
-		public override void Disable()
-		{
-		}
 
 		#region Load
 		/// <summary> Loads all edgeHandles with new entities. Returns the updated edgehandledatas with their new entities </summary>
@@ -165,7 +154,6 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			manager.SetName(newEntity, "New Edge Handle [" + edgeHandleData.vertexIDA + ", " + edgeHandleData.vertexIDB + "]");
 			return edgeHandleData;
 		}
-
 
 		/// <summary> Creates a new entity with a copy of the original component </summary>
 		public static EdgeHandleData CreateCopy(EdgeHandleData original)

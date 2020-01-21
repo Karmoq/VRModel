@@ -95,6 +95,13 @@ namespace KAR.VRModel.Core.Meshes
 				List<int> triangles = new List<int>();
 				foreach (var handle in triangleHandles)
 				{
+					if (handle.vertexIndexA >= vertices.Length
+					|| handle.vertexIndexB >= vertices.Length
+					|| handle.vertexIndexC >= vertices.Length)
+					{
+						Debug.LogError("Vertex Index too large");
+					};
+
 					triangles.Add(handle.vertexIndexA);
 					triangles.Add(handle.vertexIndexB);
 					triangles.Add(handle.vertexIndexC);

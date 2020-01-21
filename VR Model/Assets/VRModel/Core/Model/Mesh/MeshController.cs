@@ -14,7 +14,7 @@ namespace KAR.VRModel.Core.Meshes
 	{
 		public ModelController modelController;
 		private GameObject instanceObject => modelController?.instanceObject;
-		public Mesh mesh => modelController.modelMesh.mesh; // The mesh that we can edit
+		public Mesh mesh => modelController.model.mesh; // The mesh that we can edit
 		private MeshRenderer meshRenderer; // The Mesh Renderer of this submodel
 		private MeshFilter meshFilter; // The Mesh filter of this submodel
 
@@ -23,17 +23,17 @@ namespace KAR.VRModel.Core.Meshes
 
 		#region HandleManagers
 		public VertexHandleManager vertexHandleManager; // Controlls all vertex handles on the mesh of the submodel
-		public List<VertexHandleWithAddresses> vertices => modelController.modelMesh.vertices;
+		public List<VertexHandleWithAddresses> vertices => modelController.model.vertices;
 		public EdgeHandleManager edgeHandleManager; // Controls all edge handles on the mesh of the submodel
-		public List<EdgeHandleData> edges => modelController.modelMesh.edges;
+		public List<EdgeHandleData> edges => modelController.model.edges;
 		public TriangleHandleManager triangleHandleManager; // Controls all triangle handles on the mesh of the submodel
-		public List<TriangleHandleData> triangles => modelController.modelMesh.triangles;
+		public List<TriangleHandleData> triangles => modelController.model.triangles;
 		#endregion
 
 
-		public int GetNewVertexID() => modelController.modelMesh.GetNewVertexID();
-		public int GetNewEdgeID() => modelController.modelMesh.GetNewEdgeID();
-		public int GetNewTriangleID() => modelController.modelMesh.GetNewTriangleID();
+		public int GetNewVertexID() => modelController.model.GetNewVertexID();
+		public int GetNewEdgeID() => modelController.model.GetNewEdgeID();
+		public int GetNewTriangleID() => modelController.model.GetNewTriangleID();
 
 
 		#region Unity Functions
@@ -44,7 +44,7 @@ namespace KAR.VRModel.Core.Meshes
 		#endregion
 
 		#region Public Methods
-		public int meshID => modelController.modelMesh.meshID;
+		public int meshID => modelController.model.meshID;
 		public Mesh GetMesh()
 		{
 			return mesh;
@@ -135,6 +135,7 @@ namespace KAR.VRModel.Core.Meshes
 			yield return StartCoroutine(LoadEdgeHandles());
 			yield return null;
 			yield return StartCoroutine(LoadTriangleHandles());
+			MeshUpdateSystem.SetMeshesDirty(meshID);
 			HandleRenderSystem.RefreshHandleColors();
 		}
 		#endregion
@@ -150,7 +151,7 @@ namespace KAR.VRModel.Core.Meshes
 				vertexHandleManager = HandleManager.CreateManager<VertexHandleManager>(this);
 			}
 			yield return null; // wait for one frame
-			vertexHandleManager.Enable();
+			yield return vertexHandleManager.Load();
 		}
 		#endregion
 
@@ -162,7 +163,7 @@ namespace KAR.VRModel.Core.Meshes
 				edgeHandleManager = HandleManager.CreateManager<EdgeHandleManager>(this);
 			}
 			yield return null;
-			edgeHandleManager.Enable();
+			yield return edgeHandleManager.Load(transform);
 		}
 		#endregion
 
@@ -174,7 +175,7 @@ namespace KAR.VRModel.Core.Meshes
 				triangleHandleManager = HandleManager.CreateManager<TriangleHandleManager>(this);
 			}
 			yield return null;
-			triangleHandleManager.Enable();
+			yield return triangleHandleManager.Load(transform);
 		}
 
 		#endregion

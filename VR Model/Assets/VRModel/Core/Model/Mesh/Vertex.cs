@@ -21,10 +21,10 @@ namespace KAR.VRModel.Core.Meshes
 			this.meshID = meshID;
 			this.vertexIndex = vertexIndex;
 
-			this.uv = default(float2);
-			this.uv2 = default(float2);
-			this.normal = default(float3);
-			this.tangent = default(float4);
+			this.uv = float2.zero;
+			this.uv2 = float2.zero;
+			this.normal = new float3(0, 0, 1);
+			this.tangent = new float4();
 		}
 
 		public VertexAddress(int meshID, int vertexIndex, float2 uv, float2 uv2, float3 normal, float4 tangent)

@@ -35,6 +35,8 @@ namespace KAR.VRModel.Tools
 
 		}
 
+		protected virtual void Awake() { }
+
 		protected virtual void Update() { }
 
 		protected virtual void LateUpdate()

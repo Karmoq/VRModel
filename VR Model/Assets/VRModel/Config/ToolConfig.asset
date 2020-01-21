@@ -60,6 +60,7 @@ MonoBehaviour:
       scale: {x: 0.3, y: 0.3, z: 0.3}
       handleShape: 0
       colliderMesh: {fileID: 0}
+  hoverColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &-3914784703322065948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,7 +118,7 @@ MonoBehaviour:
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.11939972, y: 0.11939972, z: 0.11939972}
+      scale: {x: 0.18088119, y: 0.18088119, z: 0.18088119}
       handleShape: 3
       colliderMesh: {fileID: 0}
   falloff:
@@ -152,9 +153,9 @@ MonoBehaviour:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 1
-          inSlope: 0
-          outSlope: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
           tangentMode: 34
           weightedMode: 0
           inWeight: 0
@@ -162,8 +163,8 @@ MonoBehaviour:
         - serializedVersion: 3
           time: 1
           value: 1
-          inSlope: 0
-          outSlope: 0
+          inSlope: 1
+          outSlope: 1
           tangentMode: 34
           weightedMode: 0
           inWeight: 0
@@ -184,7 +185,7 @@ MonoBehaviour:
   m_Name: ExtrudeTool
   m_EditorClassIdentifier: 
   color:
-    value: {r: 1, g: 0.2509804, b: 0, a: 1}
+    value: {r: 1, g: 1, b: 0, a: 1}
   activateAction:
     actionPath: /actions/VRTools/in/Activate
     needsReinit: 0
@@ -207,21 +208,57 @@ MonoBehaviour:
       handleShape: 0
       colliderMesh: {fileID: 0}
     rightSetting:
-      scale: {x: 0.16253245, y: 0.16253245, z: 0.16253245}
+      scale: {x: 0.05489506, y: 0.05489506, z: 0.05489506}
       handleShape: 0
       colliderMesh: {fileID: 0}
   falloff:
     leftSetting:
       falloffCurve:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
     rightSetting:
       falloffCurve:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -245,6 +282,7 @@ MonoBehaviour:
   - {fileID: -3914784703322065948}
   - {fileID: -8791107837914083782}
   - {fileID: -4067607067471354395}
+  - {fileID: 1711659657955009034}
   undoButton:
     actionPath: /actions/VRTools/in/Undo
     needsReinit: 0
@@ -287,6 +325,47 @@ MonoBehaviour:
       scale: {x: 0.20175, y: 0.20175, z: 0.20175}
       handleShape: 0
       colliderMesh: {fileID: 0}
+--- !u!114 &1711659657955009034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3691f827f3f54de418fcf4ce2472fa31, type: 3}
+  m_Name: AddShapeTool
+  m_EditorClassIdentifier: 
+  color:
+    value: {r: 0, g: 1, b: 0, a: 1}
+  activateAction:
+    actionPath: /actions/VRTools/in/Activate
+    needsReinit: 0
+  actionSets:
+  - actionSetPath: /actions/VRTool_Mesh
+  - actionSetPath: /actions/VRTools
+  toolHandlePrefab: {fileID: 737240694970078826, guid: b9ecf7aa6ef316f4f9c4917538abbe71,
+    type: 3}
+  previousHandleMode:
+    actionPath: /actions/VRTool_Mesh/in/PreviousHandleMode
+    needsReinit: 0
+  nextHandleMode:
+    actionPath: /actions/VRTool_Mesh/in/NextHandleMode
+    needsReinit: 0
+  scaleZone:
+    actionPath: /actions/VRTool_Mesh/in/ScaleZone
+    needsReinit: 0
+  colliderSetting:
+    leftSetting:
+      scale: {x: 0.3, y: 0.3, z: 0.3}
+      handleShape: 0
+      colliderMesh: {fileID: 0}
+    rightSetting:
+      scale: {x: 0.20875469, y: 0.20875469, z: 0.20875469}
+      handleShape: 2
+      colliderMesh: {fileID: 0}
+  highlightMaterial: {fileID: 2100000, guid: e8ca4b17c2f31c140ac43a9fcabd1525, type: 2}
 --- !u!114 &7543798918691015563
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -147,7 +147,7 @@ namespace KAR.VRModel.Core
 		public DateTime nextPhysicsStep = DateTime.Now;
 
 		public List<Model> models = new List<Model>();
-		public List<ModelController> modelControllers = new List<ModelController>();
+		private List<ModelController> modelControllers = new List<ModelController>(); // The currently loaded modelcontrollers
 
 		public void Start()
 		{
@@ -196,5 +196,16 @@ namespace KAR.VRModel.Core
 			modelControllers.Add(modelController);
 			return modelController;
 		}
+
+		public ModelController GetModelController(int meshID)
+		{
+			foreach (var controller in modelControllers)
+			{
+				if (controller.model.meshID == meshID) return controller;
+			}
+			return null;
+		}
+
+		public List<ModelController> GetLoadedModelControllers() => modelControllers;
 	}
 }

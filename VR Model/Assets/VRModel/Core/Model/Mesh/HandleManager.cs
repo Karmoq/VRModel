@@ -6,7 +6,7 @@ namespace KAR.VRModel.Core.Meshes.Handles
 	public abstract class HandleManager : MonoBehaviour
 	{
 
-		public static int maxLoadFrameTimer = 5;
+		public static int maxLoadFrameTimer = 3;
 		public MeshController meshController;
 		public int meshID => meshController.meshID;
 
@@ -21,7 +21,5 @@ namespace KAR.VRModel.Core.Meshes.Handles
 			return result;
 		}
 
-		public abstract void Enable();
-		public abstract void Disable();
 	}
 }

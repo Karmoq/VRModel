@@ -61,7 +61,8 @@
 				else if (v.index == 2) o.vertex = UNITY_ACCESS_INSTANCED_PROP(Props, _Pos2);
 				else o.vertex = float4(0,0,0,0);
 
-				o.vertex = UnityWorldToClipPos(o.vertex);
+				o.vertex = UnityWorldToClipPos(o.vertex) + float4(0.01,0.01,0.01,0); // Add a minor displacement to prevent Z-Fighting
+
 				return o;
 			}
 
