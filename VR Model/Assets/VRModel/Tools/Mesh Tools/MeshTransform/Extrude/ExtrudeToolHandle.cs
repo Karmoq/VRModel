@@ -58,7 +58,6 @@ namespace KAR.VRModel.Tools.Meshes
 			{
 				falloffPositions = handleFalloff.CalculateFalloffPositions(selectedEntities);
 				MoveSelectedEntities();
-				Debug.Log(selectedEntities.Count);
 			}
 		}
 	}
